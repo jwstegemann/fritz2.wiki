@@ -1,8 +1,15 @@
 ToDo:
 
 Jan:
-- rename Store -> RootStore AbstractStore -> Store on branch substores
-- Validation
+- Routing
 
 Jens:
-- code generation (ext. attribute lenses: Map<KProperty<Lens>> on data class annotated by @Lenses)
+- Seq-Class
+- Tracing
+
+Marc:
+- Validator-Builder (easy building for validators of nested structures)
+
+open:
+- Remote-Access (when and how to enqueue, running-information, etc.)
+
