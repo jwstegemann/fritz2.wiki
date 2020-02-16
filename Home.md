@@ -1,10 +1,10 @@
 ToDo:
 
 Jan:
-- Routing
 
 Jens:
-- Seq-Class
+- Remote
+- Unit-Tests
 - Tracing
 
 Marc:
