@@ -1,0 +1,49 @@
+In fritz2 you will use one or more `Store`s to handle you app's state.
+
+Let's assume, the state of your app is a simple `String`. Creating a `Store` to manage that state is quite easy:
+
+```
+val s = RootStore<String>("initial value")
+```
+
+Every `Store` offers a `Flow` name `data`, that you can be bound to an element in your html:
+
+```
+html {
+    p {
+        +"actual state = "
+        s.bind()   
+    }
+}
+```
+
+By calling s.bind() you create a MountPoint as the end of your data-flow. That means that a DOM-element is created by the mount point (in our case a simple `TextNode`) and bound to your `data` so that it will change whenever that state in your `Store` is updated. This is what is called > precise data binding <.
+
+Of course you can call every intermediate action on the `data`-flow as on every other `Flow`, like `map`,`filter`, etc.:
+
+```
+html {
+    p {
+        +"you have entered "
+        s.map { it.length }.bind()
+        +" characters so far."
+}
+```
+
+Knowing this, you can easily assume, how you can derive a reactive component from your state:
+
+```
+val uppercase = data.map {
+    html {
+        p {
+            +it.toUpperCase()
+        }
+    } 
+}
+
+html {
+    div {
+        uppercase.bind()
+    }
+}.mount("target")
+```
