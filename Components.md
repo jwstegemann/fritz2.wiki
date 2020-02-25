@@ -12,7 +12,7 @@ fritz2 does not force you to build your components a certain way. You can use ev
 
 A parametrized stateless component might look like this:
 
-````
+```
 fun myOtherComponent(p: Person) = html {
     p {
         +"Hello, my name is ${p.name}!"
