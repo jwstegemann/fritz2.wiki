@@ -35,4 +35,4 @@ class MyThirdComponent(val p.Person) {
 }
 ```
 
-Since stateless components alone are not to exciting, go on and read about fritz2 mechanism to handle state.
+Since stateless components alone are not to exciting, go on and read about fritz2 mechanism to handle state, the [[Store]].
