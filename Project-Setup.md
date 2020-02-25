@@ -51,4 +51,4 @@ fun main() {
 }
 ```
 
-Voilà, you are done. 
+Voilà, you are done. Maybe you want to create your first [[Components]]?
