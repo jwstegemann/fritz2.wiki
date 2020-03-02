@@ -1,6 +1,6 @@
 It is very easy to create a lightweight reusable component with fritz2:
 
-```
+```kotlin
 val myComponent = html {
     p {
         +"This is the smallest valid stateless component"
@@ -12,7 +12,7 @@ fritz2 does not force you to build your components a certain way. You can use ev
 
 A parametrized stateless component might look like this:
 
-```
+```kotlin
 fun myOtherComponent(p: Person) = html {
     p {
         +"Hello, my name is ${p.name}!"
@@ -22,7 +22,7 @@ fun myOtherComponent(p: Person) = html {
 
 More complex components can be realized by using a class. This allows you to encapsulate state, use internal functions to structure your code, etc.
 
-```
+```kotlin
 class MyThirdComponent(val p.Person) {
     private fun renderAddress(a: Address = html {
         ... // render street, city, etc.
