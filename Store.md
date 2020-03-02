@@ -2,13 +2,13 @@ In fritz2 you will use one or more `Store`s to handle you app's state. It heavil
 
 Let's assume, the state of your app is a simple `String`. Creating a `Store` to manage that state is quite easy:
 
-```
+```kotlin
 val s = RootStore<String>("initial value")
 ```
 
 Every `Store` offers a `Flow` name `data`, that you can be bound to an element in your html:
 
-```
+```kotlin
 html {
     p {
         +"actual state = "
@@ -21,7 +21,7 @@ By calling s.bind() you create a MountPoint as the end of your data-flow. That m
 
 Of course you can call every intermediate action on the `data`-flow as on every other `Flow`, like `map`,`filter`, etc.:
 
-```
+```kotlin
 html {
     p {
         +"you have entered "
@@ -32,7 +32,7 @@ html {
 
 Knowing this, you can easily assume, how you can derive a reactive component from your state:
 
-```
+```kotlin
 val uppercase = data.map {
     html {
         p {
