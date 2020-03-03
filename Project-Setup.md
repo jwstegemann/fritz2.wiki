@@ -3,6 +3,10 @@ To use fritz2 you have to set up a Kotlin/JS-project. To do so, you can either
 * clone the whole fritz2-repo and use the gettingstarted sub-project under examples
 * have a look a the [official documentation](https://kotlinlang.org/docs/tutorials/javascript/getting-started-gradle/getting-started-with-gradle.html) and include the following dependency
 ```gradle
+repositories {
+    jcenter()
+}
+
 dependencies {
     implementation("io.fritz2:fritz2-core-js:0.1")
 }
