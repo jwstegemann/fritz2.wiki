@@ -1,0 +1,5 @@
+A `MountPoint`in fritz2 is nothing more than and anchor of a `Flow` somewhere in a given structure. The `MountPoint` itself is used like a placeholder when creating the structure. Afterwards each value that appears on the `Flow` will be put into the structure at exactly that position. 
+
+Most of the time you will use DomMountPoints. That means, that you can mount a `Flow` of `Tag`s at some point in a HTML-subtree you are building (using the `html`-context). To do so, you simply have to call the `bind()`-method on some `Flow` of `Tag`s. This methods creates a new `MountPoint` as a placeholder an adds it to the actual parent-element. 
+When ever another `Tag` appears on the `Flow` the `SingleDomMountPoint` replaces the last `Tag` by the new one in the child-list of it's parent-element (or simply appends it, if it is the very first value). No more magic at work here.
+TODO: Attrbutes
