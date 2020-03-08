@@ -58,4 +58,4 @@ div {
 ```
 In this case just the attribute value will change when the model in your store changes.
 
-But how can you change the model-data in a store? Let's have a look at [state management].
+But how can you change the model-data in a store? Let's have a look at [State Management].
