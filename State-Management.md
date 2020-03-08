@@ -16,7 +16,7 @@ val stringsToAppend: Flow<String> = ... //we will see, where you get this stream
 store.append <= stringsToAppend
 ``` 
 
-Each `Store` inherits a `Handler` called `update` accepting the same type as the `Store` as it`s action. It just updates the `Store`'s valued to the new value it receives. You can use this handle to conveniently implement _two-way-databinding_ by using the `changes` event-flow of an `input`-`Tag` for example:
+Each `Store` inherits a `Handler` called `update` accepting the same type as the `Store` as it's action. It just updates the `Store`'s valued to the new value it receives. You can use this handle to conveniently implement _two-way-databinding_ by using the `changes` event-flow of an `input`-`Tag` for example:
 
 ```kotlin
 val store = RootStore<String>("")
