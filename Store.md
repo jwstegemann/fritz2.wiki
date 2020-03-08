@@ -17,7 +17,7 @@ html {
 }
 ```
 
-By calling s.bind() you create a MountPoint as the end of your data-flow. That means that a DOM-element is created by the mount point (in our case a simple `TextNode`) and bound to your `data` so that it will change whenever that state in your `Store` is updated. This is what is called _precise data binding_.
+By calling s.bind() you create a [[MountPoint]] as the end of your data-flow. That means that a DOM-element is created by the mount point (in our case a simple `TextNode`) and bound to your `data` so that it will change whenever that state in your `Store` is updated. This is what is called _precise data binding_.
 
 Of course you can call every intermediate action on the `data`-flow as on every other `Flow`, like `map`,`filter`, etc.:
 
@@ -58,4 +58,4 @@ div {
 ```
 In this case just the attribute value will change when the model in your store changes.
 
-But how can you change the model-data in a store? Let's have a look at [State Management].
+But how can you change the model-data in a store? Let's have a look at [[State Management]].
