@@ -47,3 +47,15 @@ html {
     }
 }.mount("target")
 ```
+
+Doing so is called _one-way-databinding_.
+You can also bind a Flow to an attribute:
+
+```kotlin
+div {
+    class = store.data.map(...)
+}
+```
+In this case just the attribute value will change when the model in your store changes.
+
+But how can you change the model-data in a store? Let's have a look at [state management].
