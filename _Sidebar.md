@@ -1,2 +1,4 @@
-* [[Setting up Project]]
+* [[Project setup]]
 * [[Components]]
+* [[Store]]
+* * [[Flow]] 
