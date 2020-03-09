@@ -1,6 +1,6 @@
 ## Documentation ##
 
-* [[Project setup]]
+* [[Project Setup]]
 * [[Components]]
 * [[Store]]
   * [[Flows]]
