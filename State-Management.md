@@ -7,9 +7,9 @@ val store = RootStore<String>("") {
     }
 }
 ```
-Whenever a `String` is send to this `Handler` it updates the model by append the text to it's actual model.
+Whenever a `String` is sent to this `Handler` it updates the model by append the text to it's actual model.
 
-Since everything in fritz2 is reactive, you won't call the handle actively most of the time but connect a `Flow` of actions to it:
+Since everything in fritz2 is reactive, you won't call the handler directly most of the time but connect a `Flow` of actions to it:
 
 ```kotlin
 val stringsToAppend: Flow<String> = ... //we will see, where you get this stream from later on.
@@ -29,4 +29,10 @@ val myComponent = html {
 }
 ```
 
-`changes` is a flow of `String` created by listening to the `Change`-Event of the underlying input-element. Whenever this event is raised, a new value appears on the `Flow` and is processed by the `update`-Handler of the `Store` to update the model. The new value is offered on the `data`-`Flow`. 
+`changes` in this example is a flow of `String` created by listening to the `Change`-Event of the underlying input-element. Whenever this event is raised, a new value appears on the `Flow` and is processed by the `update`-Handler of the `Store` to update the model. Event-flows are available for [all HTML5-events](https://jwstegemann.github.io/fritz2/dokka/fritz2/io.fritz2.dom.html/-events/).
+
+Of course you can map the elements of the `Flow` to a specific action-type before you connect it to the `Handler`. This way you can also add information from the rendering-contect to the action.
+
+You can also use any other source for a `Flow` like recurring timer events or even external events like web-sockets, local storage, etc.
+
+Next we will have a look at how to use [[Lists in your model]].
