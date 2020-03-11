@@ -23,6 +23,11 @@ val switch = booleanSubStore.handle { model: Boolean, action: Any ->
 }
 
 html {
+    ...
+        button {
+            switch <= clicks
+        }
+    ...
 }
 
 ````
