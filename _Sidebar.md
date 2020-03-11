@@ -9,3 +9,5 @@
 * [[Lists in a Model]]
 * [[Nested Structures]]
   * [[Lenses]]
+* [[Validation]]
+* [[Routing]]
