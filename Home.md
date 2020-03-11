@@ -1,4 +1,4 @@
-# ![fritz2 - the potato among the ui-libs](https://jwstegemann.github.io/fritz2/fritz2-logo-small.png)
+![fritz2](https://jwstegemann.github.io/fritz2/fritz2-logo-small.png)
 
 Since we want you to use fritz2 to build the best and most efficient, and successful (and whatever you want) web-apps, we try to provide you with all the documentation you need to do so.
 
