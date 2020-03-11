@@ -47,5 +47,6 @@ By using `apply` you create just another handler that chains the asnyc remote ca
 ```
 Of course you can use `apply` for any other async process, too, or even just to structure your code. 
 
+In the real world you won't want to create the JSON manually, so use [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization).
 
 Want more? Keep on reading about [[Routing]].
