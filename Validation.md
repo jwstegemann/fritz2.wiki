@@ -35,7 +35,7 @@ object EMailValidator: Validator<String, ValMsg, String>() {
     }
 }
 ```
-Of course you can structure and implement your concrete validation-rules however you wand using everything Kotlin offers.
+Of course you can structure and implement your concrete validation-rules however you can use everything Kotlin offers.
 
 To use this `Validator`in your `Store` just implement the `Validation`-interface by defining a validator for the data-type of your `Store`:
 
