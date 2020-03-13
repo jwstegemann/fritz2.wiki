@@ -1,27 +1,26 @@
-Writing a Single Page Application (SPA), you might need a way to render a certain view depending on url-parameters. This is called routing. Therefore fritz2 uses url-hashes which started with a `#` instead of a `?`. Url-parameters (`?`) getting handled by the server and url-hashes (`#`) instead getting handled by the browser.
+Writing a Single Page Application (SPA), you might need a way to render a certain view depending on url-parameters. This is called routing. 
+fritz2 the hash-part of the url which starts with a `#`: `https://my.doma.in/path#hash`. 
+Url-parameters (`?`) are (usually) handled by the server and url-hashes (`#`) instead are handled by the browser.
 
-Fritz2 offers a general mechanism for using client-site routing in your SPA. Therefore it has a class called `Router` wich register itself on the needed dom-events for listening on hash changes. But a `Router` needs also a `Route` wich is an interface and when using it you must implement the following:
+Fritz2 offers a general mechanism for using client-site routing in your SPA. Therefore it includes a class called `Router` wich registers itself to listen for the specific dom-events when the hash changes. In addition a `Router` needs a `Route` which is an interface you have to implement to use it:
 ```kotlin
 interface Route<T> {
-
     val default: T
-
     fun unmarshal(hash: String): T
-
     fun marshal(route: T): String
 }
 ```
-A `Route` have always a default route to start with. Then it needs a way to unmarshal and marshal a url-hash string to the kotlin data class and vice versa.
+A `Route` always has a default route to start with. It also needs a way to unmarshal and marshal the url-hash string to a kotlin (data-)class and vice versa.
 
-To make it more easier to use this mechanism we already have implemented to ways of handling routing for you. You can actual choose between:
+To make it easier to use this mechanism we have already implemented two ways of handling routing for you. You can actual choose between:
 * `StringRoute` uses the url-hash how it is.
 * `MapRoute` marshals and unmarshals the url-hash to `Map<String,String>` where `&` is the separator between the entries.
 
-If no one of these two fits your needs you are free to implement your own `Route` for your own data type instead.
+If none of those fits your needs, you are free to implement your own `Route` on your own data type instead.
 
-When you want to use a `Router` in your app then you only must do the following:
+The usage of routing is straightforward:
 
-For a `StringRoute`:
+Using simple `String`s by `StringRoute`:
 ```kotlin
 val router = router("welcome")
 
@@ -39,7 +38,7 @@ html {
 }       
 ```
 
-For a `MapRoute`:
+Use a `Map` of parameters by `MapRoute`:
 ```kotlin
 val router = router(mapOf("page", "welcome"))
 
@@ -57,9 +56,9 @@ html {
   }
 }       
 ```
-For a router wich uses a `MapRoute` it gives an extra `select` method which extract the values to the given key (here `"page"`) and needs a function for mapping the value. Therefore it gives you a `Pair` of the actual value and the complete `Map` for deciding what to do.
+A router wich uses a `MapRoute` offers an extra `select` method which extract the values for the given key (here `"page"`) and needs a function to map the value. Therefore it returns a `Pair` of the actual value and the complete `Map` to enable you to decide what to render.
 
-If you want to use your own special `Route` instead, you can do the following:
+If you want to use your own special `Route` instead, you can do so by
 ```kotlin
 class SetRoute(override val default: Set<String>) : Route<Set<String>> {
   override fun unmarshal(hash: String): Set<String> {
@@ -83,14 +82,12 @@ html {
 ```
 So you have all possibilities in fritz2 to get your routing done.
 
-If you want to change your current route when an event is fired you can do this by calling `navTo`. 
-Like its done here:
+If you want to change your current route (i.e. when an event is fired) you can do this by calling `navTo`: 
 ```
 button {
     +"Navigate to Page A"
     router.navTo <= clicks.map { mapOf("page" to "pageA") }
 }
 ```
-Also you can set the url-hash on an initial page request, then this route is used.
-
+Also you can set the url-hash on an initial page request, so this route is used.
 For example: `https://mysite.com/myapp#page=welcome`
