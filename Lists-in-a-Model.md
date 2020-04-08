@@ -14,7 +14,7 @@ Binding a `Seq` in your `html` context works exactly as for a `Flow` by just cal
     val seq = object : RootStore<List<String>>(listOf("one", "two", "three")) {
         var count = 0
 
-        val addItem = handle<Any> { list, _ ->
+        val addItem = handle { list ->
             count++
             list + "yet another item no. $count"
         }
@@ -29,9 +29,8 @@ Binding a `Seq` in your `html` context works exactly as for a `Flow` by just cal
                 seq.data.each().map { s ->
                     html {
                         li {
-                            button("delete-btn") {
-                                +s
-                                `class` = !"btn"
+                            button("btn", id = "delete-btn") {
+                                text(s)
                                 seq.deleteItem <= clicks.map { console.log("deleting $s"); s }
                             }
                         }
@@ -39,7 +38,7 @@ Binding a `Seq` in your `html` context works exactly as for a `Flow` by just cal
                 }.bind()
             }
             button("button") {
-                +"add an item"
+                text("add an item")
                 seq.addItem <= clicks
             }
         }
