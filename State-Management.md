@@ -2,7 +2,7 @@ Building your `Store`, you can add `Handler`s to respond to actions and adjust y
 
 ```kotlin
 val store = RootStore<String>("") {
-    val append = handle { model: String, action: String ->
+    val append = handle<String> { model, action -> //action is a String
         "$model$action"
     }
 
