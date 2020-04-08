@@ -18,7 +18,7 @@ You can even add `Handler`s to your `SubStore` by simply calling the `handle`-me
 
 ```kotlin
 val booleanSubStore = mainStore.sub(someLens)
-val switch = booleanSubStore.handle { model: Boolean, action: Any ->
+val switch = booleanSubStore.handle { model: Boolean ->
    !model
 }
 
