@@ -3,7 +3,7 @@ It is very easy to create a lightweight reusable component with fritz2:
 ```kotlin
 val myComponent = html {
     p {
-        +"This is the smallest valid stateless component"
+        text("This is the smallest valid stateless component")
     }
 }
 ``` 
@@ -15,7 +15,7 @@ A parametrized stateless component might look like this:
 ```kotlin
 fun myOtherComponent(p: Person) = html {
     p {
-        +"Hello, my name is ${p.name}!"
+        text("Hello, my name is ${p.name}!")
     }
 }
 ```
