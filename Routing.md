@@ -85,7 +85,7 @@ So you have all possibilities in fritz2 to get your routing done.
 If you want to change your current route (i.e. when an event is fired) you can do this by calling `navTo`: 
 ```
 button {
-    +"Navigate to Page A"
+    text("Navigate to Page A")
     router.navTo <= clicks.map { mapOf("page" to "pageA") }
 }
 ```
