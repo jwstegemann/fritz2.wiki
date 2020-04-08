@@ -2,6 +2,7 @@
 
 * [[Project Setup]]
 * [[Components]]
+  * [[Attributes and CSS]]
 * [[Store]]
   * [[Flows]]
   * [[MountPoint]] 
