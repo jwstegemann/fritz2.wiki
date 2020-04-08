@@ -50,7 +50,7 @@ In addition to this, you can build a map from you model data, that enables and d
 html {
     div {
         classMap = toDoStore.data.map { mapOf(
-            "completed" to it.completed,
+            "completed" to it.completed, // a boolean-attribute in the data-model
             "editing" to it.editing
         )}
     }
