@@ -37,7 +37,7 @@ By using `apply` you create just another handler that chains the asnyc remote ca
 ```kotlin
 ... html {
     button {
-        +"add programmer"
+        text("add programmer")
         samplePost <= clicks.map {
             "just a name" // wherever you get this from...
         }
