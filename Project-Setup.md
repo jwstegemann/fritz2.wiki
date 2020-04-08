@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.fritz2:fritz2-core-js:0.1")
+    implementation("io.fritz2:fritz2-core-js:0.2")
 }
 ```
 
@@ -20,7 +20,7 @@ We recommend to organize your source code like this
       * kotlin
         * \<your base package\>
           * app.kt (or choose any other name)
-      * web
+      * resources
         * index.html
 
 The `index.html`is just a normal web-page. Be sure to include the resulting script-file from your Kotlin/JS-build and to mark an element of your choice with an id, you can later use to mount your fritz2-components to it:
@@ -42,16 +42,12 @@ package <your package>
 import io.fritz2.dom.html.html
 import io.fritz2.dom.mount
 
-@ExperimentalCoroutinesApi
-@FlowPreview
 fun main() {
-
     html {
         div {
-            +"Hello world!"
+            text("Hello world!")
         }
     }.mount("target")
-
 }
 ```
 
