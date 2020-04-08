@@ -44,8 +44,10 @@ import io.fritz2.dom.mount
 
 fun main() {
     html {
-        div {
-            text("Hello world!")
+        div("some-fix-css-class") {
+            p(id = "someId") {
+                text("Hello World!")
+            }
         }
     }.mount("target")
 }
