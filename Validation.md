@@ -57,9 +57,8 @@ html {
     ul {
         store.msgs().each().map {
             html {
-                li {
-                    +it.text
-                    `class` = !it.severity.name.toLowerCase()
+                li(it.severity.name.toLowerCase()) {
+                    text(it.text)
                 }
             }
         }.bind()
