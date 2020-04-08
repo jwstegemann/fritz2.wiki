@@ -11,22 +11,22 @@ Every `Store` offers a `Flow` name `data`, that you can be bound to an element i
 ```kotlin
 html {
     p {
-        +"actual state = "
+        text("actual state = ")
         s.bind()   
     }
 }
 ```
 
-By calling s.bind() you create a [[MountPoint]] as the end of your data-flow. That means that a DOM-element is created by the mount point (in our case a simple `TextNode`) and bound to your `data` so that it will change whenever that state in your `Store` is updated. This is what is called _precise data binding_.
+By calling `s.bind()` you create a [[MountPoint]] as the end of your data-flow. That means that a DOM-element is created by the mount point (in our case a simple `TextNode`) and bound to your `data` so that it will change whenever that state in your `Store` is updated. This is what is called _precise data binding_.
 
 Of course you can call every intermediate action on the `data`-flow as on every other `Flow`, like `map`,`filter`, etc.:
 
 ```kotlin
 html {
     p {
-        +"you have entered "
+        text("you have entered ")
         s.map { it.length }.bind()
-        +" characters so far."
+        text(" characters so far.")
 }
 ```
 
@@ -36,7 +36,7 @@ Knowing this, you can easily assume, how you can derive a reactive component fro
 val uppercase = data.map {
     html {
         p {
-            +it.toUpperCase()
+            it.toUpperCase().bind()
         }
     } 
 }
