@@ -7,10 +7,19 @@ This release contains changes that break code written with earlier versions:
 ```kotlin
 
 ```
-([PR#139](https://github.com/jwstegemann/fritz2/pull/139))
+([PR#139](https://github.com/jwstegemann/fritz2/pull/139) & [PR#146](https://github.com/jwstegemann/fritz2/pull/146))
+* Validation has been extracted as a service and refactored to be more concise:
+```kotlin
+
+```
+([PR#149](https://github.com/jwstegemann/fritz2/pull/149))
+
 
 ## new features
-* added `storeOf()` function to create a minimal `RootStore` (without `Handler`s) ([PR#143](https://github.com/jwstegemann/fritz2/pull/144))
+* added tracking-service to access process state of `Handler`s (e.g. to show process indicator). ([PR#147](https://github.com/jwstegemann/fritz2/pull/147))
+* added history-service to keep track of historical values in `Store`s and provide `back()` function. ([PR#152](https://github.com/jwstegemann/fritz2/pull/152))
+* added `Repository` to offer CRUD-functionality for entities and dealing with queries. Implementations are available for REST and LocalStorage. ([PR#141](https://github.com/jwstegemann/fritz2/pull/141), PR#144](https://github.com/jwstegemann/fritz2/pull/144) & PR#153](https://github.com/jwstegemann/fritz2/pull/153))
+* added `storeOf()` function to create a minimal `RootStore` (without `Handler`s) ([PR#144](https://github.com/jwstegemann/fritz2/pull/144))
 * added convenience-funtion `render` on `Seq`, so you can directly write `each(...).render { ... }` (and leave out `map`) ([PR#142](https://github.com/jwstegemann/fritz2/pull/142))
 * added functions to deal with errors in `Handler`s ([PR#137](https://github.com/jwstegemann/fritz2/pull/137))
 * snapshots are now provided on oss.jfrog.org ([PR#128](https://github.com/jwstegemann/fritz2/pull/128))
