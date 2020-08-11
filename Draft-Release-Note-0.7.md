@@ -7,7 +7,10 @@ This release contains changes that break code written with earlier versions:
 ```kotlin
 val dateFormat: DateFormat = DateFormat("yyyy-MM-dd")
 // converts a Date into String in vice versa
-val dateLens: Lens<Date, String> = format({ dateFormat.parseDate(it) },{ dateFormat.format(it) })
+val dateLens: Lens<Date, String> = format(
+    parse = { dateFormat.parseDate(it) },
+    format = { dateFormat.format(it) }
+)
 
 //using the dateLens
 val birthday = personStore.sub(L.Person.birthday + dateLens)  // => SubStore<Person, Person, String>
