@@ -5,8 +5,8 @@
 * ( ) History
 * ( ) storeOf
 * ( ) Repository
-* * ( ) Local
-* * ( ) REST
+  * ( ) Local
+  * ( ) REST
 
 
 
