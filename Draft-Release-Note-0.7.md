@@ -13,9 +13,9 @@ val dateLens: Lens<Date, String> = format(
 )
 
 //using the dateLens
-val birthday = personStore.sub(L.Person.birthday + dateLens)  // => SubStore<Person, Person, String>
+val birthday = personStore.sub(L.Person.birthday + dateLens)
 // or
-val birthday = personStore.sub(L.Person.birthday).sub(dateLens)  // => SubStore<Person, Date, String>
+val birthday = personStore.sub(L.Person.birthday).sub(dateLens)
 ```
 * Validation has been extracted as a service and refactored to be more concise. ([PR#149](https://github.com/jwstegemann/fritz2/pull/149) & [#157](https://github.com/jwstegemann/fritz2/pull/157))
 
