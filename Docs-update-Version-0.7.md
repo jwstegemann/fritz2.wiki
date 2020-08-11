@@ -1,6 +1,6 @@
 ## Jens
 
-* ( ) Applicator weg
+* ( ) Applicator removed
 * ( ) Tracking
 * ( ) History
 * ( ) storeOf
