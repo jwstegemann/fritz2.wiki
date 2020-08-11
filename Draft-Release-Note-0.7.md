@@ -15,14 +15,49 @@ val dateLens: Lens<Date, String> = format(
 //using the dateLens
 val birthday = personStore.sub(L.Person.birthday + dateLens)  // => SubStore<Person, Person, String>
 // or
-val birthday = personStore.sub(L.Person.birthday).sub(dateLens)  // => SubStore<Person, Person, String>
+val birthday = personStore.sub(L.Person.birthday).sub(dateLens)  // => SubStore<Person, Date, String>
 ```
-* Validation has been extracted as a service and refactored to be more concise:
+* Validation has been extracted as a service and refactored to be more concise. ([PR#149](https://github.com/jwstegemann/fritz2/pull/149) & [#157](https://github.com/jwstegemann/fritz2/pull/157))
+
+in `commonMain`
 ```kotlin
+data class Message(val id: String, val status: Status, val text: String) : ValidationMessage {
+    override fun isError(): Boolean = status > Status.Valid // renamed from failed() -> isError()
+}
 
+object PersonValidator : Validator<Person, Message, String>() {
+   // return your validation messages here
+   override fun validate(data: Person, metadata: String): List<Message> {
+       ...
+   }
+}
 ```
-([PR#149](https://github.com/jwstegemann/fritz2/pull/149))
+in `jsMain`
+```kotlin
+val personStore = object : RootStore<Person>(Person()) {    
+    // only update when it's valid
+    val addOrUpdate = handle<Person> { oldPerson, newPerson ->
+        if (PersonValidator.isValid(newPerson, "add")) new else oldPerson
+    }
+}
+...
 
+// then render the validation message list in your html
+PersonValidator.msgs.render { msg ->
+    ...
+}.bind()
+```
+in `jvmMain`
+```kotlin
+if (PersonValidator.isValid(newPerson , "add")) {
+    //e.g. save your new Person to Database
+    ...
+} else {
+   // get the messages, only available after isValid() was called
+   val msgs = PersonValidator.msgs
+   ...
+}
+```
 
 ## new features
 * added tracking-service to access process state of `Handler`s (e.g. to show process indicator). ([PR#147](https://github.com/jwstegemann/fritz2/pull/147))
