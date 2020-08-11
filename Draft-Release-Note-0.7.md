@@ -3,11 +3,10 @@
 This release contains changes that break code written with earlier versions:
 
 * `Handler`s are now suspendable, so you can call suspend-methods directly inside your `Handler`. There is no need for `Applicator` anymore. Therefore this class and it's utility-functions have been removed. ([PR#124](https://github.com/jwstegemann/fritz2/pull/124) & [PR#126](https://github.com/jwstegemann/fritz2/pull/126))
-* `FormateStore` and interface `Format` have been removed. Use `format`-factory-function inside `lenses` package to create a formatting `Lens` and create a normal `SubStore` (by using `sub`). 
+* `FormateStore` and interface `Format` have been removed. Use `format`-factory-function inside `lenses` package to create a formatting `Lens` and create a normal `SubStore` (by using `sub`). ([PR#139](https://github.com/jwstegemann/fritz2/pull/139) & [PR#146](https://github.com/jwstegemann/fritz2/pull/146))
 ```kotlin
 
 ```
-([PR#139](https://github.com/jwstegemann/fritz2/pull/139) & [PR#146](https://github.com/jwstegemann/fritz2/pull/146))
 * Validation has been extracted as a service and refactored to be more concise:
 ```kotlin
 
