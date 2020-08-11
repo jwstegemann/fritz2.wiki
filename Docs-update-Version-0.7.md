@@ -11,8 +11,8 @@
 
 
 ## Jan
-* ( ) Format
-* ( ) Validation
-* ( ) Append in remote
+* (X) Format
+* (X) Validation
+* (X) Append in remote
 * ( ) IdProvider generic
-* ( ) Inspector
+* (X) Inspector - is in Validation
