@@ -5,7 +5,14 @@ This release contains changes that break code written with earlier versions:
 * `Handler`s are now suspendable, so you can call suspend-methods directly inside your `Handler`. There is no need for `Applicator` anymore. Therefore this class and it's utility-functions have been removed. ([PR#124](https://github.com/jwstegemann/fritz2/pull/124) & [PR#126](https://github.com/jwstegemann/fritz2/pull/126))
 * `FormateStore` and interface `Format` have been removed. Use `format`-factory-function inside `lenses` package to create a formatting `Lens` and create a normal `SubStore` (by using `sub`). ([PR#139](https://github.com/jwstegemann/fritz2/pull/139) & [PR#146](https://github.com/jwstegemann/fritz2/pull/146))
 ```kotlin
+val dateFormat: DateFormat = DateFormat("yyyy-MM-dd")
+// converts a Date into String in vice versa
+val dateLens: Lens<Date, String> = format({ dateFormat.parseDate(it) },{ dateFormat.format(it) })
 
+//using the dateLens
+val birthday = personStore.sub(L.Person.birthday + dateLens)  // => SubStore<Person, Person, String>
+// or
+val birthday = personStore.sub(L.Person.birthday).sub(dateLens)  // => SubStore<Person, Person, String>
 ```
 * Validation has been extracted as a service and refactored to be more concise:
 ```kotlin
