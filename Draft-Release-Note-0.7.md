@@ -37,7 +37,7 @@ in `jsMain`
 val personStore = object : RootStore<Person>(Person()) {    
     // only update when it's valid
     val addOrUpdate = handle<Person> { oldPerson, newPerson ->
-        if (PersonValidator.isValid(newPerson, "add")) new else oldPerson
+        if (PersonValidator.isValid(newPerson, "update")) new else oldPerson
     }
 }
 ...
