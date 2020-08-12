@@ -1,9 +1,9 @@
 ## Jens
 
-* ( ) Applicator removed
+* (X) Applicator removed
 * ( ) Tracking
 * ( ) History
-* ( ) storeOf
+* (X) storeOf
 * ( ) Repository
   * ( ) Local
   * ( ) REST
