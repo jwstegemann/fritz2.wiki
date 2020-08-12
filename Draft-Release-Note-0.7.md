@@ -77,4 +77,4 @@ if (PersonValidator.isValid(newPerson , "add")) {
 * added `isValid` on JVM ([PR#135](https://github.com/jwstegemann/fritz2/pull/135))
 * added missing factories for `<dt>` and `<dd>` ([PR#134](https://github.com/jwstegemann/fritz2/pull/134))
 * added missing `SelectedAttribteDelegate` ([PR#131](https://github.com/jwstegemann/fritz2/pull/131))
-* fixed some bugs in Router and minor API changes ([PR#151](https://github.com/jwstegemann/fritz2/pull/151))
+* fixed some bugs in `Router` and minor API changes ([PR#151](https://github.com/jwstegemann/fritz2/pull/151))
