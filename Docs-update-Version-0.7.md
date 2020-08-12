@@ -1,7 +1,7 @@
 ## Jens
 
 * (X) Applicator removed
-* ( ) Tracking
+* (X) Tracking
 * ( ) History
 * (X) storeOf
 * ( ) Repository
