@@ -1,5 +1,7 @@
 # Komponenten Design Leitfaden
 
+Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Projekt](https://github.com/jwstegemann/fritz2-incubator) entwickelt!
+
 ## Dos
 - Factory als Extension von ``RenderContext``: 
   ```
