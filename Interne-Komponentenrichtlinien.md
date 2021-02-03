@@ -137,6 +137,19 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
   }
   ```
   - ABER: NOCH NICHT ANBIETEN! Erst Use Case dafür abwarten!
+- Properties von Komponenten müssen unabhängig bezüglich der Deklarationsreihenfolge sein:
+  ```
+  someComponent {
+      a { ... }
+      b { ... }
+  }
+  // should be equivalent
+  someComponent {
+      b { ... }
+      a { ... }
+  }
+  ```
+  - Tipp: solche Abhängigkeiten treten oftmals dann auf, wenn die Properties intern voneinander abhängen; die Auswertung muss dann entsprechend *verzögert* werden, um eine Entkopplung auf Client Seite zu erreichen! (vgl. ``formControl`` Deklaration einer custom ``validationMessage`` und des ``controls`` selbst)
 
 ## Dont's
 - internen Store nach außen reichen!
