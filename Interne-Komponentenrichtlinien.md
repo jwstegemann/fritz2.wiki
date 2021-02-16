@@ -45,7 +45,7 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
 - [Beobachten] so oft wie möglich Überladung insbesondere für dynamische Werte anbieten: ``Flow<T>`` und ``T``:
   ```
   // Beispiel pushButton:
-    var loadingText: (Button.() -> Unit)? = null
+    private var loadingText: (Button.() -> Unit)? = null
 
     fun loadingText(value: String) {
         loadingText = { span { +value } }
@@ -54,6 +54,9 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
     fun loadingText(value: Flow<String>) {
         loadingText = { span { value.asText() } }
     }
+
+  // Beispiel checkBox
+  val checked = DynamicComponentProperty(flowOf(false))
   ```
   - Dynamischer Aspekt muss individuell bewertet werden.
 - Einheitliche Namensgebung:
