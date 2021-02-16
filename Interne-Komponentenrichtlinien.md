@@ -42,6 +42,7 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
         }
     }
     ```
+  - **Keine** öffentlichen ``vars`` anbieten! Werte nur per ``ComponentProperty``-Abstraktion oder in der Kombi aus Methode + ``private`` Feld anbieten!
 - [Beobachten] so oft wie möglich Überladung insbesondere für dynamische Werte anbieten: ``Flow<T>`` und ``T``:
   ```
   // Beispiel pushButton:
