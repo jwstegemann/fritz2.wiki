@@ -27,7 +27,7 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
       // offers now stuff like disabled { true } and so on
   }
   ```
-- Übergabe von Property Werte:
+- Übergabe von Property Werten:
   - Unterscheidung bezüglich Kontext
   - Kontextfreie Properties als Funktion:
     - z.B. ``label("foo")``, ``disabled(someFlowOfBoolean)``
