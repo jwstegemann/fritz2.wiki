@@ -42,7 +42,6 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
         }
     }
     ```
-  - **Keine** öffentlichen ``vars`` anbieten! Werte nur per ``ComponentProperty``-Abstraktion oder in der Kombi aus Methode + ``private`` Feld anbieten!
 - [Beobachten] so oft wie möglich Überladung insbesondere für dynamische Werte anbieten: ``Flow<T>`` und ``T``:
   ```
   // Beispiel pushButton:
@@ -156,3 +155,4 @@ Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Proj
 - internen Store nach außen reichen!
 - gleichen Namen zu Element der Standard HTML Elemente wählen: ``input`` für Input Komponente -> stattdessen neuen, einzigartigen Namen wählen ``inputField``
   - [Frage] geht das durch Änderung des ``RenderContext`` Typs jetzt?
+- **Keine** öffentlichen ``vars`` im Komponenten Kontext anbieten! Werte nur per ``ComponentProperty``-Abstraktion oder in der Kombi aus Methode + ``private`` Feld anbieten!
