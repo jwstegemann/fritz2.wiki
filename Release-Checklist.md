@@ -10,11 +10,6 @@
 5. check binaries in bintray
 6. update version in master-branch
 
-## in fritz2-incubator
-4. publish release
-5. check binaries in bintray
-6. update version in master-branch
-
 ## in fritz2-docs
 7. ensure, all PRs are merged
 
@@ -28,3 +23,8 @@
 
 ## in fritz2-template
 12. adjust plugin-version build-file
+
+## in fritz2-incubator
+13. publish release
+14. check binaries in bintray
+15. update version in master-branch
