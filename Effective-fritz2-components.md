@@ -84,9 +84,45 @@ data class Account(
     val confirmation: Boolean
 )
 
+val accountStore = object : RootStore<Account>(
+    Account("", "", emptyList(), false),
+    "Account" // Could be left out, sub-stores Ids would then start `.`
+)
+
+val nameStore = accountStore.sub(L.Account.username) // Id = Account.username
+val passphraseStore = accountStore.sub(L.Account.passphrase) // Id = Account.passphrase
+val interestStore = accountStore.sub(L.Account.interests) // Id = Account.interests
+val confirmationStore = accountStore.sub(L.Account.confirmation) // // Id = Account.confirmation
 ```
 
-Example: The `for` attribute of the `label` tag! Have a look at the wrapped factory methods of the [FormControl](https://components.fritz2.dev/#FormControl)-component: They passes down the Id, so the appropriate renderes can use them to set the *relation* between the label and its control!
+Example: The `for` attribute of the `label` tag! Have a look at the wrapped factory methods of the [FormControl](https://components.fritz2.dev/#FormControl)-component: They passes down the Id, so the appropriate renderes can use them to set the *relation* between the label and its control:
+
+```kotlin
+open fun inputField(
+    styling: BasicParams.() -> Unit = {},
+    value: Store<String>? = null,
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = value?.id, // take store's id as default if available
+    prefix: String = ControlNames.inputField,
+    build: InputFieldComponent.() -> Unit = {}
+) {
+    val validationMessagesBuilder = ValidationResult.builderOf(this, value)
+    registerControl(
+        id, // memorize the id for later usage
+        ControlNames.inputField,
+        {
+            inputField(styling, value, baseClass, id, prefix) {
+                //                                ^^
+                //                                pass id into component, so the latter applies it to its relevant tag!
+                size { this@FormControlComponent.sizeBuilder(this) }
+                severity(validationMessagesBuilder().hasSeverity)
+                build()
+            }
+        },
+        { this.validationMessagesBuilder = validationMessagesBuilder }
+    )
+}
+```
 
 # 3. Component Classes
 
