@@ -1,0 +1,95 @@
+# 1. Coding structure
+
+## Item 1: Choose right Package
+
+Within fritz2 choose the package `dev.fritz2.components` for new components.
+```kotlin
+package dev.fritz2.components
+```
+
+- at least put the factory function into this package, so the client only needs to refer to this one package to use it.
+- try to avoid putting too much into this package!
+- prefer to use sub-packages specific to a component's name:
+    ```kotlin
+    dev.fritz2.components/
+    ├─ someComponent.kt
+    ├─ .someConponent/
+       ├─ component.kt
+       ├─ otherRelatedStuff.kt
+
+    ```
+- try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package with offers a common base for `FormControl` and `FormGroup`
+
+## Item 2: Create at least one Factory Function
+
+- The factory function for a component *must* be an extension function of `RenderContext` interface!
+- It should at least offer the following parameters strictly follwoing the seqeunce and default values:
+    ```kotlin
+    fun RenderContext.genericThing(
+        styling: BasicParams.() -> Unit = {},
+        // additional arguments are placed here, e.g. stores, lists of items, ...
+        baseClass: StyleClass? = StyleClass.None,
+        id: String? = null,
+        prefix: String = "genericThing",
+        build: GenericThingComponent.() -> Unit = {}
+    ) : Tag // specific type like `Div`, `P` or alike
+    ```
+
+# 2. Factory Functions
+
+## Item 3: Choose return Type appropriately
+- see Issue #378
+
+## Item 4: Offer a Store for automatic State Handling
+
+- If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
+- Choose an appropriate type for `T`; prefer a standard type over some custom type.
+- You could also let `T` remain generic if this fits best! (Example: [SelectField](https://components.fritz2.dev/#SelectField))
+- Offer even more than one store, if this is reasonable!
+
+## Item 5: Add mandatory parameters to Factory Function
+
+If a component could not work properly without some external data / configuration, add a mandatory parameter into the parameter list of the factories of your component!
+
+Example: A [SelectField](https://components.fritz2.dev/#SelectField) could not work without a list of items to choose from. So it requires this as parameter:
+```kotlin
+fun <T> RenderContext.selectField(
+    styling: BasicParams.() -> Unit = {},
+    items: List<T>, // mandatory parameter!
+    value: Store<T>? = null,
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "selectField",
+    build: SelectFieldComponent<T>.() -> Unit,
+) {
+    SelectFieldComponent(items, value).apply(build).render(this, styling, baseClass, id, prefix)
+}
+```
+
+## Item 6: Respect additional Parameter Sequence
+Additonal parameters should follow this ruleset:
+1. mandatory parameters
+2. optional parameters
+
+## Item 7: Consider the Store's Id as Default Value for Id Parameter
+If the component accepts an optional store, consider to take its `id` property and pass it down to the component's `render` method. This way the client is not forced to pass an Id, but gains automatically functionality depending on the correct usage of an Id.
+
+Of course the client must pass an Id into its `Store`, but for the common use case when working with sub-stores and `FormControl`s, this works out of the box:
+```kotlin
+@Lenses
+data class Account(
+    val username: String,
+    val passphrase: String,
+    val interests: List<String>,
+    val confirmation: Boolean
+)
+
+```
+
+Example: The `for` attribute of the `label` tag! Have a look at the wrapped factory methods of the [FormControl](https://components.fritz2.dev/#FormControl)-component: They passes down the Id, so the appropriate renderes can use them to set the *relation* between the label and its control!
+
+# 3. Component Classes
+
+# 4. Advances Topics
+
+- custom / new mixins
