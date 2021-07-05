@@ -1,7 +1,6 @@
 # 1. Coding structure
 
 ## Item 1: Choose right Package
-
 Within fritz2 choose the package `dev.fritz2.components` for new components.
 ```kotlin
 package dev.fritz2.components
@@ -21,7 +20,6 @@ package dev.fritz2.components
 - try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package with offers a common base for `FormControl` and `FormGroup`
 
 ## Item 2: Create at least one Factory Function
-
 - The factory function for a component *must* be an extension function of `RenderContext` interface!
 - It should at least offer the following parameters strictly follwoing the seqeunce and default values:
     ```kotlin
@@ -54,18 +52,16 @@ package dev.fritz2.components
 
 # 2. Factory Functions
 
-## Item 3: Choose return Type appropriately
+## Item 4: Choose return Type appropriately
 - see Issue #378
 
-## Item 4: Offer a Store for automatic State Handling
-
+## Item 5: Offer a Store for automatic State Handling
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
 - Choose an appropriate type for `T`; prefer a standard type over some custom type.
 - You could also let `T` remain generic if this fits best! (Example: [SelectField](https://components.fritz2.dev/#SelectField))
 - Offer even more than one store, if this is reasonable!
 
-## Item 5: Add mandatory parameters to Factory Function
-
+## Item 6: Add mandatory parameters to Factory Function
 If a component could not work properly without some external data / configuration, add a mandatory parameter into the parameter list of the factories of your component!
 
 Example: A [SelectField](https://components.fritz2.dev/#SelectField) could not work without a list of items to choose from. So it requires this as parameter:
@@ -83,12 +79,12 @@ fun <T> RenderContext.selectField(
 }
 ```
 
-## Item 6: Respect additional Parameter Sequence
+## Item 7: Respect additional Parameter Sequence
 Additonal parameters should follow this ruleset:
 1. mandatory parameters
 2. optional parameters
 
-## Item 7: Consider the Store's Id as Default Value for Id Parameter
+## Item 8: Consider the Store's Id as Default Value for Id Parameter
 If the component accepts an optional store, consider to take its `id` property and pass it down to the component's `render` method. This way the client is not forced to pass an Id, but gains automatically functionality depending on the correct usage of an Id.
 
 Of course the client must pass an Id into its `Store`, but for the common use case when working with sub-stores and `FormControl`s, this works out of the box:
@@ -142,7 +138,19 @@ open fun inputField(
 ```
 
 # 3. Component Classes
+- type hierarchy (`Component<T>` vs ManagedComponent<T>)
+- consider `open` to enable customizing derive from other component
+- explain sense / importance of return value
+- pass additional paramaters via Ctor
+- structure / best pratice of render methode
+- use mixins and their interfaces to harmonize API + increase resuability
+- Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
-# 4. Advances Topics
+# 4. Configuration + Contexts
+- use basic helper types for configuration (`ComponentProperty` and its friends)
+- important contexts: `event`, `component` and so on
+- configuration properties should be sequentially independant
+- naming conventions for configuration properties
 
+# 5. Advances Topics
 - custom / new mixins
