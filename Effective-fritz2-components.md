@@ -32,7 +32,7 @@ package dev.fritz2.components
         build: GenericThingComponent.() -> Unit = {}
     ) : Tag // specific type like `Div`, `P` or alike
     ```
-- respect the details in chapter 2.
+- respect the details in [chapter 2](-2.-factory-functions).
 
 ## Item 3: Create one Component Class
 - create a sub-package with the name of the factory function as package name:
@@ -48,7 +48,7 @@ package dev.fritz2.components
     }
     ```
 - the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
-- respect the details in chapter 3.
+- respect the details in [chapter 3](-3.-component-classes)
 
 # 2. Factory Functions
 
