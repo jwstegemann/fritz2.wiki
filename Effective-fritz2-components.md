@@ -403,7 +403,7 @@ open class TypeAheadComponent(/* ... */) : /* ... */ {
 Be aware that this `element context` does **not substitute** the native `events` contexts from [Item XY](#Item XY: Use existing Mixin for exposing native Event Context)!
 
 It is acceptable, that a client might override component's configuration by setting native attributes within the `element` context. This is a well known dilemma, but the feature defeats the danger in this case!
-```
+
 
 # 5. Styling + Theme
 - foster consistent appearance by relying on the theme as much as possible
