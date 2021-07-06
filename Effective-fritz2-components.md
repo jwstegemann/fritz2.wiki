@@ -265,6 +265,7 @@ Remember to respect [Item XY](Item XY: Use the base Types for Components), so th
 - important contexts: `event`, `component` and so on
 - configuration properties should be sequentially independant
 - naming conventions for configuration properties
+- never inject parameters into the component's main context `myComponent { foo -> ... }`
 
 ## Item XY: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
