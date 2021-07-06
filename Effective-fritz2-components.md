@@ -59,7 +59,18 @@ package dev.fritz2.components
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
 - Choose an appropriate type for `T`; prefer a standard type over some custom type.
 - You could also let `T` remain generic if this fits best! (Example: [SelectField](https://components.fritz2.dev/#SelectField))
-- Offer even more than one store, if this is reasonable!
+- Offer even more than one store, if this is reasonable! (Example: separate selection store of [DataTable](https://components.fritz2.dev/#DataTable))
+
+Example
+```kotlin
+val userNameStore = storeOf("admin") // initial value of store will be used to show initial data
+                                     // But also later changes are automatically reflected by the InputField!
+inputField(value = userNameStore) {
+    //             ^^^^^^^^^^^^^^
+    //             the InputField will write user input back into the store automtically
+    placeholder("Enter text")
+}
+```
 
 ## Item 6: Add mandatory parameters to Factory Function
 If a component could not work properly without some external data / configuration, add a mandatory parameter into the parameter list of the factories of your component!
