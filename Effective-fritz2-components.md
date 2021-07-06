@@ -53,7 +53,8 @@ package dev.fritz2.components
 # 2. Factory Functions
 
 ## Item 4: Choose return Type appropriately
-- see Issue #378
+- explain sense / importance of return value
+- see issue #378
 
 ## Item 5: Offer a Store for automatic State Handling
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
@@ -151,7 +152,6 @@ open fun inputField(
 # 3. Component Classes
 - type hierarchy (`Component<T>` vs ManagedComponent<T>)
 - consider `open` to enable customizing derive from other component
-- explain sense / importance of return value
 - pass additional paramaters via Ctor
 - structure / best pratice of render methode
 - use mixins and their interfaces to harmonize API + increase resuability
@@ -162,6 +162,11 @@ open fun inputField(
 - important contexts: `event`, `component` and so on
 - configuration properties should be sequentially independant
 - naming conventions for configuration properties
+
+# 5. Styling + Theme
+- foster consistent appearance by relying on the theme as much as possible
+- consider exposing styling facilities for aspects that may differ within one application
+- consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
 
 # 5. Advances Topics
 - custom / new mixins
