@@ -398,6 +398,7 @@ open class TypeAheadComponent(/* ... */) : /* ... */ {
         }
     }
 }
+```
 
 Be aware that this `element context` does **not substitute** the native `events` contexts from [Item XY](#Item XY: Use existing Mixin for exposing native Event Context)!
 
