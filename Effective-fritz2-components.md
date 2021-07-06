@@ -21,7 +21,7 @@ package dev.fritz2.components
 
 ## Item 2: Create at least one Factory Function
 - The factory function for a component *must* be an extension function of `RenderContext` interface!
-- It should at least offer the following parameters strictly follwoing the seqeunce and default values:
+- It should at least offer the following parameters strictly following the seqeunce and default values:
     ```kotlin
     fun RenderContext.genericThing(
         styling: BasicParams.() -> Unit = {},
@@ -55,6 +55,26 @@ package dev.fritz2.components
 ## Item 4: Choose return Type appropriately
 - explain sense / importance of return value
 - see issue #378
+
+## Item XY: Add additional Parameters between first and second Standard Parameters
+If a component needs additional parameters, always insert them between the first parameter (`styling`) and the second standard parameter (`baseClass`). This fosters a consistent API usage throughout the whole framework and supports clients to memoize the sequence.
+
+Example:
+```kotlin
+fun <T> RenderContext.selectField(
+    styling: BasicParams.() -> Unit = {},
+    // additional parameters starts here
+    items: List<T>,
+    value: Store<T>? = null,
+    // and ends here; no other than the standard parameters might follow!
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "selectField",
+    build: SelectFieldComponent<T>.() -> Unit,
+) {
+    // ...
+}
+```
 
 ## Item 5: Offer a Store for automatic State Handling
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
@@ -150,7 +170,6 @@ open fun inputField(
 ```
 
 # 3. Component Classes
-- consider `open` to enable customizing derive from other component
 - pass additional paramaters via Ctor
 - structure / best pratice of render methode
 - use mixins and their interfaces to harmonize API + increase resuability
@@ -190,6 +209,9 @@ fun RenderContext.extendedFormControl(
     component.render(styling, baseClass, id, prefix, this)
 } 
 ```
+
+## Item XY: Pass additional Parameters into Constructor
+If a component needs additional parameters (see Item
 
 # 4. Configuration + Contexts
 - use basic helper types for configuration (`ComponentProperty` and its friends)
