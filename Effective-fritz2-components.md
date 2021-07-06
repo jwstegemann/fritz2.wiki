@@ -52,6 +52,11 @@ package dev.fritz2.components
 
 # 2. Factory Functions
 
+## Item XY: Do not use an HTML Tag Name
+Avoid to choose a name for a factory function that collides with HTML default elements:
+- bad: `input`
+- good: `inputField`
+
 ## Item 4: Choose return Type appropriately
 - explain sense / importance of return value
 - see issue #378
