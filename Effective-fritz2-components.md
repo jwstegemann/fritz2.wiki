@@ -150,18 +150,63 @@ open fun inputField(
 ```
 
 # 3. Component Classes
-- type hierarchy (`Component<T>` vs ManagedComponent<T>)
 - consider `open` to enable customizing derive from other component
 - pass additional paramaters via Ctor
 - structure / best pratice of render methode
 - use mixins and their interfaces to harmonize API + increase resuability
 - Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
+## Item XY: Use the base Types for Components
+For a new component class always implement *exactly one* of the following component interfaces:
+- `ManagedComponent<T>` for all components, that are rendered beneath a specific, universal DOM node. Examples are [Modals](https://components.fritz2.dev/#Modal) and [Toasts](https://components.fritz2.dev/#Toast). Both are not rendered at the place in DOM, where the component is declared, but beneath an app global DOM node, that manages their rendering and destruction.
+- `Component<T>` for all other components. 
+
+Both interfaces enforces the implementation of a `render` method, which should be used as central starting point within the component's whole rendering process. The generic type `T` designates the return type of those `render` methods. See [Item 4](#item-4-choose-return-type-appropriately) for details.
+
+## Item XY: Try to make a Component Class open for Extension
+Prefer to decalre a component class `open`, so a client can derive and extend the component. Remember to mark *relevant* properties either as `public` or at least `protected` in order to allow customizations.
+
+A good example is the [FormControl]() component, which needs to be open in order to provide new component factory methods for custome forms:
+```kotlin
+// original class implementation -> class is `open`
+open class FormControlComponent : Component<Unit>, FormProperties by FormMixin() {
+    // ...
+}
+
+// new, custom FormControl
+class ExtendedFormControlComponent : FormControlComponent() {
+    // new factory methods can be placed here
+}
+
+// new factory function for the new component
+fun RenderContext.extendedFormControl(
+    styling: BasicParams.() -> Unit = {},
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "extendedFormControl",
+    build: ExtendedFormControlComponent.() -> Unit = {}
+) {
+    val component = ExtendedFormControlComponent().apply(build)
+    component.render(styling, baseClass, id, prefix, this)
+} 
+```
+
 # 4. Configuration + Contexts
 - use basic helper types for configuration (`ComponentProperty` and its friends)
 - important contexts: `event`, `component` and so on
 - configuration properties should be sequentially independant
 - naming conventions for configuration properties
+
+## Item XY: Always expose an explicit Event Context
+If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
+```kotlin
+pushButton {
+    // offer a specific context for event handling!
+    events {
+        clicks handledBy ...
+    }
+}
+```
 
 # 5. Styling + Theme
 - foster consistent appearance by relying on the theme as much as possible
