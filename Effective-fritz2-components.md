@@ -261,7 +261,6 @@ Remember to respect [Item XY](Item XY: Use the base Types for Components), so th
 # 4. Configuration + Contexts
 - use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
-- important contexts: `event`, `component` and so on
 - try to group related properties into sub contexts
 - configuration properties should be sequentially independant
 - naming conventions for configuration properties
@@ -306,7 +305,7 @@ This example shows ther overall construct:
 open class MyComponentClass : /* ... */ {
     // pass the available element as parameter -> this can only be instanciated within the `render` method call stack!
     class EventsContext(private val element: RenderContext, /* pass Flows / Stores as needed */) :
-        EventContext<HTMLElement> by element // apply pass element as mixin
+        EventContext<HTMLElement> by element // apply injected element as mixin
 
     // expose an events context within the configuration DSL
     val events = ComponentProperty<EventsContext<T>.() -> Unit> {}
@@ -337,6 +336,8 @@ class EventsContext<T, I>(element: RenderContext, rowSelectionStore: RowSelectio
 //     selectedRowhandledBy ...
 //     dbClickshandledBy ...
 // }
+
+Of course both approaches can be combined!
 ```
 
 ## Item XY: Never expose an internal Store
