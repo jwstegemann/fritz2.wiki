@@ -193,9 +193,7 @@ open fun inputField(
 ```
 
 # 3. Component Classes
-- pass additional paramaters via Ctor
 - structure / best pratice of render methode
-- use mixins and their interfaces to harmonize API + increase resuability
 - Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
 ## Item XY: Use the base Types for Components
@@ -261,11 +259,14 @@ Remember to respect [Item XY](Item XY: Use the base Types for Components), so th
 
 
 # 4. Configuration + Contexts
+- use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
 - important contexts: `event`, `component` and so on
+- try to group related properties into sub contexts
 - configuration properties should be sequentially independant
 - naming conventions for configuration properties
 - never inject parameters into the component's main context `myComponent { foo -> ... }`
+- instead inject parameters into sub contexts (styling and content functions)
 
 ## Item XY: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
