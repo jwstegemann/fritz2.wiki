@@ -259,6 +259,42 @@ pushButton {
 }
 ```
 
+## Item XY: Never expose an internal Store
+Do not expose an internal store, so a client is never forced nor tempted to rely upon such a construct!
+(TODO: Better rational needed!)
+
+Instead accept an external client side store and synchronize it with your internal state handling and / or expose a specific `events` context (see [Item XY](#Item XY: Always expose an explicit Event Context))
+
+Bad:
+```kotlin
+open class MyComponentClass : Component<T> {
+    // provide public access to internal store
+    // Don't allow that (NEVER EVER!!!)
+    val myState: storeOf("")
+}
+
+var grabState: Store<String>? = null
+myComponent {
+    grabState = myState // grab the store to use it outside 
+}
+// use `grabState` somehow
+grabState.data.render { ... }
+```
+
+Good:
+```
+// Enable this instead:
+myComponent(value = grabState) {
+}
+
+// or enable this:
+myComponent {
+    events {
+        changes handledBy grabState.update
+    }
+}
+```
+
 # 5. Styling + Theme
 - foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
