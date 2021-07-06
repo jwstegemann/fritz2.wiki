@@ -376,6 +376,34 @@ myComponent {
 }
 ```
 
+## Item XY: Consider to expose the wrapped HTML Element for thin Wrappers
+If a component only acts more or less as a thin wrapper for a native HTML element, you should expose this element within a separate `element` context to clients. This way enables clients to access specific events or properties of the tag, that otherwise would not be available. This can make sense for special edge cases, often if a component is reused within anonter component, that needs to tweak some very specific properties.
+
+Have a look at the [TypeAhead](https://components.fritz2.dev/#TypeAhead) component class, which uses an [InputField](https://components.fritz2.dev/#InputField) internally to offer the same styling and overall functionality but must link the based `input` element with the `datalist` by setting the [list](https://developer.mozilla.org/de/docs/Web/HTML/Element/Input#attr-list) attribute. This is only possible, as the element is exposed by the `InputFieldComponent` class:
+```kotlin
+open class TypeAheadComponent(/* ... */) : /* ... */ {
+
+    override fun render(
+        // omitted
+    ) {
+        // ...
+        inputField {
+            // lots of code omitted
+
+            // we can tune the underlying input, because `InputComponent` exposes the `<input>` tag!
+            element {
+                attr("list", proposalsId)
+                autocomplete("off") // needed for FF
+            }
+        }
+    }
+}
+
+Be aware that this `element context` does **not substitute** the native `events` contexts from [Item XY](#Item XY: Use existing Mixin for exposing native Event Context)!
+
+It is acceptable, that a client might override component's configuration by setting native attributes within the `element` context. This is a well known dilemma, but the feature defeats the danger in this case!
+```
+
 # 5. Styling + Theme
 - foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
