@@ -279,6 +279,66 @@ pushButton {
 }
 ```
 
+## Item XY: Use existing Mixin for exposing native Event Context
+If a component acts more or less like a wrapper of a native HTML element, then it make sense not to reinvent the wheel, but to simply expose the native events. With resepct to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For this situation there is the built-in interface `EventProperties<T : Element>` with its corresponding mixin implementation `EventMixin<T : Element>`.
+
+Usage:
+```kotlin
+// Apply the appropriate HTML tag of the wrapped element as type parameter; in this case `HTMLInputElement`
+open class MyComponentClass : EventProperties<HTMLInputElement> by EventMixin() {
+    // and so on...
+}
+
+// now `MyComponentClass` context automatically offers an events context:
+myComponent {
+    events {
+        // all events from `HTMLInputElement` are available
+        changes.values handledBy someHandler
+    }
+}
+```
+
+## Item XY: Expose a custom Event Context for Domain specific Events
+If a component should offer its own, domain specific events, create a custom events context within the component's DSL. With respect to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For thsi situation there exists a feasable pattern to create a custom `EventsContext` class that *absolutly must* implement the `EventContext<out T : Element>` interface. Just use the element rendered out by the component as unrestrictive `RenderContext` type in order to provide a mixin.
+
+This example shows ther overall construct:
+```kotlin
+open class MyComponentClass : /* ... */ {
+    // pass the available element as parameter -> this can only be instanciated within the `render` method call stack!
+    class EventsContext(private val element: RenderContext, /* pass Flows / Stores as needed */) :
+        EventContext<HTMLElement> by element // apply pass element as mixin
+
+    // expose an events context within the configuration DSL
+    val events = ComponentProperty<EventsContext<T>.() -> Unit> {}
+}
+```
+
+There are two different flavors, how the custom events can be exposed:
+- pass them directly into the context class
+- pass an internal state store into the context class and derive the flows from it:
+```kotlin
+// pass flows directly into the class (example taken from `SelectField` component):
+class EventsContext<T>(private val element: RenderContext, val selected: Flow<T>) :
+    EventContext<HTMLElement> by element //                ^^^^^^^^^^^^^^^^^^^^^
+                                         //                events {
+                                         //                    selected handledBy someHandler
+                                         //                }
+
+// pass a whole store and derive the events from it (example taken from `DataTable` component):
+class EventsContext<T, I>(element: RenderContext, rowSelectionStore: RowSelectionStore<T, I>) :
+    EventContext<HTMLElement> by element {
+    val selectedRows: Flow<List<T>> = rowSelectionStore.selectedData
+    val selectedRow: Flow<T?> = rowSelectionStore.selectedData.map { it.firstOrNull() }
+    val dbClicks: Flow<T> = rowSelectionStore.dbClickedRow
+}
+// leads to:
+// events {
+//     selectedRows handledBy ...
+//     selectedRowhandledBy ...
+//     dbClickshandledBy ...
+// }
+```
+
 ## Item XY: Never expose an internal Store
 Do not expose an internal store, so a client is never forced nor tempted to rely upon such a construct!
 (TODO: Better rational needed!)
