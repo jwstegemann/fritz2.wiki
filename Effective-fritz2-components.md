@@ -216,7 +216,31 @@ fun RenderContext.extendedFormControl(
 ```
 
 ## Item XY: Pass additional Parameters into Constructor
-If a component needs additional parameters (see Item
+If a component needs additional parameters (see Item XY), always inject those into the constructor of the component class.
+
+Example:
+```kotlin
+// provide ctor parameters
+open class SelectFieldComponent<T>(protected val items: List<T>, protected val value: Store<T>? = null) : Component<Unit> {
+}
+
+fun <T> RenderContext.selectField(
+    styling: BasicParams.() -> Unit = {},
+    items: List<T>, // additional parameter
+    value: Store<T>? = null, // additional parameter
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "selectField",
+    build: SelectFieldComponent<T>.() -> Unit,
+) {
+    SelectFieldComponent(items, value).apply(build).render(this, styling, baseClass, id, prefix)
+    //                   ^^^^^^^^^^^^                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    //                   pass them here                    respect base interfaces, so no possibilty to inject them here!
+}
+```
+
+Remember to respect [Item XY](Item XY: Use the base Types for Components), so there is no possibility to pass them directly into the `render` method!
+
 
 # 4. Configuration + Contexts
 - use basic helper types for configuration (`ComponentProperty` and its friends)
