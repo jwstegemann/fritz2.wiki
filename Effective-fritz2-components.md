@@ -404,6 +404,18 @@ Be aware that this `element context` does **not substitute** the native `events`
 
 It is acceptable, that a client might override component's configuration by setting native attributes within the `element` context. This is a well known dilemma, but the feature defeats the danger in this case!
 
+If a component absolutely needs to expose more than one base element, the context should be renamed to use the plural form `elements` and offer domain specific named sub-contexts for each element context. Have a look at the following (completely hypothetically!) example:
+```kotlin
+checkBoxGroup {
+    elements {
+        group { // ``Div -> Unit``
+        }
+        inputs { // ``Input -> Unit``
+        }
+    }
+}
+```
+
 
 # 5. Styling + Theme
 - foster consistent appearance by relying on the theme as much as possible
