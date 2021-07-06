@@ -116,6 +116,24 @@ fun <T> RenderContext.selectField(
 }
 ```
 
+Do therefore not allow to set those within the component's configuration DSL:
+
+Bad:
+```kotlin
+val someItems = listOf("Dos", "Donts")
+selectField() {
+    // Do NOT offer this
+    items(someItems)
+}
+```
+
+Good:
+```kotlin
+val someItems = listOf("Dos", "Donts")
+selectField(items = someItems) {
+}
+```
+
 ## Item 7: Respect additional Parameter Sequence
 Additonal parameters should follow this ruleset:
 1. mandatory parameters
