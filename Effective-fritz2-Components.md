@@ -309,6 +309,15 @@ myComponent {
 - use *function* snytax for context free values
 - use *function expression* syntax for context aware values
 
+## Item XY: Prefer static Properties over dynamic Properties
+In order to make a part of a component dynamic, there must be some kind of `Flow` passed into the component. This is the well known basic way, fritz2 realizes reactive behaviour. As this complicates the overall state managing within a component and will require more resources, prefer to stick to static values for offered properties. You should follow those decision thoughts:
+- Is a property directly related to the core dynamic functionality of a component? (for example the `value` of an input, which might change from the outside, a validation message for a form, which is definitly dependent from the input, etc.)
+- Is there a common use case, that some additional property will need to react to some external `Flow`? (Imagine the label of a [FormControl](https://components.fritz2.dev/#FormControl) that probably can change due to some former input of a user)
+
+If those questions can be answered by *"yes"*, then enable the component to also accept a `Flow<T>` additionally to a static `T`. This will prohibit the complete re-rendering of the whole component and is therefore a good trade-off!
+
+If the reaction to some flow is rather an edge case, then prefer to stick with a static property value! (As example think of the selection mode of a [DataTable](https://components.fritz2.dev/#DataTable): this will in general be a design decision and is not common to change based upon some application state!) A re-rendering of the component will be the consequence, but this will not happen for most cases. The easier internal rendering, code structure and the much lower memory footprint counts much more!
+
 ## Item XY: Property Declarations must be commutative
 The configuration DSL should be commutative and not require a certain sequence!
 ```kotlin
