@@ -34,7 +34,7 @@ package dev.fritz2.components
     ```
 - respect the details in [chapter 2](#2-factory-functions).
 
-## Item 3: Create one Component Class
+## Item 3: Create at least one Component Class
 - create a sub-package with the name of the factory function as package name:
     ```kotlin
     // related in package `dev.fritz2.components`
@@ -49,6 +49,17 @@ package dev.fritz2.components
     ```
 - the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
 - respect the details in [chapter 3](#3-component-classes)
+
+## Item XY: Provide API documentation
+A component should comply to the API documentation standards of fritz2 in general:
+- use [KDoc](https://kotlinlang.org/docs/kotlin-doc.html) and its markup
+- document at least all public, none trivial code components (classes, functions, methods, fields)
+
+Apply the following special requirements for components:
+- write a rather small documentation with a common usage example at the factory function in order to enable the user to get started (like the first usage section within the KitchenSink demos!). Add a ``@see`` targeting the corresponding component class
+- write a full and exhaustive documentation with edge case examples and so on at the component class.
+
+This way the user gets basic knowledge about a component by just hovering the factory function within the IDE (so no navigation action is needed at first sight!). For deeper knowledge he must then follow the `@see` links, which is totally acceptable.
 
 # 2. Factory Functions
 
