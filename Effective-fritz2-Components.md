@@ -17,7 +17,7 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item 205: Offer a Store for automatic State Handling](#item-205-offer-a-store-for-automatic-state-handling)
   - [Item 206: Add mandatory parameters to Factory Function](#item-206-add-mandatory-parameters-to-factory-function)
   - [Item 207: Respect additional Parameter Sequence](#item-207-respect-additional-parameter-sequence)
-  - [Item 208: Consider the Store's Id as Default Value for Id Parameter](#item-208-consider-the-store's-id-as-default-value-for-id-parameter)
+  - [Item 208: Consider the Store's Id as Default Value for Id Parameter](#item-208-consider-the-stores-id-as-default-value-for-id-parameter)
 - [300: Component Classes](#300-component-classes)
   - [Item 301: Use the base Types for Components](#item-301-use-the-base-types-for-components)
   - [Item 302: Try to make a Component Class open for Extension](#item-302-try-to-make-a-component-class-open-for-extension)
