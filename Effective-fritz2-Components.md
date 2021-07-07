@@ -105,7 +105,12 @@ fun <T> RenderContext.selectField(
 }
 ```
 
-## Item 204: Offer a Store for automatic State Handling
+## Item 204: Use Standard Naming Conventions for additional Parameters
+- `value` or `values` for central state store or initial value. Examples are [Checkbox](https://components.fritz2.dev/#Checkbox) or [CheckboxGroup](https://components.fritz2.dev/#Checkbox) or [Slider](https://components.fritz2.dev/#Slider) for both variants.
+- `items` for a list of items, the user will have to choose from. Examples are [RadioGroup](https://components.fritz2.dev/#RadioGroup) for a static list and [TypeAhead](https://components.fritz2.dev/#TypeAhead) for a `Flow` based list.
+- use domain specific names, if those fit best. Example is `rows` (instead of `values`) of [DataTable](https://components.fritz2.dev/#DataTable) component.
+
+## Item 205: Offer a Store for automatic State Handling
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
 - Choose an appropriate type for `T`; prefer a standard type over some custom type.
 - You could also let `T` remain generic if this fits best! (Example: [SelectField](https://components.fritz2.dev/#SelectField))
@@ -122,7 +127,7 @@ inputField(value = userNameStore) {
 }
 ```
 
-## Item 205: Add mandatory parameters to Factory Function
+## Item 206: Add mandatory parameters to Factory Function
 If a component could not work properly without some external data / configuration, add a mandatory parameter into the parameter list of the factories of your component!
 
 Example: A [SelectField](https://components.fritz2.dev/#SelectField) could not work without a list of items to choose from. So it requires this as parameter:
@@ -158,12 +163,12 @@ selectField(items = someItems) {
 }
 ```
 
-## Item 206: Respect additional Parameter Sequence
+## Item 207: Respect additional Parameter Sequence
 Additonal parameters should follow this ruleset:
 1. mandatory parameters
 2. optional parameters
 
-## Item 207: Consider the Store's Id as Default Value for Id Parameter
+## Item 208: Consider the Store's Id as Default Value for Id Parameter
 If the component accepts an optional store, consider to take its `id` property and pass it down to the component's `render` method. This way the client is not forced to pass an Id, but gains automatically functionality depending on the correct usage of an Id.
 
 Of course the client must pass an Id into its `Store`, but for the common use case when working with sub-stores and `FormControl`s, this works out of the box:
