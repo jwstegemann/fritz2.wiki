@@ -278,6 +278,24 @@ Remember to respect [Item XY](Item XY: Use the base Types for Components), so th
 - never inject parameters into the component's main context `myComponent { foo -> ... }`
 - instead inject parameters into sub contexts (styling and content functions)
 
+## Items XY: Choose correct Syntax for Property
+There are two flavours of *syntax* available within the component configuration DSLs:
+```kotlin
+myComponent {
+    // context free values
+    enabled(true)
+    label("foo")
+
+    // context based values
+    size { small } // context is `Sizes` type defined in `Theme`
+    items { // context is `RenderContext`
+        p { ... }
+    }
+}
+```
+- use *function* snytax for context free values
+- use *function expression* syntax for context aware values
+
 ## Item XY: Property Declarations must be commutative
 The configuration DSL should be commutative and not require a certain sequence!
 ```kotlin
