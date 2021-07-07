@@ -4,14 +4,14 @@ All items result from deep thoughts and lessons learned from the core team of fr
 
 In order to enable you to communicate with the number of an item, those will remain *stable*!
 
-- [1. Coding structure](#1-coding-structure)
-- [2. Factory Functions](#2-factory-functions)
-- [3. Component Classes](#3-component-classes)
-- [4. Configuration DSL](#4-configuration-dsl)
-- [5. Styling and Theme Usage](#5-styling-and-theme-usage)
-- [6. Advanced Topics](#6-advanced-topics)
+- [100. Coding structure](#1-coding-structure)
+- [200. Factory Functions](#2-factory-functions)
+- [300. Component Classes](#3-component-classes)
+- [400. Configuration DSL](#4-configuration-dsl)
+- [500. Styling and Theme Usage](#5-styling-and-theme-usage)
+- [600. Advanced Topics](#6-advanced-topics)
 
-# 1. Coding structure
+# 100. Coding structure
 
 ## Item 1: Choose right Package
 Within fritz2 choose the package `dev.fritz2.components` for new components.
@@ -74,7 +74,7 @@ Apply the following special requirements for components:
 
 This way the user gets basic knowledge about a component by just hovering the factory function within the IDE (so no navigation action is needed at first sight!). For deeper knowledge he must then follow the `@see` links, which is totally acceptable.
 
-# 2. Factory Functions
+# 200. Factory Functions
 
 ## Item XY: Do not use an HTML Tag Name
 Avoid to choose a name for a factory function that collides with HTML default elements:
@@ -216,7 +216,7 @@ open fun inputField(
 }
 ```
 
-# 3. Component Classes
+# 300. Component Classes
 - structure / best pratice of render methode
 - Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
@@ -307,7 +307,7 @@ fun <T> RenderContext.selectField(
 Remember to respect [Item XY](Item XY: Use the base Types for Components), so there is no possibility to pass them directly into the `render` method!
 
 
-# 4. Configuration DSL
+# 400. Configuration DSL
 - use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
 - try to group related properties into sub contexts
@@ -590,10 +590,10 @@ checkBoxGroup {
 ```
 
 
-# 5. Styling and Theme Usage
+# 500. Styling and Theme Usage
 - foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
 - consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
 
-# 6. Advanced Topics
+# 600. Advanced Topics
 - custom / new mixins
