@@ -4,12 +4,12 @@ All items result from deep thoughts and lessons learned from the core team of fr
 
 In order to enable you to communicate with the number of an item, those will remain *stable*!
 
-[1. Coding structure](#1-coding-structure)
-[2. Factory Functions](#2-factory-functions)
-[3. Component Classes](#3-component-classes)
-[4. Configuration DSL](#4-configuration-dsl)
-[5. Styling and Theme Usage](#5-styling-and-theme-usage)
-[6. Advanced Features](#6-advanced-features)
+- [1. Coding structure](#1-coding-structure)
+- [2. Factory Functions](#2-factory-functions)
+- [3. Component Classes](#3-component-classes)
+- [4. Configuration DSL](#4-configuration-dsl)
+- [5. Styling and Theme Usage](#5-styling-and-theme-usage)
+- [6. Advanced Features](#6-advanced-features)
 
 # 1. Coding structure
 
