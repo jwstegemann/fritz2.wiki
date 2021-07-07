@@ -85,7 +85,7 @@ Avoid to choose a name for a factory function that collides with HTML default el
 - explain sense / importance of return value
 - see issue #378
 
-## Item 203: Add additional Parameters between first and second Standard Parameters
+## Item 203: Add additional Parameters between first and second Standard Parameter
 If a component needs additional parameters, always insert them between the first parameter (`styling`) and the second standard parameter (`baseClass`). This fosters a consistent API usage throughout the whole framework and supports clients to memoize the sequence.
 
 Example:
@@ -230,7 +230,7 @@ For a new component class always implement *exactly one* of the following compon
 - `ManagedComponent<T>` for all components, that are rendered beneath a specific, universal DOM node. Examples are [Modals](https://components.fritz2.dev/#Modal) and [Toasts](https://components.fritz2.dev/#Toast). Both are not rendered at the place in DOM, where the component is declared, but beneath an app global DOM node, that manages their rendering and destruction.
 - `Component<T>` for all other components. 
 
-Both interfaces enforces the implementation of a `render` method, which should be used as central starting point within the component's whole rendering process. The generic type `T` designates the return type of those `render` methods. See [Item 4](#item-4-choose-return-type-appropriately) for details.
+Both interfaces enforces the implementation of a `render` method, which should be used as central starting point within the component's whole rendering process. The generic type `T` designates the return type of those `render` methods. See [Item 202](#item-202-choose-return-type-appropriately) for details.
 
 ## Item 302: Try to make a Component Class open for Extension
 Prefer to decalre a component class `open`, so a client can derive and extend the component. Remember to mark *relevant* properties either as `public` or at least `protected` in order to allow customizations.
