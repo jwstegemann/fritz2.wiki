@@ -282,6 +282,87 @@ someComponent {
 }
 ```
 
+Such sequential couplings often arise, if one property is dependent on another. There are two known variants of such a dependency:
+A.) Two properties hold the data, that the component should use
+B.) A pure *calculated* property depends on the value of two or more others
+
+Examples for option (A) can be found in [FormControl](https://components.fritz2.dev/#FormControl) component: The validation messages can either be automatically taken from the store of a control or explicitly defined within the DSL of `FormControlComponent` class. As only one source can finally be taken as result, the choice taking must be deferred until all configuration is finished, so not the *first* apperance within the DSL wins, but a clear and deterministic (and of course documented!) sequence of choice can be applied:
+```kotlin
+// simplified example from FormControlComponent
+
+// properties of FormControl
+val validationMessage = ComponentProperty<() -> Flow<ComponentValidationMessage?>?> { null }
+val validationMessages = ComponentProperty<() -> Flow<List<ComponentValidationMessage>>?> { null }
+// store is property of emebedded control
+
+class ValidationResult(val messages: Flow<List<ComponentValidationMessage>>?) {
+    companion object {
+        fun <T> builderOf(formControl: FormControlComponent, store: Store<T>? = null): () -> ValidationResult = {
+            //                                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+            //                                                                         create a closure, so execution 
+            //                                                                         is deferred!
+            ValidationResult(
+                // at first try to grab a single explicit defined message form `validationMessage` property
+                (formControl.validationMessage.value()?.map { if (it == null) emptyList() else listOf(it) }
+                    // if first is null, try at second to grab multiple explicit defined 
+                    // messages form `validationMessages` property
+                    ?: formControl.validationMessages.value()) 
+                    // if this is also null, use the messages from the store of a control
+                    ?: store?.validationMessages())
+        }
+    }
+}
+```
+
+Example (B) can be found within the [DataTable](https://components.fritz2.dev/#DataTable) component. The selection mode is dependent either on the `single` or `multi` sub-contexts. The choice is based upon the determined semantic to always prefer the `SelectionMode.Single`, no matter if both properties are provided:
+
+```kotlin
+class SelectionContext<T, I> {
+    // sub contexts `Single` and `Multi` omitted
+
+    internal var single: Single<T>? = null
+    fun single(value: Single<T>.() -> Unit) {
+        single = Single<T>().apply(value)
+    }
+
+    internal var multi: Multi<T>? = null
+    fun multi(value: Multi<T>.() -> Unit) {
+        multi = Multi<T>().apply(value)
+    }
+
+    // purely calculated property: Must be deferred until first access,
+    // so all configuration has been done and can be considered
+    val selectionMode by lazy {
+        when {
+            // `single` context always beats `multi`!
+            // it does not matter, if a client would provide both
+            // and the sequence does not matter either!
+            single != null -> {
+                SelectionMode.Single
+            }
+            multi != null -> {
+                SelectionMode.Multi
+            }
+            else -> {
+                SelectionMode.None
+            }
+        }
+    }
+}
+
+// example configurations:
+selection {
+    multi { /* ... */ }
+    single { /* ... */ }
+}
+
+selection {
+    single { /* ... */ }
+    multi { /* ... */ }
+}
+
+// resultselectionMode == SelectionMode.Single in both cases!
+```
 
 ## Item XY: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
