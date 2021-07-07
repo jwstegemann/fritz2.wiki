@@ -312,6 +312,45 @@ fun <T> RenderContext.selectField(
 
 Remember to respect [Item 301](#item-301-use-the-base-types-for-components), so there is no possibility to pass them directly into the `render` method!
 
+## Item 304: Consider to separate Configuration from Rendering
+If a component gets too large with lots of different features and configuration options, consider to separate the configuration context from the rendering core functionality.
+
+This can be achieved by a simple pattern, that uses delegation:
+```kotlin
+// define at least one interface for the configuration aspects
+// (all stuff that can be configured within the DSL!)
+interface MyComponentContext {
+    val propertyA: ComponentProperty<String>
+    val propertyB: ComponentProperty<Int>
+    // the configuration can be splitted even more in sub contexts!
+    val MySpecialSubContext: ComponentProperty<MySpecialSubContext>
+}
+
+class MyComponentContextMixin : MyComponentContext {
+    // implement all
+}
+
+class MyComponent : Component<Div>, MyComponentContext by MyComponentContextMixin() {
+//                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+//                                  implement and delegate!
+//                                  no configuration code remains, only rendering stuff!
+
+    // ... and so on
+}
+
+// factory function can remain without changes:
+fun RenderContext.myComponent(
+    styling: BasicParams.() -> Unit = {},
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "dropdown",
+    build: MyComponent.() -> Unit, // could also be changed to `MyComponentContext`
+) {
+    MyComponent().apply(build).render(this, styling, baseClass, id, prefix)
+}
+```
+
+As example you might take a look at the [DataTable](https://components.fritz2.dev/#DataTable) component.
 
 # 400. Configuration DSL
 - use mixins and their interfaces to harmonize API + increase resuability
