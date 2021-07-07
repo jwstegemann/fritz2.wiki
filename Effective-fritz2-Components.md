@@ -4,16 +4,16 @@ All items result from deep thoughts and lessons learned from the core team of fr
 
 In order to enable you to communicate with the number of an item, those will remain *stable*!
 
-- [100. Coding structure](#1-coding-structure)
-- [200. Factory Functions](#2-factory-functions)
-- [300. Component Classes](#3-component-classes)
-- [400. Configuration DSL](#4-configuration-dsl)
-- [500. Styling and Theme Usage](#5-styling-and-theme-usage)
-- [600. Advanced Topics](#6-advanced-topics)
+- [100. Coding structure](#100-coding-structure)
+- [200. Factory Functions](#200-factory-functions)
+- [300. Component Classes](#300-component-classes)
+- [400. Configuration DSL](#400-configuration-dsl)
+- [500. Styling and Theme Usage](#500-styling-and-theme-usage)
+- [600. Advanced Topics](#600-advanced-topics)
 
 # 100. Coding structure
 
-## Item 1: Choose right Package
+## Item 101: Choose right Package
 Within fritz2 choose the package `dev.fritz2.components` for new components.
 ```kotlin
 package dev.fritz2.components
@@ -32,7 +32,7 @@ package dev.fritz2.components
     ```
 - try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package with offers a common base for `FormControl` and `FormGroup`
 
-## Item 2: Create at least one Factory Function
+## Item 102: Create at least one Factory Function
 - The factory function for a component *must* be an extension function of `RenderContext` interface!
 - It should at least offer the following parameters strictly following the seqeunce and default values:
     ```kotlin
@@ -45,9 +45,9 @@ package dev.fritz2.components
         build: GenericThingComponent.() -> Unit = {}
     ) : Tag // specific type like `Div`, `P` or alike
     ```
-- respect the details in [chapter 2](#2-factory-functions).
+- respect the details in section [200. Factory Functions](#200-factory-functions).
 
-## Item 3: Create at least one Component Class
+## Item 103: Create at least one Component Class
 - create a sub-package with the name of the factory function as package name:
     ```kotlin
     // related in package `dev.fritz2.components`
@@ -61,9 +61,9 @@ package dev.fritz2.components
     }
     ```
 - the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
-- respect the details in [chapter 3](#3-component-classes)
+- respect the details in section [300. Component Classes](#300-component-classes)
 
-## Item XY: Provide API documentation
+## Item 104: Provide API documentation
 A component should comply to the API documentation standards of fritz2 in general:
 - use [KDoc](https://kotlinlang.org/docs/kotlin-doc.html) and its markup
 - document at least all public, none trivial code components (classes, functions, methods, fields)
@@ -76,16 +76,16 @@ This way the user gets basic knowledge about a component by just hovering the fa
 
 # 200. Factory Functions
 
-## Item XY: Do not use an HTML Tag Name
+## Item 201: Do not use an HTML Tag Name
 Avoid to choose a name for a factory function that collides with HTML default elements:
 - bad: `input`
 - good: `inputField`
 
-## Item 4: Choose return Type appropriately
+## Item 202: Choose return Type appropriately
 - explain sense / importance of return value
 - see issue #378
 
-## Item XY: Add additional Parameters between first and second Standard Parameters
+## Item 203: Add additional Parameters between first and second Standard Parameters
 If a component needs additional parameters, always insert them between the first parameter (`styling`) and the second standard parameter (`baseClass`). This fosters a consistent API usage throughout the whole framework and supports clients to memoize the sequence.
 
 Example:
@@ -105,7 +105,7 @@ fun <T> RenderContext.selectField(
 }
 ```
 
-## Item 5: Offer a Store for automatic State Handling
+## Item 204: Offer a Store for automatic State Handling
 - If a component depends on external state, like an innitial value and the final result value, consider to offer a `Store<T>` as optional or even mandatory parameter. 
 - Choose an appropriate type for `T`; prefer a standard type over some custom type.
 - You could also let `T` remain generic if this fits best! (Example: [SelectField](https://components.fritz2.dev/#SelectField))
@@ -122,7 +122,7 @@ inputField(value = userNameStore) {
 }
 ```
 
-## Item 6: Add mandatory parameters to Factory Function
+## Item 205: Add mandatory parameters to Factory Function
 If a component could not work properly without some external data / configuration, add a mandatory parameter into the parameter list of the factories of your component!
 
 Example: A [SelectField](https://components.fritz2.dev/#SelectField) could not work without a list of items to choose from. So it requires this as parameter:
@@ -158,12 +158,12 @@ selectField(items = someItems) {
 }
 ```
 
-## Item 7: Respect additional Parameter Sequence
+## Item 206: Respect additional Parameter Sequence
 Additonal parameters should follow this ruleset:
 1. mandatory parameters
 2. optional parameters
 
-## Item 8: Consider the Store's Id as Default Value for Id Parameter
+## Item 207: Consider the Store's Id as Default Value for Id Parameter
 If the component accepts an optional store, consider to take its `id` property and pass it down to the component's `render` method. This way the client is not forced to pass an Id, but gains automatically functionality depending on the correct usage of an Id.
 
 Of course the client must pass an Id into its `Store`, but for the common use case when working with sub-stores and `FormControl`s, this works out of the box:
@@ -220,14 +220,14 @@ open fun inputField(
 - structure / best pratice of render methode
 - Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
-## Item XY: Use the base Types for Components
+## Item 301: Use the base Types for Components
 For a new component class always implement *exactly one* of the following component interfaces:
 - `ManagedComponent<T>` for all components, that are rendered beneath a specific, universal DOM node. Examples are [Modals](https://components.fritz2.dev/#Modal) and [Toasts](https://components.fritz2.dev/#Toast). Both are not rendered at the place in DOM, where the component is declared, but beneath an app global DOM node, that manages their rendering and destruction.
 - `Component<T>` for all other components. 
 
 Both interfaces enforces the implementation of a `render` method, which should be used as central starting point within the component's whole rendering process. The generic type `T` designates the return type of those `render` methods. See [Item 4](#item-4-choose-return-type-appropriately) for details.
 
-## Item XY: Try to make a Component Class open for Extension
+## Item 302: Try to make a Component Class open for Extension
 Prefer to decalre a component class `open`, so a client can derive and extend the component. Remember to mark *relevant* properties either as `public` or at least `protected` in order to allow customizations.
 
 A good example is the [FormControl]() component, which needs to be open in order to provide new component factory methods for custome forms:
@@ -280,7 +280,7 @@ open class LinkButtonComponent : PushButtonComponent() {
 }
 ```
 
-## Item XY: Pass additional Parameters into Constructor
+## Item 303: Pass additional Parameters into Constructor
 If a component needs additional parameters (see Item XY), always inject those into the constructor of the component class.
 
 Example:
@@ -304,7 +304,7 @@ fun <T> RenderContext.selectField(
 }
 ```
 
-Remember to respect [Item XY](Item XY: Use the base Types for Components), so there is no possibility to pass them directly into the `render` method!
+Remember to respect [Item 301](#item-301-use-the-base-types-for-components), so there is no possibility to pass them directly into the `render` method!
 
 
 # 400. Configuration DSL
