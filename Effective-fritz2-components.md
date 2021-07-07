@@ -282,9 +282,9 @@ someComponent {
 }
 ```
 
-Such sequential couplings often arise, if one property is dependent on another. There are two known variants of such a dependency:
-A.) Two properties hold the data, that the component should use
-B.) A pure *calculated* property depends on the value of two or more others
+For all independent properties this is no problem, but if two or more properties are dependent on each other, sequential coupling arises. There are two known variants of such a dependency:
+- A.) Two properties hold the data, that the component should use
+- B.) A pure *calculated* property depends on the value of two or more others
 
 Examples for option (A) can be found in [FormControl](https://components.fritz2.dev/#FormControl) component: The validation messages can either be automatically taken from the store of a control or explicitly defined within the DSL of `FormControlComponent` class. As only one source can finally be taken as result, the choice taking must be deferred until all configuration is finished, so not the *first* apperance within the DSL wins, but a clear and deterministic (and of course documented!) sequence of choice can be applied:
 ```kotlin
