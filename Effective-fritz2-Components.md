@@ -278,6 +278,7 @@ open class LinkButtonComponent : PushButtonComponent() {
             a {
                 this@LinkButtonComponent.href(this)
                 this@LinkButtonComponent.target(this)
+                // call parent implementation to render the standard button elements
                 super.render(this, styling, baseClass, id, prefix)
             }
         }
