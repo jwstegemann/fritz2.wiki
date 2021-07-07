@@ -4,14 +4,38 @@ All items result from deep thoughts and lessons learned from the core team of fr
 
 In order to enable you to communicate with the number of an item, those will remain *stable*!
 
-- [100. Coding structure](#100-coding-structure)
-- [200. Factory Functions](#200-factory-functions)
-- [300. Component Classes](#300-component-classes)
-- [400. Configuration DSL](#400-configuration-dsl)
-- [500. Styling and Theme Usage](#500-styling-and-theme-usage)
-- [600. Advanced Topics](#600-advanced-topics)
+- [100: Coding structure](#100-coding-structure)
+  - [Item 101: Choose right Package](#item-101-choose-right-package)
+  - [Item 102: Create at least one Factory Function](#item-102-create-at-least-one-factory-function)
+  - [Item 103: Create at least one Component Class](#item-103-create-at-least-one-component-class)
+  - [Item 104: Provide API documentation](#item-104-provide-api-documentation)
+- [200: Factory Functions](#200-factory-functions)
+  - [Item 201: Do not use an HTML Tag Name](#item-201-do-not-use-an-html-tag-name)
+  - [Item 202: Choose return Type appropriately](#item-202-choose-return-type-appropriately)
+  - [Item 203: Add additional Parameters between first and second Standard Parameter](#item-203-add-additional-parameters-between-first-and-second-standard-parameter)
+  - [Item 204: Use Standard Naming Conventions for additional Parameters](#item-204-use-standard-naming-conventions-for-additional-parameters)
+  - [Item 205: Offer a Store for automatic State Handling](#item-205-offer-a-store-for-automatic-state-handling)
+  - [Item 206: Add mandatory parameters to Factory Function](#item-206-add-mandatory-parameters-to-factory-function)
+  - [Item 207: Respect additional Parameter Sequence](#item-207-respect-additional-parameter-sequence)
+  - [Item 208: Consider the Store's Id as Default Value for Id Parameter](#item-208-consider-the-store's-id-as-default-value-for-id-parameter)
+- [300: Component Classes](#300-component-classes)
+  - [Item 301: Use the base Types for Components](#item-301-use-the-base-types-for-components)
+  - [Item 302: Try to make a Component Class open for Extension](#item-302-try-to-make-a-component-class-open-for-extension)
+  - [Item 303: Pass additional Parameters into Constructor](#item-303-pass-additional-parameters-into-constructor)
+  - [Item 304: Consider to separate Configuration from Rendering](#item-304-consider-to-separate-configuration-from-rendering)
+- [400: Configuration DSL](#400-configuration-dsl)
+  - [Item XY: Choose correct Syntax for Property](#item-xy-choose-correct-syntax-for-property)
+  - [Item XY: Prefer static Properties over dynamic Properties](#item-xy-prefer-static-properties-over-dynamic-properties)
+  - [Item XY: Property Declarations must be commutative](#item-xy-property-declarations-must-be-commutative)
+  - [Item XY: Always expose an explicit Event Context](#item-xy-always-expose-an-explicit-event-context)
+  - [Item XY: Use existing Mixin for exposing native Event Context](#item-xy-use-existing-mixin-for-exposing-native-event-context)
+  - [Item XY: Expose a custom Event Context for Domain specific Events](#item-xy-expose-a-custom-event-context-for-domain-specific-events)
+  - [Item XY: Never expose an internal Store](#item-xy-never-expose-an-internal-store)
+  - [Item XY: Consider to expose the wrapped HTML Element for thin Wrappers](#item-xy-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
+- [500: Styling and Theme Usage](#500-styling-and-theme-usage)
+- [600: Advanced Topics](#600-advanced-topics)
 
-# 100. Coding structure
+# 100: Coding structure
 
 ## Item 101: Choose right Package
 Within fritz2 choose the package `dev.fritz2.components` for new components.
@@ -45,7 +69,7 @@ package dev.fritz2.components
         build: GenericThingComponent.() -> Unit = {}
     ) : Tag // specific type like `Div`, `P` or alike
     ```
-- respect the details in section [200. Factory Functions](#200-factory-functions).
+- respect the details in section [200: Factory Functions](#200-factory-functions).
 
 ## Item 103: Create at least one Component Class
 - create a sub-package with the name of the factory function as package name:
@@ -61,7 +85,7 @@ package dev.fritz2.components
     }
     ```
 - the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
-- respect the details in section [300. Component Classes](#300-component-classes)
+- respect the details in section [300: Component Classes](#300-component-classes)
 
 ## Item 104: Provide API documentation
 A component should comply to the API documentation standards of fritz2 in general:
@@ -74,7 +98,7 @@ Apply the following special requirements for components:
 
 This way the user gets basic knowledge about a component by just hovering the factory function within the IDE (so no navigation action is needed at first sight!). For deeper knowledge he must then follow the `@see` links, which is totally acceptable.
 
-# 200. Factory Functions
+# 200: Factory Functions
 
 ## Item 201: Do not use an HTML Tag Name
 Avoid to choose a name for a factory function that collides with HTML default elements:
@@ -221,7 +245,7 @@ open fun inputField(
 }
 ```
 
-# 300. Component Classes
+# 300: Component Classes
 
 ## Item 301: Use the base Types for Components
 For a new component class always implement *exactly one* of the following component interfaces:
@@ -350,7 +374,7 @@ fun RenderContext.myComponent(
 
 As example you might take a look at the [DataTable](https://components.fritz2.dev/#DataTable) component.
 
-# 400. Configuration DSL
+# 400: Configuration DSL
 - use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
 - try to group related properties into sub contexts
@@ -633,10 +657,10 @@ checkBoxGroup {
 ```
 
 
-# 500. Styling and Theme Usage
+# 500: Styling and Theme Usage
 - foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
 - consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
 
-# 600. Advanced Topics
+# 600: Advanced Topics
 - custom / new mixins
