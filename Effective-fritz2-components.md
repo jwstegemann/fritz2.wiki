@@ -1,14 +1,15 @@
-This design guide should give advice and good rationals and examples when creating a new component, that should fit into the fritz2 component space. Every single rule or advice is given as one unique numbered item. If a component complies to all items, it will offer a very good usable API, that will work well together with all firtz2's core components and all other components compliant to those rules. 
+This design guide should give advice and good rationals and examples when creating a new component, that should fit into the fritz2 component space. Every single rule or advice is given as one unique numbered item. If a component complies to all items, it will offer a very good usable API, that will work well together with all fritz2's core components and all other components compliant to those rules. 
 
-All items result from deep thoughts and lessons learned from the core team of fritz2 and are applied to all built-in components of fritz2. They are carefully crafted in order to examine all different aspects of component design, from technical source code organisation, to core functionalities towards visual appearance by staling and theming topics.
+All items result from deep thoughts and lessons learned from the core team of fritz2 and are applied to all built-in components of fritz2. They are carefully crafted in order to examine all different aspects of component design, from technical source code organisation, to core functionalities towards visual appearance by styling and theming topics.
 
 In order to enable you to communicate with the number of an item, those will remain *stable*!
 
 [1. Coding structure](#1-coding-structure)
 [2. Factory Functions](#2-factory-functions)
-[2. Factory Functions](#2-factory-functions)
-[2. Factory Functions](#2-factory-functions)
-[2. Factory Functions](#2-factory-functions)
+[3. Component Classes](#3-component-classes)
+[4. Configuration DSL](#4-configuration-dsl)
+[5. Styling and Theme Usage](#5-styling-and-theme-usage)
+[6. Advanced Features](#6-advanced-features)
 
 # 1. Coding structure
 
@@ -281,7 +282,7 @@ fun <T> RenderContext.selectField(
 Remember to respect [Item XY](Item XY: Use the base Types for Components), so there is no possibility to pass them directly into the `render` method!
 
 
-# 4. Configuration + Contexts
+# 4. Configuration DSL
 - use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
 - try to group related properties into sub contexts
@@ -555,10 +556,10 @@ checkBoxGroup {
 ```
 
 
-# 5. Styling + Theme
+# 5. Styling and Theme Usage
 - foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
 - consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
 
-# 5. Advances Topics
+# 5. Advanced Topics
 - custom / new mixins
