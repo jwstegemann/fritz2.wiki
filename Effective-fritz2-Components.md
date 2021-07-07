@@ -44,7 +44,7 @@ package dev.fritz2.components
 ```
 
 - at least put the factory function into this package, so the client only needs to refer to this one package to use it.
-- try to avoid putting too much into this package!
+- try to avoid putting too much into this base package!
 - prefer to use sub-packages specific to a component's name:
     ```kotlin
     dev.fritz2.components/
@@ -54,12 +54,15 @@ package dev.fritz2.components
        ├─ otherRelatedStuff.kt
 
     ```
+- put at least the component class into the specific sub-package!
 - try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package with offers a common base for `FormControl` and `FormGroup`
 
 ## Item 102: Create at least one Factory Function
 - The factory function for a component *must* be an extension function of `RenderContext` interface!
 - It should at least offer the following parameters strictly following the seqeunce and default values:
     ```kotlin
+    package dev.fritz2.components
+
     fun RenderContext.genericThing(
         styling: BasicParams.() -> Unit = {},
         // additional arguments are placed here, e.g. stores, lists of items, ...
@@ -69,20 +72,25 @@ package dev.fritz2.components
         build: GenericThingComponent.() -> Unit = {}
     ) : Tag // specific type like `Div`, `P` or alike
     ```
+- it should be part of the main component's package `dev.fritz2.components`
 - respect the details in section [200: Factory Functions](#200-factory-functions).
 
 ## Item 103: Create at least one Component Class
 - create a sub-package with the name of the factory function as package name:
     ```kotlin
-    // related in package `dev.fritz2.components`
-    fun RenderContext.genericThing(
-    )
-
     // file for corresponding component class
     package dev.fritz2.components.genericThing
+    //                            ^^^^^^^^^^^^
+    //                            use name of the (main) factory function
 
     open class GenericThingComponent() : ParentInterface {
     }
+    ```
+    Remember the factory function is:
+    ```kotlin
+    package dev.fritz2.components
+    fun RenderContext.genericThing(
+    )
     ```
 - the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
 - respect the details in section [300: Component Classes](#300-component-classes)
