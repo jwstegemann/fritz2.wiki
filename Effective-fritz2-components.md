@@ -1,3 +1,15 @@
+This design guide should give advice and good rationals and examples when creating a new component, that should fit into the fritz2 component space. Every single rule or advice is given as one unique numbered item. If a component complies to all items, it will offer a very good usable API, that will work well together with all firtz2's core components and all other components compliant to those rules. 
+
+All items result from deep thoughts and lessons learned from the core team of fritz2 and are applied to all built-in components of fritz2. They are carefully crafted in order to examine all different aspects of component design, from technical source code organisation, to core functionalities towards visual appearance by staling and theming topics.
+
+In order to enable you to communicate with the number of an item, those will remain *stable*!
+
+[1. Coding structure](#1-coding-structure)
+[2. Factory Functions](#2-factory-functions)
+[2. Factory Functions](#2-factory-functions)
+[2. Factory Functions](#2-factory-functions)
+[2. Factory Functions](#2-factory-functions)
+
 # 1. Coding structure
 
 ## Item 1: Choose right Package
