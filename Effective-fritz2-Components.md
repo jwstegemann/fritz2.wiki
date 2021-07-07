@@ -9,7 +9,7 @@ In order to enable you to communicate with the number of an item, those will rem
 - [3. Component Classes](#3-component-classes)
 - [4. Configuration DSL](#4-configuration-dsl)
 - [5. Styling and Theme Usage](#5-styling-and-theme-usage)
-- [6. Advanced Features](#6-advanced-features)
+- [6. Advanced Topics](#6-advanced-topics)
 
 # 1. Coding structure
 
@@ -253,6 +253,31 @@ fun RenderContext.extendedFormControl(
     val component = ExtendedFormControlComponent().apply(build)
     component.render(styling, baseClass, id, prefix, this)
 } 
+```
+
+Another example is the [LinkButton]() component, which derives from `PushButtonComponent` class to reuse the whole button properties, but add the typical link properties `href` and `target`. It then overrides the `render` method to wrap the standard button rendering with an anchor:
+```kotlin
+open class LinkButtonComponent : PushButtonComponent() {
+    // properties simplified
+    val href: A.() -> Unit = {}
+    val target: A.() -> Unit = {}
+
+    override fun render(
+        context: RenderContext,
+        styling: BoxParams.() -> Unit,
+        baseClass: StyleClass,
+        id: String?,
+        prefix: String
+    ) {
+        context.apply {
+            a {
+                this@LinkButtonComponent.href(this)
+                this@LinkButtonComponent.target(this)
+                super.render(this, styling, baseClass, id, prefix)
+            }
+        }
+    }
+}
 ```
 
 ## Item XY: Pass additional Parameters into Constructor
@@ -570,5 +595,5 @@ checkBoxGroup {
 - consider exposing styling facilities for aspects that may differ within one application
 - consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
 
-# 5. Advanced Topics
+# 6. Advanced Topics
 - custom / new mixins
