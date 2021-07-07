@@ -359,7 +359,7 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 - never inject parameters into the component's main context `myComponent { foo -> ... }`
 - instead inject parameters into sub contexts (styling and content functions)
 
-## Items XY: Choose correct Syntax for Property
+## Item XY: Choose correct Syntax for Property
 There are two flavours of *syntax* available within the component configuration DSLs:
 ```kotlin
 myComponent {
