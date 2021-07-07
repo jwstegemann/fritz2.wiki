@@ -222,8 +222,6 @@ open fun inputField(
 ```
 
 # 300. Component Classes
-- structure / best pratice of render methode
-- Consider separating configuration from rendering and state handling (DataTable / FormControl)
 
 ## Item 301: Use the base Types for Components
 For a new component class always implement *exactly one* of the following component interfaces:
