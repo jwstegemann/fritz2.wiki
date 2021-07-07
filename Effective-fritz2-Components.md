@@ -385,9 +385,9 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 # 400: Configuration DSL
 - use mixins and their interfaces to harmonize API + increase resuability
 - use basic helper types for configuration (`ComponentProperty` and its friends)
-- try to group related properties into sub contexts
-- configuration properties should be sequentially independant
 - naming conventions for configuration properties
+- try to avoid exposing public `var`s!
+- try to group related properties into sub contexts
 - never inject parameters into the component's main context `myComponent { foo -> ... }`
 - instead inject parameters into sub contexts (styling and content functions)
 
