@@ -267,6 +267,22 @@ Remember to respect [Item XY](Item XY: Use the base Types for Components), so th
 - never inject parameters into the component's main context `myComponent { foo -> ... }`
 - instead inject parameters into sub contexts (styling and content functions)
 
+## Item XY: Property Declarations must be commutative
+The configuration DSL should be commutative and not require a certain sequence!
+```kotlin
+// this declaration...
+someComponent {
+    a { ... }
+    b { ... }
+}
+// ... should be equivalent to
+someComponent {
+    b { ... }
+    a { ... }
+}
+```
+
+
 ## Item XY: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
 ```kotlin
