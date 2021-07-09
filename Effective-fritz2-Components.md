@@ -24,6 +24,7 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item 303: Pass additional Parameters into Constructor](#item-303-pass-additional-parameters-into-constructor)
   - [Item 304: Consider to separate Configuration from Rendering](#item-304-consider-to-separate-configuration-from-rendering)
 - [400: Configuration DSL](#400-configuration-dsl)
+  - [Item XY: Never provide Parameters within Component's Main Context](#item-xy-never-provide-parameters-within-components-main-context)
   - [Item XY: Choose correct Syntax for Property](#item-xy-choose-correct-syntax-for-property)
   - [Item XY: Prefer static Properties over dynamic Properties](#item-xy-prefer-static-properties-over-dynamic-properties)
   - [Item XY: Property Declarations must be commutative](#item-xy-property-declarations-must-be-commutative)
