@@ -24,7 +24,6 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item 303: Pass additional Parameters into Constructor](#item-303-pass-additional-parameters-into-constructor)
   - [Item 304: Consider to separate Configuration from Rendering](#item-304-consider-to-separate-configuration-from-rendering)
 - [400: Configuration DSL](#400-configuration-dsl)
-  - [Item XY: Never provide Parameters within Component's Main Context](#item-xy-never-provide-parameters-within-components-main-context)
   - [Item XY: Choose correct Syntax for Property](#item-xy-choose-correct-syntax-for-property)
   - [Item XY: Prefer static Properties over dynamic Properties](#item-xy-prefer-static-properties-over-dynamic-properties)
   - [Item XY: Property Declarations must be commutative](#item-xy-property-declarations-must-be-commutative)
@@ -33,6 +32,7 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item XY: Expose a custom Event Context for Domain specific Events](#item-xy-expose-a-custom-event-context-for-domain-specific-events)
   - [Item XY: Never expose an internal Store](#item-xy-never-expose-an-internal-store)
   - [Item XY: Consider to expose the wrapped HTML Element for thin Wrappers](#item-xy-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
+  - [Item XY: Never provide Parameters within Component's Main Context](#item-xy-never-provide-parameters-within-components-main-context)
 - [500: Styling and Theme Usage](#500-styling-and-theme-usage)
 - [600: Advanced Topics](#600-advanced-topics)
 
@@ -391,104 +391,6 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 - try to group related properties into sub contexts
 - instead inject parameters into sub contexts (styling and content functions)
 
-## Item XY: Never provide Parameters within Component's Main Context
-Don't provide some parameters within a component's main context! This is irritating for clients, as it remains too vague, where and how the parameters should be used. Often this technique is needed to provide some sensible access to component's internal state by some specific handler. But also other parameters are possible of course. As they appear on the top level context, the user could theoretically use them everywhere within, even though the component's designer had a special use case in mind.
-```kotlin
-// Dont't do this:
-myComponent { handler ->
-    events {
-        someEvent handledBy handler // self wiring does not make sense, but is possible!
-    }
-
-    items {
-        // use handler here too; probably what the designer has had in mind!
-    }
-}
-
-// Don't do this either
-myComponent { a, b, c ->
-    // use arbitrary parameters somehow somewhere within the main context
-}
-```
-
-Prefer to provide those specific parameters only within a small scope; at best only within a specific sub-context. This way the client is guided to the right application of such parameters. Examples are [Modal](https://components.fritz2.dev/#Modal)s where a handler for triggering the closing of the dialog is provided within the `content` sub-section. Another typical use case are just the access to the state value for custom content or styling like for the `trackFilled` or `thumb` property of the [Slider](https://components.fritz2.dev/#Slider) component. Also the custom content of the [DataTable](https://components.fritz2.dev/#DataTable)'s column cell is a good example, where both, the content and the styling expressions gets some state injected, so that the client can customize both aspects content sensitively.
-
-Strive for the following approaches:
-```kotlin
-// Do this instead:
-myComponent {
-    events {
-        // self wiring is no more possible!
-    }
-
-    items { handler -> // provide it only in this limited scope
-        // component's API enforces the right scope for usage!
-    }
-}
-
-// Do this either
-myComponent {
-    someSubContextForA { a ->
-    }
-    someSubContextForBAndC { b, c ->
-    }
-}
-```
-
-Have a look at the following generic recipe, how to realize a safe access to some internal state handling:
-```kotlin
-open class MyComponent : Component<Unit> {
-
-    // simulate some internal state
-    val internalStore = storeOf("Some State!")
-
-    // provide specific context property with a handler as parameter, in order to provide
-    // a way to change the state by an event from within the context.
-    val content = ComponentProperty<RenderContext.(SimpleHandler<String>) -> Unit> {}
-
-    override fun render(
-        context: RenderContext,
-        styling: BoxParams.() -> Unit,
-        baseClass: StyleClass,
-        id: String?,
-        prefix: String
-    ) {
-        context.apply {
-            this@MyComponent.content.value(this, this@MyComponent.internalStore.update)
-            //                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-            //                                   pass an appropriate handler for a client
-
-            // render some default component stuff
-            this@MyComponent.internalStore.data.render {
-                p { +"State: $it" }
-            }
-        }
-    }
-}
-
-fun RenderContext.myComponent(
-    styling: BasicParams.() -> Unit = {},
-    baseClass: StyleClass = StyleClass.None,
-    id: String? = null,
-    prefix: String = "myComponent",
-    build: MyComponent.() -> Unit
-) {
-    MyComponent().apply(build).render(this, styling, baseClass, id, prefix)
-}
-
-// somewhere within the UI declaration...
-myComponent {
-    content { state -> // provide injected handler...
-        inputField {
-            events {
-                // ... to safely change component's state
-                changes.values() handledBy state
-            }
-        }
-    }
-}
-```
-
 ## Item XY: Choose correct Syntax for Property
 There are two flavours of *syntax* available within the component configuration DSLs:
 ```kotlin
@@ -757,6 +659,104 @@ checkBoxGroup {
         group { // ``Div -> Unit``
         }
         inputs { // ``Input -> Unit``
+        }
+    }
+}
+```
+
+## Item XY: Never provide Parameters within Component's Main Context
+Don't provide some parameters within a component's main context! This is irritating for clients, as it remains too vague, where and how the parameters should be used. Often this technique is needed to provide some sensible access to component's internal state by some specific handler. But also other parameters are possible of course. As they appear on the top level context, the user could theoretically use them everywhere within, even though the component's designer had a special use case in mind.
+```kotlin
+// Dont't do this:
+myComponent { handler ->
+    events {
+        someEvent handledBy handler // self wiring does not make sense, but is possible!
+    }
+
+    items {
+        // use handler here too; probably what the designer has had in mind!
+    }
+}
+
+// Don't do this either
+myComponent { a, b, c ->
+    // use arbitrary parameters somehow somewhere within the main context
+}
+```
+
+Prefer to provide those specific parameters only within a small scope; at best only within a specific sub-context. This way the client is guided to the right application of such parameters. Examples are [Modal](https://components.fritz2.dev/#Modal)s where a handler for triggering the closing of the dialog is provided within the `content` sub-section. Another typical use case are just the access to the state value for custom content or styling like for the `trackFilled` or `thumb` property of the [Slider](https://components.fritz2.dev/#Slider) component. Also the custom content of the [DataTable](https://components.fritz2.dev/#DataTable)'s column cell is a good example, where both, the content and the styling expressions gets some state injected, so that the client can customize both aspects content sensitively.
+
+Strive for the following approaches:
+```kotlin
+// Do this instead:
+myComponent {
+    events {
+        // self wiring is no more possible!
+    }
+
+    items { handler -> // provide it only in this limited scope
+        // component's API enforces the right scope for usage!
+    }
+}
+
+// Do this either
+myComponent {
+    someSubContextForA { a ->
+    }
+    someSubContextForBAndC { b, c ->
+    }
+}
+```
+
+Have a look at the following generic recipe, how to realize a safe access to some internal state handling:
+```kotlin
+open class MyComponent : Component<Unit> {
+
+    // simulate some internal state
+    val internalStore = storeOf("Some State!")
+
+    // provide specific context property with a handler as parameter, in order to provide
+    // a way to change the state by an event from within the context.
+    val content = ComponentProperty<RenderContext.(SimpleHandler<String>) -> Unit> {}
+
+    override fun render(
+        context: RenderContext,
+        styling: BoxParams.() -> Unit,
+        baseClass: StyleClass,
+        id: String?,
+        prefix: String
+    ) {
+        context.apply {
+            this@MyComponent.content.value(this, this@MyComponent.internalStore.update)
+            //                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            //                                   pass an appropriate handler for a client
+
+            // render some default component stuff
+            this@MyComponent.internalStore.data.render {
+                p { +"State: $it" }
+            }
+        }
+    }
+}
+
+fun RenderContext.myComponent(
+    styling: BasicParams.() -> Unit = {},
+    baseClass: StyleClass = StyleClass.None,
+    id: String? = null,
+    prefix: String = "myComponent",
+    build: MyComponent.() -> Unit
+) {
+    MyComponent().apply(build).render(this, styling, baseClass, id, prefix)
+}
+
+// somewhere within the UI declaration...
+myComponent {
+    content { state -> // provide injected handler...
+        inputField {
+            events {
+                // ... to safely change component's state
+                changes.values() handledBy state
+            }
         }
     }
 }
