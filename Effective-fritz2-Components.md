@@ -92,7 +92,7 @@ package dev.fritz2.components
     fun RenderContext.genericThing(
     )
     ```
-- the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `built` parameter of the factory function, which uses this as receiver!
+- the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `build` parameter of the factory function, which uses this as receiver!
 - respect the details in section [300: Component Classes](#300-component-classes)
 
 ## Item 104: Provide API documentation
