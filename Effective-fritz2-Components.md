@@ -413,6 +413,7 @@ myComponent { a, b, c ->
 
 Prefer to provide those specific parameters only within a small scope; at best only within a specific sub-context. Examples are [Modal](https://components.fritz2.dev/#Modal)s where a handler for triggering the closing of the dialog is provided within the `content` sub-section. This way the client is guided to the right application of such parameters.
 // Do this instead:
+```
 myComponent {
     events {
         // self wiring is no more possible!
