@@ -411,9 +411,11 @@ myComponent { a, b, c ->
 }
 ```
 
-Prefer to provide those specific parameters only within a small scope; at best only within a specific sub-context. Examples are [Modal](https://components.fritz2.dev/#Modal)s where a handler for triggering the closing of the dialog is provided within the `content` sub-section. This way the client is guided to the right application of such parameters.
+Prefer to provide those specific parameters only within a small scope; at best only within a specific sub-context. This way the client is guided to the right application of such parameters. Examples are [Modal](https://components.fritz2.dev/#Modal)s where a handler for triggering the closing of the dialog is provided within the `content` sub-section. Another typical use case are just the access to the state value for custom content or styling like for the `trackFilled` or `thumb` property of the [Slider](https://components.fritz2.dev/#Slider) component. Also the custom content of the [DataTable](https://components.fritz2.dev/#DataTable)'s column cell is a good example, where both, the content and the styling expressions gets some state injected, so that the client can customize both aspects content sensitively.
+
+Strive for the following approaches:
+```kotlin
 // Do this instead:
-```
 myComponent {
     events {
         // self wiring is no more possible!
