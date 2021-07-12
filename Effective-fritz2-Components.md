@@ -391,6 +391,75 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 - try to group related properties into sub contexts
 - instead inject parameters into sub contexts (styling and content functions)
 
+## Item XY: Choose correct Syntax for Properties
+There are two flavours of *syntax* available within the component configuration DSLs:
+```kotlin
+myComponent {
+    // context free values
+    enabled(true)
+    label("foo")
+
+    // context based values
+    size { small } // context is `Sizes` type defined in `Theme`
+    items { // context is `RenderContext`
+        p { ... }
+    }
+}
+```
+- use *function* snytax for context free values
+- use *function expression* syntax for context aware values
+
+## Avoid to expose public Vars
+Configuration must be stored inside a component class during configuration process, that is within the declarative DSL based approach:
+```kotlin
+myComponent { // start of configuration DSL of a component
+    someValue(value)
+    someContextBasedValue { small }
+    someSubContext { // start of configuration DSL of sub-context
+        someOtherValue(...)
+    }
+}
+```
+To achieve this, the code relies on some combination of `var` and corresponding `fun`:
+```kotlin
+MyComponent {
+    var someValueHolder: T
+    fun someValue(value: T) {
+        someValueHolder = value
+    }
+}
+```
+This is dangerous, as inside `fun someValue` there might exist additional logic, that could by bypassed by a client quite easily by accessing `someValueHolder` directly.
+
+If there is no way to prevent the `var`, then make is `protected` (remember [Item]()) or even `private`.
+
+
+## Itemy XY: Use basic Helper Types for Configuration
+Don't handle properties manually like this:
+```kotlin
+MyComponent {
+    var someValueHolder: T
+    fun someValue(value: T) {
+        someValueHolder = value
+    }
+}
+```
+Prefer to use the fitting built-in type called `ComponentProperty`, which basically enforces the usage:
+```kotlin
+MyComponent {
+    val someValue = ComponentProperty<T>(someInitialT)
+}
+
+// later in `render` the value is accessible by the same named attribute:
+someValue.value
+```
+
+There are three types of such built-in helpers:
+- `ComponentProperty<T>` for static values.
+- `DynamicComponentProperty<T>` for dynamic `Flow<T>` based values. Static values are accepted and converted into a flow inside.
+- `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
+
+
 ## Item XY: Use built-in Mixins wherever possible
 As many components share common behaviour and attributes, there exists some so called [mixins](https://en.wikipedia.org/wiki/Mixin) that can be used to add functionality without effort to a component. Their usage is also encouragaed as the API of the configuration DSL of all components sharing the same mixin code will be consistent and can be changed or enhanced at a central place. A client will have to write only the code within its rendering sections, where it uses those provided properties.
 
@@ -432,24 +501,6 @@ class MyParamsAandBMixin : MyParamsAandBProperties {
 ```
 
 This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-XY-use-built-in-mixins-wherever-possible)
-
-## Item XY: Choose correct Syntax for Property
-There are two flavours of *syntax* available within the component configuration DSLs:
-```kotlin
-myComponent {
-    // context free values
-    enabled(true)
-    label("foo")
-
-    // context based values
-    size { small } // context is `Sizes` type defined in `Theme`
-    items { // context is `RenderContext`
-        p { ... }
-    }
-}
-```
-- use *function* snytax for context free values
-- use *function expression* syntax for context aware values
 
 ## Item XY: Prefer static Properties over dynamic Properties
 In order to make a part of a component dynamic, there must be some kind of `Flow` passed into the component. This is the well known basic way, fritz2 realizes reactive behaviour. As this complicates the overall state managing within a component and will require more resources, prefer to stick to static values for offered properties. You should follow those decision thoughts:
