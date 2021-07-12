@@ -384,9 +384,6 @@ fun RenderContext.myComponent(
 As example you might take a look at the [DataTable](https://components.fritz2.dev/#DataTable) component.
 
 # 400: Configuration DSL
-- naming conventions for configuration properties
-- try to group related properties into sub contexts
-- instead inject parameters into sub contexts (styling and content functions)
 
 ## Item XY: Choose correct Syntax for Properties
 There are two flavours of *syntax* available within the component configuration DSLs:
@@ -659,6 +656,33 @@ selection {
 
 // resultselectionMode == SelectionMode.Single in both cases!
 ```
+
+## Item XY: Group related Properties into Sub Contexts
+If a component has many properties, try to group those into related sub contexts. This avoids lots of *prefixes* that otherwise would be used for semantic grouping and offers a far better user experience:
+```kotlin
+myComponent {
+    // Bad: grouping by name prefix
+    headerStyling { ... }
+    headerContent { ... }
+    headerSpacing { ... }
+    footerStyling { ... }
+    footerContent { ... }
+    footerSpacing { ... }
+
+    // Good: grouping by sub context
+    header {
+        styling { ... }
+        content { ... }
+        spacing { ... }
+    }
+    footer {
+        styling { ... }
+        content { ... }
+        spacing { ... }
+    }
+}
+```
+Have a look at [DataTable](https://components.fritz2.dev/#DataTable) and its sub-contexts like `columns` for all column related configuration and `selection` for all stuff related to selecting an item.
 
 ## Item XY: Comply to Naming Conventions
 Try to respect the following established naming conventions, so that the configuration DSL of different components appears consistent and are easier to learn.
