@@ -907,6 +907,44 @@ myComponent {
 }
 ```
 
+## Item XY: Try to mimic Tags when exposing some Custom Content
+Often components enable a client to specify the content of a complete oart or even the whole space available. This should be the default case for layout centered components like the [AppFrame](https://components.fritz2.dev/#AppFrame), but also other components like the [DataTable's](https://components.fritz2.dev/#DataTable) header or column cell contents.
+
+Consider to combine the content with the styling declaration within one configuration function, that mimics the basic API of every HTML tag or component of fritz2 (see [Item 102](#item-102-create-at-least-one-factory-function)) and that looks like this:
+```kotlin
+myComponent {
+    // fun `someArea` accept at least two parameters:
+    // - one for styling DSL
+    // - the other for the bare content structure
+    subArea({ // styling context
+        background { color { primary.main } }
+        color { primary.mainContrast }
+    }) { // content declaration
+        p { +"Some individual structure and content" }
+    }
+}
+```
+
+The following recipe can be used for implementations:
+```kotlin
+open class MyComponent : Component<Unit> {
+    // create simple data structure to hold both values together
+    data class SubArea(
+        val styling: Style<BasicParams> = {}
+        val content: RenderContext.(/* add params as needed*/) -> Unit = {
+            // could also provide some real default structure!
+        }
+    )
+
+    // create some backup field - respect Item XY! (Do not expose public var)
+    protected var subArea = SubArea()
+
+    // provide fun with both parameters:
+    fun subArea(styling: Style<BasicParams> = {}, content: RenderContext.() -> Unit) {
+        subArea(styling, content)
+    }
+}
+```
 
 # 500: Styling and Theme Usage
 - foster consistent appearance by relying on the theme as much as possible
