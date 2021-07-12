@@ -751,7 +751,7 @@ pushButton {
 }
 ```
 
-## Item XY: Use existing Mixin for exposing native Event Context
+## Item 412: Use existing Mixin for exposing native Event Context
 If a component acts more or less like a wrapper of a native HTML element, then it make sense not to reinvent the wheel, but to simply expose the native events. With resepct to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For this situation there is the built-in interface `EventProperties<T : Element>` with its corresponding mixin implementation `EventMixin<T : Element>`.
 
 Usage:
@@ -770,7 +770,7 @@ myComponent {
 }
 ```
 
-## Item 412: Expose a custom Event Context for Domain specific Events
+## Item 413: Expose a custom Event Context for Domain specific Events
 If a component should offer its own, domain specific events, create a custom events context within the component's DSL. With respect to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For thsi situation there exists a feasable pattern to create a custom `EventsContext` class that *absolutly must* implement the `EventContext<out T : Element>` interface. Just use the element rendered out by the component as unrestrictive `RenderContext` type in order to provide a mixin.
 
 This example shows ther overall construct:
@@ -813,7 +813,7 @@ class EventsContext<T, I>(element: RenderContext, rowSelectionStore: RowSelectio
 Of course both approaches can be combined!
 ```
 
-## Item 413: Never expose an internal Store
+## Item 414: Never expose an internal Store
 Do not expose an internal store, so a client is never forced nor tempted to rely upon such a construct!
 (TODO: Better rational needed!)
 
@@ -849,7 +849,7 @@ myComponent {
 }
 ```
 
-## Item 414: Consider to expose the wrapped HTML Element for thin Wrappers
+## Item 415: Consider to expose the wrapped HTML Element for thin Wrappers
 If a component only acts more or less as a thin wrapper for a native HTML element, you should expose this element within a separate `element` context to clients. This way enables clients to access specific events or properties of the tag, that otherwise would not be available. This can make sense for special edge cases, often if a component is reused within anonter component, that needs to tweak some very specific properties.
 
 Have a look at the [TypeAhead](https://components.fritz2.dev/#TypeAhead) component class, which uses an [InputField](https://components.fritz2.dev/#InputField) internally to offer the same styling and overall functionality but must link the based `input` element with the `datalist` by setting the [list](https://developer.mozilla.org/de/docs/Web/HTML/Element/Input#attr-list) attribute. This is only possible, as the element is exposed by the `InputFieldComponent` class:
@@ -889,7 +889,7 @@ checkBoxGroup {
 }
 ```
 
-## Item 415: Never provide Parameters within Component's Main Context
+## Item 416: Never provide Parameters within Component's Main Context
 Don't provide some parameters within a component's main context! This is irritating for clients, as it remains too vague, where and how the parameters should be used. Often this technique is needed to provide some sensible access to component's internal state by some specific handler. But also other parameters are possible of course. As they appear on the top level context, the user could theoretically use them everywhere within, even though the component's designer had a special use case in mind.
 ```kotlin
 // Dont't do this:
@@ -987,7 +987,7 @@ myComponent {
 }
 ```
 
-## Item 416: Try to mimic Tags when exposing some Custom Content
+## Item 417: Try to mimic Tags when exposing some Custom Content
 Often components enable a client to specify the content of a part or even the complete space available. This should be the default case for layout centered components like the [AppFrame](https://components.fritz2.dev/#AppFrame), but also other components like the [DataTable's](https://components.fritz2.dev/#DataTable) header or column cell contents.
 
 Consider to combine the content with the styling declaration within one configuration function, that mimics the basic API of every HTML tag or component of fritz2 (see [Item 102](#item-102-create-at-least-one-factory-function)) and that looks like this:
