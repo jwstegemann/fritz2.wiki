@@ -456,15 +456,40 @@ There are three types of such built-in helpers:
 If a component requires context aware values (compare [Item XY](#item-XY-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
 ```kotlin
 MyComponent {
-    enum class Importance { high, middle, low }
+    enum class Importance { HIGH, MIDDLE, LOW }
 
-    // Bad: Client needs to know about enum and access looks kinda cumbersome
-    val importance = ComponentProperty(Importance.low)
+    // Bad: 
+    // - Client needs to know about enum
+    // - Access looks kinda cumbersome
+    // - Enum's naming conventions clash with fritz2's ones
+    val importance = ComponentProperty(Importance.LOW)
 }
 
 // would result in such DSL usage:
 myComponent {
-    importance(Importance.high) // looks ugly, repetitive naming, client needs to know Importance type!
+    importance(Importance.HIGH) // looks ugly, repetitive naming, client needs to know `Importance` type!
+}
+```
+The DSL API should look like this instead:
+```kotlin
+myComponent {
+    importance { high }
+}
+```
+In order to achieve this, add a wrapping type for the enum so each enum value is exposed as property of some `object`:
+```kotlin
+MyComponent {
+    enum class Importance { HIGH, MIDDLE, LOW }
+
+    // wrap each single value to a property of an object
+    object ImportanceContext {
+        val high = Importance.HIGH
+        val middle = Importance.MIDDLE
+        val low = Importance.LOW
+    }
+
+    // use this wrapping object as receiver for a functional expression
+    val importance = ComponentProperty(ImportanceContext.() -> Importance)
 }
 ```
 
