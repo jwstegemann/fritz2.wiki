@@ -1091,6 +1091,25 @@ class MyTheme: DefaultTheme {
     }
 }
 ```
+With all styling fragments in place the component class can now refer to the styling by the current theme:
+```kotlin
+open class MyComonent: Component<Unit> {
+    // probably lots of code omitted
+    
+    override fun render(/* params omitted */) {
+        // focus on structure:
+        div({
+            // refer to external styling (if added to custom theme, cast is needed!)
+            Theme().myComponent.main()
+        }) {
+            p({
+                // refer to other, independent styling facilities
+                Theme().myComponent.specialAspect()
+            }) { +"Some content" }
+        }
+    }
+}
+```
 
 # 600: Advanced Topics
 - custom / new mixins
