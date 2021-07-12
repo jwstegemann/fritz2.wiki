@@ -433,7 +433,6 @@ This is dangerous, as inside `fun someValue` there might exist additional logic,
 
 If there is no way to prevent the `var`, then make is `protected` (remember [Item 302](#item-302-try-to-make-a-component-class-open-for-extension)) or even `private`.
 
-
 ## Itemy XY: Use basic Helper Types for Configuration
 Don't handle properties manually like this:
 ```kotlin
@@ -458,7 +457,6 @@ There are three types of such built-in helpers:
 - `ComponentProperty<T>` for static values.
 - `DynamicComponentProperty<T>` for dynamic `Flow<T>` based values. Static values are accepted and converted into a flow inside.
 - `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
-
 
 ## Item XY: Use built-in Mixins wherever possible
 As many components share common behaviour and attributes, there exists some so called [mixins](https://en.wikipedia.org/wiki/Mixin) that can be used to add functionality without effort to a component. Their usage is also encouragaed as the API of the configuration DSL of all components sharing the same mixin code will be consistent and can be changed or enhanced at a central place. A client will have to write only the code within its rendering sections, where it uses those provided properties.
@@ -485,6 +483,15 @@ open class MyComponent : Component<Unit>, InputFormProperties by InputFormMixin(
             // from `InputFormProperties`
             readOnly(this@MyComponent.readonly.values)
     }
+}
+```
+This would offer the following configuration DSL:
+```kotlin
+val toggle = storeOf(true)
+// imagine some way to change the store → the component will dynamically change ist disabled state!
+myComponent {
+    disabled(toggle.data) // inject a Flow<Boolean>
+    readonly(false) // pass a static value
 }
 ```
 
