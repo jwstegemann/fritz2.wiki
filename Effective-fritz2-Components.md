@@ -394,7 +394,7 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 
 # 400: Configuration DSL
 
-## Item XY: Choose correct Syntax for Properties
+## Item 401: Choose correct Syntax for Properties
 There are two flavours of *syntax* available within the component configuration DSLs:
 ```kotlin
 myComponent { // start of configuration DSL
@@ -412,7 +412,7 @@ myComponent { // start of configuration DSL
 - use *function* snytax for context free values
 - use *function expression* syntax for context aware values
 
-## Item XY: Avoid to expose public Vars
+## Item 402: Avoid to expose public Vars
 Configuration must be stored inside a component class during configuration process, that is within the declarative DSL based approach:
 ```kotlin
 myComponent {
@@ -435,7 +435,7 @@ If there is no way to prevent the `var`, then make it `protected` (remember [Ite
 
 Prefer using built-in helper types for handling properties. See [Itemy 403](#item-403-use-basic-helper-types-for-configuration)
 
-## Item XY: Use basic Helper Types for Configuration
+## Item 403: Use basic Helper Types for Configuration
 Don't handle properties manually like this:
 ```kotlin
 MyComponent {
@@ -460,7 +460,7 @@ There are three types of such built-in helpers:
 - `DynamicComponentProperty<T>` for dynamic `Flow<T>` based values. Static values are accepted and converted into a flow inside.
 - `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
 
-## Item XY: Hide Enums in Configuration DSL
+## Item 404: Hide Enums in Configuration DSL
 If a component requires context aware values (compare [Item XY](#item-401-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
 ```kotlin
 MyComponent {
@@ -507,7 +507,7 @@ myComponent {
 }
 ```
 
-## Item XY: Use built-in Mixins wherever possible
+## Item 405: Use built-in Mixins wherever possible
 As many components share common behaviour and attributes, there exists some so called [mixins](https://en.wikipedia.org/wiki/Mixin) that can be used to add functionality without effort to a component. Their usage is also encouragaed as the API of the configuration DSL of all components sharing the same mixin code will be consistent and can be changed or enhanced at a central place. A client will have to write only the code within its rendering sections, where it uses those provided properties.
 
 Two of such mixins have already been mentioned in [Item 301](#item-301-use-the-base-types-for-components): The base types for components.
@@ -544,7 +544,7 @@ myComponent {
 }
 ```
 
-## Item XY: Consider to create custom Mixins for shared Properties
+## Item 406: Consider to create custom Mixins for shared Properties
 If two or more components share some proteries, then consider to create a mixin for those. Such a mixin consists of an interface and one implementation class. The former should end with suffix `Properties`, the latter with suffix `Mixin`:
 ```kotlin
 interface MyParamsAandBProperties {
@@ -560,7 +560,7 @@ class MyParamsAandBMixin : MyParamsAandBProperties {
 
 This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-405-use-built-in-mixins-wherever-possible)
 
-## Item XY: Prefer static Properties over dynamic Properties
+## Item 407: Prefer static Properties over dynamic Properties
 In order to make a part of a component dynamic, there must be some kind of `Flow` passed into the component. This is the well known basic way, fritz2 realizes reactive behaviour. As this complicates the overall state managing within a component and will require more resources, prefer to stick to static values for offered properties. You should follow those decision thoughts:
 - Is a property directly related to the core dynamic functionality of a component? (for example the `value` of an input, which might change from the outside, a validation message for a form, which is definitly dependent from the input, etc.)
 - Is there a common use case, that some additional property will need to react to some external `Flow`? (Imagine the label of a [FormControl](https://components.fritz2.dev/#FormControl) that probably can change due to some former input of a user)
@@ -569,7 +569,7 @@ If those questions can be answered by *"yes"*, then enable the component to also
 
 If the reaction to some flow is rather an edge case, then prefer to stick with a static property value! (As example think of the selection mode of a [DataTable](https://components.fritz2.dev/#DataTable): this will in general be a design decision and is not common to change based upon some application state!) A re-rendering of the component will be the consequence, but this will not happen for most cases. The easier internal rendering, code structure and the much lower memory footprint counts much more!
 
-## Item XY: Property Declarations must be commutative
+## Item 408: Property Declarations must be commutative
 The configuration DSL should be commutative and not require a certain sequence!
 ```kotlin
 // this declaration...
@@ -666,7 +666,7 @@ selection {
 // resultselectionMode == SelectionMode.Single in both cases!
 ```
 
-## Item XY: Group related Properties into Sub Contexts
+## Item 409: Group related Properties into Sub Contexts
 If a component has many properties, try to group those into related sub contexts. This avoids lots of *prefixes* that otherwise would be used for semantic grouping and offers a far better user experience:
 ```kotlin
 myComponent {
@@ -693,7 +693,7 @@ myComponent {
 ```
 Have a look at [DataTable](https://components.fritz2.dev/#DataTable) and its sub-contexts like `columns` for all column related configuration and `selection` for all stuff related to selecting an item.
 
-## Item XY: Comply to Naming Conventions
+## Item 410: Comply to Naming Conventions
 Try to respect the following established naming conventions, so that the configuration DSL of different components appears consistent and are easier to learn.
 
 - Styling:
@@ -740,7 +740,7 @@ Try to respect the following established naming conventions, so that the configu
   - `selected` - also as prefix like `selectedRow` or `selectedRows`
 - prefer a domain specific name if that fits best! Often this is the case for the specific functionality a component offers for example `columns` or `header` of [DataTable](https://components.fritz2.dev/#DataTable)
 
-## Item XY: Always expose an explicit Event Context
+## Item 411: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
 ```kotlin
 pushButton {
@@ -770,7 +770,7 @@ myComponent {
 }
 ```
 
-## Item XY: Expose a custom Event Context for Domain specific Events
+## Item 412: Expose a custom Event Context for Domain specific Events
 If a component should offer its own, domain specific events, create a custom events context within the component's DSL. With respect to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For thsi situation there exists a feasable pattern to create a custom `EventsContext` class that *absolutly must* implement the `EventContext<out T : Element>` interface. Just use the element rendered out by the component as unrestrictive `RenderContext` type in order to provide a mixin.
 
 This example shows ther overall construct:
@@ -813,7 +813,7 @@ class EventsContext<T, I>(element: RenderContext, rowSelectionStore: RowSelectio
 Of course both approaches can be combined!
 ```
 
-## Item XY: Never expose an internal Store
+## Item 413: Never expose an internal Store
 Do not expose an internal store, so a client is never forced nor tempted to rely upon such a construct!
 (TODO: Better rational needed!)
 
@@ -849,7 +849,7 @@ myComponent {
 }
 ```
 
-## Item XY: Consider to expose the wrapped HTML Element for thin Wrappers
+## Item 414: Consider to expose the wrapped HTML Element for thin Wrappers
 If a component only acts more or less as a thin wrapper for a native HTML element, you should expose this element within a separate `element` context to clients. This way enables clients to access specific events or properties of the tag, that otherwise would not be available. This can make sense for special edge cases, often if a component is reused within anonter component, that needs to tweak some very specific properties.
 
 Have a look at the [TypeAhead](https://components.fritz2.dev/#TypeAhead) component class, which uses an [InputField](https://components.fritz2.dev/#InputField) internally to offer the same styling and overall functionality but must link the based `input` element with the `datalist` by setting the [list](https://developer.mozilla.org/de/docs/Web/HTML/Element/Input#attr-list) attribute. This is only possible, as the element is exposed by the `InputFieldComponent` class:
@@ -889,7 +889,7 @@ checkBoxGroup {
 }
 ```
 
-## Item XY: Never provide Parameters within Component's Main Context
+## Item 415: Never provide Parameters within Component's Main Context
 Don't provide some parameters within a component's main context! This is irritating for clients, as it remains too vague, where and how the parameters should be used. Often this technique is needed to provide some sensible access to component's internal state by some specific handler. But also other parameters are possible of course. As they appear on the top level context, the user could theoretically use them everywhere within, even though the component's designer had a special use case in mind.
 ```kotlin
 // Dont't do this:
@@ -987,7 +987,7 @@ myComponent {
 }
 ```
 
-## Item XY: Try to mimic Tags when exposing some Custom Content
+## Item 416: Try to mimic Tags when exposing some Custom Content
 Often components enable a client to specify the content of a part or even the complete space available. This should be the default case for layout centered components like the [AppFrame](https://components.fritz2.dev/#AppFrame), but also other components like the [DataTable's](https://components.fritz2.dev/#DataTable) header or column cell contents.
 
 Consider to combine the content with the styling declaration within one configuration function, that mimics the basic API of every HTML tag or component of fritz2 (see [Item 102](#item-102-create-at-least-one-factory-function)) and that looks like this:
