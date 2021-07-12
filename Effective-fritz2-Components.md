@@ -431,7 +431,7 @@ MyComponent {
 ```
 This is dangerous, as inside `fun someValue` there might exist additional logic, that could by bypassed by a client quite easily by accessing `someValueHolder` directly.
 
-If there is no way to prevent the `var`, then make is `protected` (remember [Item]()) or even `private`.
+If there is no way to prevent the `var`, then make is `protected` (remember [Item 302](#item-302-try-to-make-a-component-class-open-for-extension)) or even `private`.
 
 
 ## Itemy XY: Use basic Helper Types for Configuration
