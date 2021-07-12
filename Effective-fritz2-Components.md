@@ -1051,12 +1051,44 @@ thumb({ percent -> // styling section as first parameter
 ```
 
 # 500: Styling and Theme Usage
-- consider exposing styling facilities for aspects that may differ within one application
 
-## Item 501: Add at least one Styling Interface per Component to the Theme
+## Item 501: Strive to move Styling Facilities to the Theme
+In order to ease the customization of the visual apperance of components, most styling facilities of a component should get moved outside of the central component class and its rendering section, but instead located within the theme. This way a client can adapt the (default) look and feel of components just with changes of his custom theme. This is far easier to manage, than to inherit from the component's class and change the rendering code. 
+
+Think of the styling facilities as strategies that could vary! By decoupling the actual styling from the core rendering, a kind of [strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern) is applied to this aspect of a component.
+
 For each component, there should be at least one (main) interface declared for all styling related stuff of a component. This interface should be added to the theme by adding a property to it:
 ```kotlin
-interface MyControlStyles {
+// within fritz2: put this into `styling/theme/definitions.kt`
+interface MyComponentStyles {
+    val main: Style<BasicParam>
+    val specialAspect: Style<BasicParam>
+}
+
+// only within fritz2: add interface to the theme interface itself
+// put this into `styling/theme/theme.kt`
+// (if outside of fritz2, omit this step!)
+interface Theme {
+    // probably lots of code omitted
+
+    // add a property; omit the `Styles` suffix in name
+    val myComponent: MyComponentStyles 
+}
+```
+Finally the new component styling interface can be implemented within the theme:
+```kotlin
+class MyTheme: DefaultTheme {
+    // probably lots of code omitted
+
+    override val myComponent = object : MyComponentStyles {
+        override val main: Style<BasicParams> = {
+            // put some default styling here:
+            background { color { primary.main } }
+        }
+        override val specialAspect: Style<BasicParams> = {
+            // put some default styling here
+        }
+    }
 }
 ```
 
