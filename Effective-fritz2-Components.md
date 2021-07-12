@@ -397,14 +397,41 @@ As many components share common behaviour and attributes, there exists some so c
 Two of such mixins have already been mentioned in [Item 301](#item-301-use-the-base-types-for-components): The base types for components.
 
 Other built-in mixins are:
-- `ElementProperties` with `ElementMixin`: This exposes the inner element of a component, if it is a thin wrapper. See [Item XY]()
-- `EventProperties` with `EventMixin`: This should be used to expose the native events of the underlying HTML element. This is often used together with the above mentioned `ElementMixin`.
+- `ElementProperties` with `ElementMixin`: This exposes the inner element of a component, if it is a thin wrapper. See [Item XY](#item-xy-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
+- `EventProperties` with `EventMixin`: This should be used to expose the native events of the underlying HTML element. This is often used together with the above mentioned `ElementMixin`. See [Item XY](#item-xy-use-existing-mixin-for-exposing-native-event-context)
 - `FormProperties` with `FormMixin`: Adds the fields `disabled` and `enabled` to a component. As the name suggests, best applied to all form components.
-- `InputFormProperties` with `InputFormMixin`: Adds a `readonly` property; useful for some input alike controls like the [InputField](https://components.fritz2.dev/#InputField)
+- `InputFormProperties` with `InputFormMixin`: Adds a `readonly` property to `FormProperties`; useful for some input alike controls like the [InputField](https://components.fritz2.dev/#InputField)
 - `InputFieldProperties` with `InputFieldMixin`: Add properties `variant`, `size` and `placeholder`. Quite specific for [InputField](https://components.fritz2.dev/#InputField) controls.
 - `SeverityProperties` with `SeverityMixin`: Adds a property `severity` to a component and a method `severityClassOf` that can be used within rendering code in order to dynamically apply the current severity class of a control in order to visualize a validation result. Have a look at [Alerts](https://components.fritz2.dev/#Alert) to gain knowledge about the four states and [FormControl](https://components.fritz2.dev/#FormControl) in order to see it in action.
 - `CloseButtonProperty` with `CloseButtonMixin`: Adds some helpful features for all overlay components, that offer a close button. See [Modal](https://components.fritz2.dev/#Modal) for example.
 
+Such mixins are used like this:
+```kotlin
+open class MyComponent : Component<Unit>, InputFormProperties by InputFormMixin() {
+
+    override fun render(/* params omitted */) {
+        input {
+            disabled(this@InputFieldComponent.disabled.values) // from `FormProperties` inherited by `InputFormProperties`
+            readOnly(this@InputFieldComponent.readonly.values) // from `InputFormProperties`
+    }
+}
+```
+
+## Item XY: Consider to create custom Mixins for shared Properties
+If two or more components share some proteries, then consider to create a mixin for those. Such a mixin consists of an interface and one implementation class. The former should end with suffix `Properties`, the latter with suffix `Mixin`:
+```kotlin
+interface MyParamsAandBProperties {
+    val a: ComponentProperty<Int>
+    val b: ComponentProperty<String>
+}
+
+class MyParamsAandBMixin : MyParamsAandBProperties {
+    override val a = ComponentProperty(0) // provide some default value or require passing in ctor
+    override val b = ComponentProperty("")
+}
+```
+
+This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-XY-use-built-in-mixins-wherever-possible)
 
 ## Item XY: Choose correct Syntax for Property
 There are two flavours of *syntax* available within the component configuration DSLs:
