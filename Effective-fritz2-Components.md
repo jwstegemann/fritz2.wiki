@@ -908,7 +908,7 @@ myComponent {
 ```
 
 ## Item XY: Try to mimic Tags when exposing some Custom Content
-Often components enable a client to specify the content of a complete oart or even the whole space available. This should be the default case for layout centered components like the [AppFrame](https://components.fritz2.dev/#AppFrame), but also other components like the [DataTable's](https://components.fritz2.dev/#DataTable) header or column cell contents.
+Often components enable a client to specify the content of a part or even the complete space available. This should be the default case for layout centered components like the [AppFrame](https://components.fritz2.dev/#AppFrame), but also other components like the [DataTable's](https://components.fritz2.dev/#DataTable) header or column cell contents.
 
 Consider to combine the content with the styling declaration within one configuration function, that mimics the basic API of every HTML tag or component of fritz2 (see [Item 102](#item-102-create-at-least-one-factory-function)) and that looks like this:
 ```kotlin
@@ -944,6 +944,29 @@ open class MyComponent : Component<Unit> {
         subArea(styling, content)
     }
 }
+```
+
+If needed you can pass parameters into the functional expressions for styling and content. The [Slider](https://components.fritz2.dev/#Slider) applies this pattern for example, in order to enable a client to override its default thumb appearance:
+```kotlin
+thumb({ percent -> // styling section as first parameter
+    background {
+        color {
+            when {
+                percent < 33 -> danger.highlight
+                percent < 66 -> warning.highlight
+                else -> success.highlight
+            }
+        }
+    }
+    fontSize { smaller }
+}) { state -> // content section as second parameter
+    +when {
+        // add a smiley according to the percent
+        state.progress.percent < 33 -> "\uD83D\uDE41" // sad
+        state.progress.percent < 66 -> "\uD83D\uDE10" // neutral
+        else -> "\uD83D\uDE42" // smiling
+    }
+}  
 ```
 
 # 500: Styling and Theme Usage
