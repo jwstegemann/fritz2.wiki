@@ -660,6 +660,53 @@ selection {
 // resultselectionMode == SelectionMode.Single in both cases!
 ```
 
+## Item XY: Comply to Naming Conventions
+Try to respect the following established naming conventions, so that the configuration DSL of different components appears consistent and are easier to learn.
+
+- Styling:
+  - `color`
+  - `variant`
+  - `size`
+  - `spacing`
+  - `placement` - also as  suffix `{property}Placement` like `iconPlacement`
+  - `orientation` (by `OrientationProperty` and `OrientationMixin` see [Item XY](#item-xy-use-built-in-mixins-wherever-possible))
+  - `icon`
+  - use `Style` suffix for sub-components stylings and unspecific styling properties: `{property}Style` like `labelStyle`, `checkedStyle`
+  - prefer active participle like `resizing` instead ``resizeBehavior``; try to avoid suffix `Behaviour` for styling aspects!
+- Structure:
+  - `header`
+  - `footer`
+  - `content`
+  - `items`
+  - `has{Foo}` as prefix for boolean otpional sub-components like `hasCloseButton` or `hasArrow`
+    - analogous ``is{Foo}``
+    - use a noun after ``has`` and ``is``!
+    - but prefer participles over prefixes; `enabled` over `isEnabled`
+  - Have a look at the following examples from built-in components:
+  ```
+  stackUp {
+      reversed(true)
+  }
+  pushButton {
+      loading(flowOfLoadingState)
+  }
+  modal {
+      hasCloseButton(false)
+  }
+  popover {
+      hasArrow(false)
+  }
+  ```
+- prefer `text` over `label`. Use the latter only for form labeling (often as real HTML label)
+    - use `text` also as suffix like for `helperText`
+    - consider `message` for highly flow based texts; also as suffix like `errorMessage`
+- Uncategorized:
+  - `trigger`
+  - `required`
+  - `disabled` - provide always `enabled` too (by `FormProperties` with `FormMixin` see [Item XY](#item-xy-use-built-in-mixins-wherever-possible))
+  - `selected` - also as prefix like `selectedRow` or `selectedRows`
+- prefer a domain specific name if that fits best! Often this is the case for the specific functionality a component offers for example `columns` or `header` of [DataTable](https://components.fritz2.dev/#DataTable)
+
 ## Item XY: Always expose an explicit Event Context
 If inteactivity is *essential* for a component - like for all forms for example - offer an explicit ``events`` context within the DSL of a component:
 ```kotlin
