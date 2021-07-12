@@ -480,8 +480,10 @@ open class MyComponent : Component<Unit>, InputFormProperties by InputFormMixin(
 
     override fun render(/* params omitted */) {
         input {
-            disabled(this@InputFieldComponent.disabled.values) // from `FormProperties` inherited by `InputFormProperties`
-            readOnly(this@InputFieldComponent.readonly.values) // from `InputFormProperties`
+            // from `FormProperties` inherited by `InputFormProperties`
+            disabled(this@MyComponent.disabled.values)
+            // from `InputFormProperties`
+            readOnly(this@MyComponent.readonly.values)
     }
 }
 ```
