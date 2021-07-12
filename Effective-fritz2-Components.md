@@ -492,6 +492,12 @@ MyComponent {
     val importance = ComponentProperty(ImportanceContext.() -> Importance)
 }
 ```
+**Remark**: It is still possible for a client to provide an enum value; this can't be prohibited easily. But this is less likely the case, as the IDE will propose the object's properties first:
+```kotlin
+myComponent {
+    importance { Importance.HIGH } // still possible and valid - but unlikely ;-)
+}
+```
 
 ## Item XY: Use built-in Mixins wherever possible
 As many components share common behaviour and attributes, there exists some so called [mixins](https://en.wikipedia.org/wiki/Mixin) that can be used to add functionality without effort to a component. Their usage is also encouragaed as the API of the configuration DSL of all components sharing the same mixin code will be consistent and can be changed or enhanced at a central place. A client will have to write only the code within its rendering sections, where it uses those provided properties.
