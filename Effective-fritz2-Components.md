@@ -1110,6 +1110,3 @@ open class MyComonent: Component<Unit> {
     }
 }
 ```
-
-# 600: Advanced Topics
-- custom / new mixins
