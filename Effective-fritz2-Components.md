@@ -384,10 +384,7 @@ fun RenderContext.myComponent(
 As example you might take a look at the [DataTable](https://components.fritz2.dev/#DataTable) component.
 
 # 400: Configuration DSL
-- use mixins and their interfaces to harmonize API + increase resuability
-- use basic helper types for configuration (`ComponentProperty` and its friends)
 - naming conventions for configuration properties
-- try to avoid exposing public `var`s!
 - try to group related properties into sub contexts
 - instead inject parameters into sub contexts (styling and content functions)
 
