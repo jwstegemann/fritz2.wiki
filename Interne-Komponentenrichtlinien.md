@@ -1,3 +1,6 @@
+# DO NOT USE THIS ANYMORE!!!
+Please use [Effective-fritz2-Components](Effective-fritz2-Components) instead!
+
 # Komponenten Design Leitfaden
 
 Neue Komponenten werden bis zur Freigabe durch das Team immer im [Inkubator Projekt](https://github.com/jwstegemann/fritz2-incubator) entwickelt!
