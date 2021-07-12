@@ -24,15 +24,24 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item 303: Pass additional Parameters into Constructor](#item-303-pass-additional-parameters-into-constructor)
   - [Item 304: Consider to separate Configuration from Rendering](#item-304-consider-to-separate-configuration-from-rendering)
 - [400: Configuration DSL](#400-configuration-dsl)
-  - [Item XY: Choose correct Syntax for Properties](#item-xy-choose-correct-syntax-for-properties)
-  - [Item XY: Prefer static Properties over dynamic Properties](#item-xy-prefer-static-properties-over-dynamic-properties)
-  - [Item XY: Property Declarations must be commutative](#item-xy-property-declarations-must-be-commutative)
-  - [Item XY: Always expose an explicit Event Context](#item-xy-always-expose-an-explicit-event-context)
-  - [Item XY: Use existing Mixin for exposing native Event Context](#item-xy-use-existing-mixin-for-exposing-native-event-context)
-  - [Item XY: Expose a custom Event Context for Domain specific Events](#item-xy-expose-a-custom-event-context-for-domain-specific-events)
-  - [Item XY: Never expose an internal Store](#item-xy-never-expose-an-internal-store)
-  - [Item XY: Consider to expose the wrapped HTML Element for thin Wrappers](#item-xy-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
-  - [Item XY: Never provide Parameters within Component's Main Context](#item-xy-never-provide-parameters-within-components-main-context)
+  - [Item 401: Choose correct Syntax for Properties](#item-401-choose-correct-syntax-for-properties)
+  - [Item 402: Avoid to expose public Vars](#item-402-avoid-to-expose-public-vars)
+  - [Item 403: Use basic Helper Types for Configuration](#item-403-use-basic-helper-types-for-configuration)
+  - [Item 404: Hide Enums in Configuration DSL](#item-404-hide-enums-in-configuration-dsl)
+  - [Item 405: Use built-in Mixins wherever possible](#item-405-use-built-in-mixins-wherever-possible)
+  - [Item 406: Consider to create custom Mixins for shared Properties](#item-406-consider-to-create-custom-mixins-for-shared-properties)
+  - [Item 407: Prefer static Properties over dynamic Properties](#item-407-prefer-static-properties-over-dynamic-properties)
+  - [Item 408: Property Declarations must be commutative](#item-408-property-declarations-must-be-commutative)
+  - [Item 409: Group related Properties into Sub Contexts](#item-409-group-related-properties-into-sub-contexts)
+  - [Item 410: Comply to Naming Conventions](#item-410-comply-to-naming-conventions)
+  - [Item 411: Always expose an explicit Event Context](#item-411-always-expose-an-explicit-event-context)
+  - [Item 412: Use existing Mixin for exposing native Event Context](#item-412-use-existing-mixin-for-exposing-native-event-context)
+  - [Item 413: Expose a custom Event Context for Domain specific Events](#item-413-expose-a-custom-event-context-for-domain-specific-events)
+  - [Item 414: Never expose an internal Store](#item-414-never-expose-an-internal-store)
+  - [Item 415: Consider to expose the wrapped HTML Element for thin Wrappers](#item-415-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
+  - [Item 416: Never provide Parameters within Component's Main Context](#item-416-never-provide-parameters-within-components-main-context)
+  - [Item 417: Try to mimic Tags when exposing some Custom Content](#item-417-try-to-mimic-tags-when-exposing-some-custom-content)
+
 - [500: Styling and Theme Usage](#500-styling-and-theme-usage)
 - [600: Advanced Topics](#600-advanced-topics)
 
@@ -424,7 +433,7 @@ This is dangerous, as inside `fun someValue` there might exist additional logic,
 
 If there is no way to prevent the `var`, then make it `protected` (remember [Item 302](#item-302-try-to-make-a-component-class-open-for-extension)) or even `private`.
 
-Prefer using built-in helper types for handling properties. See [Itemy XY](#item-XY-use-basic-helper-types-for-configuration)
+Prefer using built-in helper types for handling properties. See [Itemy 403](#item-403-use-basic-helper-types-for-configuration)
 
 ## Item XY: Use basic Helper Types for Configuration
 Don't handle properties manually like this:
@@ -452,7 +461,7 @@ There are three types of such built-in helpers:
 - `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
 
 ## Item XY: Hide Enums in Configuration DSL
-If a component requires context aware values (compare [Item XY](#item-XY-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
+If a component requires context aware values (compare [Item XY](#item-401-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
 ```kotlin
 MyComponent {
     enum class Importance { HIGH, MIDDLE, LOW }
@@ -504,8 +513,8 @@ As many components share common behaviour and attributes, there exists some so c
 Two of such mixins have already been mentioned in [Item 301](#item-301-use-the-base-types-for-components): The base types for components.
 
 Other built-in mixins are:
-- `ElementProperties` with `ElementMixin`: This exposes the inner element of a component, if it is a thin wrapper. See [Item XY](#item-xy-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
-- `EventProperties` with `EventMixin`: This should be used to expose the native events of the underlying HTML element. This is often used together with the above mentioned `ElementMixin`. See [Item XY](#item-xy-use-existing-mixin-for-exposing-native-event-context)
+- `ElementProperties` with `ElementMixin`: This exposes the inner element of a component, if it is a thin wrapper. See [Item 415](#item-415-consider-to-expose-the-wrapped-html-element-for-thin-wrappers)
+- `EventProperties` with `EventMixin`: This should be used to expose the native events of the underlying HTML element. This is often used together with the above mentioned `ElementMixin`. See [Item 412](#item-412-use-existing-mixin-for-exposing-native-event-context)
 - `FormProperties` with `FormMixin`: Adds the fields `disabled` and `enabled` to a component. As the name suggests, best applied to all form components.
 - `InputFormProperties` with `InputFormMixin`: Adds a `readonly` property to `FormProperties`; useful for some input alike controls like the [InputField](https://components.fritz2.dev/#InputField)
 - `InputFieldProperties` with `InputFieldMixin`: Add properties `variant`, `size` and `placeholder`. Quite specific for [InputField](https://components.fritz2.dev/#InputField) controls.
@@ -549,7 +558,7 @@ class MyParamsAandBMixin : MyParamsAandBProperties {
 }
 ```
 
-This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-XY-use-built-in-mixins-wherever-possible)
+This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-405-use-built-in-mixins-wherever-possible)
 
 ## Item XY: Prefer static Properties over dynamic Properties
 In order to make a part of a component dynamic, there must be some kind of `Flow` passed into the component. This is the well known basic way, fritz2 realizes reactive behaviour. As this complicates the overall state managing within a component and will require more resources, prefer to stick to static values for offered properties. You should follow those decision thoughts:
@@ -693,7 +702,7 @@ Try to respect the following established naming conventions, so that the configu
   - `size`
   - `spacing`
   - `placement` - also as  suffix `{property}Placement` like `iconPlacement`
-  - `orientation` (by `OrientationProperty` and `OrientationMixin` see [Item XY](#item-xy-use-built-in-mixins-wherever-possible))
+  - `orientation` (by `OrientationProperty` and `OrientationMixin` see [Item XY](#item-405-use-built-in-mixins-wherever-possible))
   - `icon`
   - use `Style` suffix for sub-components stylings and unspecific styling properties: `{property}Style` like `labelStyle`, `checkedStyle`
   - prefer active participle like `resizing` instead ``resizeBehavior``; try to avoid suffix `Behaviour` for styling aspects!
@@ -727,7 +736,7 @@ Try to respect the following established naming conventions, so that the configu
 - Uncategorized:
   - `trigger`
   - `required`
-  - `disabled` - provide always `enabled` too (by `FormProperties` with `FormMixin` see [Item XY](#item-xy-use-built-in-mixins-wherever-possible))
+  - `disabled` - provide always `enabled` too (by `FormProperties` with `FormMixin` see [Item XY](#item-405-use-built-in-mixins-wherever-possible))
   - `selected` - also as prefix like `selectedRow` or `selectedRows`
 - prefer a domain specific name if that fits best! Often this is the case for the specific functionality a component offers for example `columns` or `header` of [DataTable](https://components.fritz2.dev/#DataTable)
 
