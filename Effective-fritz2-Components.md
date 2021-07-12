@@ -406,7 +406,7 @@ myComponent { // start of configuration DSL
 - use *function* snytax for context free values
 - use *function expression* syntax for context aware values
 
-## Avoid to expose public Vars
+## Item XY: Avoid to expose public Vars
 Configuration must be stored inside a component class during configuration process, that is within the declarative DSL based approach:
 ```kotlin
 myComponent {
@@ -425,9 +425,11 @@ MyComponent {
 ```
 This is dangerous, as inside `fun someValue` there might exist additional logic, that could by bypassed by a client quite easily by accessing `someValueHolder` directly.
 
-If there is no way to prevent the `var`, then make is `protected` (remember [Item 302](#item-302-try-to-make-a-component-class-open-for-extension)) or even `private`.
+If there is no way to prevent the `var`, then make it `protected` (remember [Item 302](#item-302-try-to-make-a-component-class-open-for-extension)) or even `private`.
 
-## Itemy XY: Use basic Helper Types for Configuration
+Prefer using built-in helper types for handling properties. See [Itemy XY](#item-XY-use-basic-helper-types-for-configuration)
+
+## Item XY: Use basic Helper Types for Configuration
 Don't handle properties manually like this:
 ```kotlin
 MyComponent {
