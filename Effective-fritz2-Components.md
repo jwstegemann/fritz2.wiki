@@ -391,7 +391,7 @@ As example you might take a look at the [DataTable](https://components.fritz2.de
 ## Item XY: Choose correct Syntax for Properties
 There are two flavours of *syntax* available within the component configuration DSLs:
 ```kotlin
-myComponent {
+myComponent { // start of configuration DSL
     // context free values
     enabled(true)
     label("foo")
@@ -409,12 +409,9 @@ myComponent {
 ## Avoid to expose public Vars
 Configuration must be stored inside a component class during configuration process, that is within the declarative DSL based approach:
 ```kotlin
-myComponent { // start of configuration DSL of a component
+myComponent {
     someValue(value)
     someContextBasedValue { small }
-    someSubContext { // start of configuration DSL of sub-context
-        someOtherValue(...)
-    }
 }
 ```
 To achieve this, the code relies on some combination of `var` and corresponding `fun`:
@@ -454,6 +451,22 @@ There are three types of such built-in helpers:
 - `ComponentProperty<T>` for static values.
 - `DynamicComponentProperty<T>` for dynamic `Flow<T>` based values. Static values are accepted and converted into a flow inside.
 - `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
+
+## Item XY: Hide Enums in Configuration DSL
+If a component requires context aware values (compare [Item XY](#item-XY-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
+```kotlin
+MyComponent {
+    enum class Importance { high, middle, low }
+
+    // Bad: Client needs to know about enum and access looks kinda cumbersome
+    val importance = ComponentProperty(Importance.low)
+}
+
+// would result in such DSL usage:
+myComponent {
+    importance(Importance.high) // looks ugly, repetitive naming, client needs to know Importance type!
+}
+```
 
 ## Item XY: Use built-in Mixins wherever possible
 As many components share common behaviour and attributes, there exists some so called [mixins](https://en.wikipedia.org/wiki/Mixin) that can be used to add functionality without effort to a component. Their usage is also encouragaed as the API of the configuration DSL of all components sharing the same mixin code will be consistent and can be changed or enhanced at a central place. A client will have to write only the code within its rendering sections, where it uses those provided properties.
