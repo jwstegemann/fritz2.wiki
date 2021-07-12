@@ -1051,9 +1051,14 @@ thumb({ percent -> // styling section as first parameter
 ```
 
 # 500: Styling and Theme Usage
-- foster consistent appearance by relying on the theme as much as possible
 - consider exposing styling facilities for aspects that may differ within one application
-- consider to mimic component factories for sub content sections with styling `foo({ styling }) { content }`
+
+## Item 501: Add at least one Styling Interface per Component to the Theme
+For each component, there should be at least one (main) interface declared for all styling related stuff of a component. This interface should be added to the theme by adding a property to it:
+```kotlin
+interface MyControlStyles {
+}
+```
 
 # 600: Advanced Topics
 - custom / new mixins
