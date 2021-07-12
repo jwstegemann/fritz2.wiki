@@ -520,6 +520,7 @@ Other built-in mixins are:
 - `InputFieldProperties` with `InputFieldMixin`: Add properties `variant`, `size` and `placeholder`. Quite specific for [InputField](https://components.fritz2.dev/#InputField) controls.
 - `SeverityProperties` with `SeverityMixin`: Adds a property `severity` to a component and a method `severityClassOf` that can be used within rendering code in order to dynamically apply the current severity class of a control in order to visualize a validation result. Have a look at [Alerts](https://components.fritz2.dev/#Alert) to gain knowledge about the four states and [FormControl](https://components.fritz2.dev/#FormControl) in order to see it in action.
 - `CloseButtonProperty` with `CloseButtonMixin`: Adds some helpful features for all overlay components, that offer a close button. See [Modal](https://components.fritz2.dev/#Modal) for example.
+- `OrientationContext`with `OrientationMixin`: Add a property for chosing the orientation of a component's context: `horizontal` or `vertical`. Lots of form controls use this like the [Slider](https://components.fritz2.dev/#Slider).
 
 Such mixins are used like this:
 ```kotlin
