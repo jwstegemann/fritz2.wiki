@@ -43,7 +43,7 @@ In order to enable you to communicate with the number of an item, those will rem
   - [Item 417: Try to mimic Tags when exposing some Custom Content](#item-417-try-to-mimic-tags-when-exposing-some-custom-content)
 
 - [500: Styling and Theme Usage](#500-styling-and-theme-usage)
-- [600: Advanced Topics](#600-advanced-topics)
+  - [Item 501: Strive to move Styling Facilities to the Theme](#item-501-strive-to-move-styling-facilities-to-the-theme)
 
 # 100: Coding structure
 
