@@ -1147,14 +1147,54 @@ interface CheckboxStyles : SeverityAware {
 ```
 With this preparation in place the implementation of the components styling must implement the styling for those aspects too.
 
-If a component is similar enough this enables also implementation sharing. Consider this artificial example with some simplifications to reduce noise:
+If two or more components are similar enough, this enables also implementation sharing! Consider this artificial example with some simplifications to reduce noise:
 ```kotlin
+// common facility
 interface SizesStyles {
     val small: Style<BasicParams>
     val large: Style<BasicParams>
 }
 
+// grouping interface for common facility
 interface SizesAware {
     val sizes: SizesStyles
+}
+
+// two custom components
+interface MyComponent : SizesAware {
+    // some specific stylings
+}
+
+interface MyOtherComponent : SizesAware {
+    // some specific stylings
+}
+
+// custom theme (within fritz2 add components properties to `Theme` interface directly!)
+class MyTheme : DefaultTheme() {
+
+    // implement styling behaviour only once within the theme 
+    // (in order to gain easy access other theme's properties if needed, colors eg.)
+    val sizesStyles = object : SizesStyles {
+        override val small: Style<BasicParams> = {
+            height { small }
+        }
+        override val large: Style<BasicParams> = {
+            height { large }
+        }
+    }
+
+    val myComponent = object : MyComponent {
+        // just reference implementation!
+        override val sizes = sizesStyles
+
+        // implement specific stylings
+    }
+
+    val myOtherComponent = object : MyOtherComponent {
+        // just reference implementation!
+        override val sizes = sizesStyles
+
+        // implement specific stylings
+    }
 }
 ```
