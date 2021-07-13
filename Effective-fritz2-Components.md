@@ -44,6 +44,7 @@ In order to enable you to communicate with the number of an item, those will rem
 
 - [500: Styling and Theme Usage](#500-styling-and-theme-usage)
   - [Item 501: Strive to move Styling Facilities to the Theme](#item-501-strive-to-move-styling-facilities-to-the-theme)
+  - [Item 502: Strive for consistent API within Components Styling Facilities](#item-502-strive-for-consistent-api-within-components-styling-facilities)
 
 # 100: Coding structure
 
