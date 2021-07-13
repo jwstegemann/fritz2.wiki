@@ -328,7 +328,7 @@ open class LinkButtonComponent : PushButtonComponent() {
 ```
 
 ## Item 303: Pass additional Parameters into Constructor
-If a component needs additional parameters (see Item XY), always inject those into the constructor of the component class.
+If a component needs additional parameters (see [Item 203](#item-203-add-additional-parameters-between-first-and-second-standard-parameter)), always inject those into the constructor of the component class.
 
 Example:
 ```kotlin
@@ -462,7 +462,7 @@ There are three types of such built-in helpers:
 - `NullableDynamicComponentProperty<T>` like the former but for nullable `T`s.
 
 ## Item 404: Hide Enums in Configuration DSL
-If a component requires context aware values (compare [Item XY](#item-401-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
+If a component requires context aware values (compare [Item 401](#item-401-choose-correct-syntax-for-properties)) often some kind of `enum` is used internally to model the possibilities:
 ```kotlin
 MyComponent {
     enum class Importance { HIGH, MIDDLE, LOW }
@@ -560,7 +560,7 @@ class MyParamsAandBMixin : MyParamsAandBProperties {
 }
 ```
 
-This can then be applied like shown in [Item XY: Use built-in Mixins wherever possible](#item-405-use-built-in-mixins-wherever-possible)
+This can then be applied like shown in [Item 405](#item-405-use-built-in-mixins-wherever-possible)
 
 ## Item 407: Prefer static Properties over dynamic Properties
 In order to make a part of a component dynamic, there must be some kind of `Flow` passed into the component. This is the well known basic way, fritz2 realizes reactive behaviour. As this complicates the overall state managing within a component and will require more resources, prefer to stick to static values for offered properties. You should follow those decision thoughts:
@@ -704,7 +704,7 @@ Try to respect the following established naming conventions, so that the configu
   - `size`
   - `spacing`
   - `placement` - also as  suffix `{property}Placement` like `iconPlacement`
-  - `orientation` (by `OrientationProperty` and `OrientationMixin` see [Item XY](#item-405-use-built-in-mixins-wherever-possible))
+  - `orientation` (by `OrientationProperty` and `OrientationMixin` see [Item 405](#item-405-use-built-in-mixins-wherever-possible))
   - `icon`
   - use `Style` suffix for sub-components stylings and unspecific styling properties: `{property}Style` like `labelStyle`, `checkedStyle`
   - prefer active participle like `resizing` instead ``resizeBehavior``; try to avoid suffix `Behaviour` for styling aspects!
@@ -738,7 +738,7 @@ Try to respect the following established naming conventions, so that the configu
 - Uncategorized:
   - `trigger`
   - `required`
-  - `disabled` - provide always `enabled` too (by `FormProperties` with `FormMixin` see [Item XY](#item-405-use-built-in-mixins-wherever-possible))
+  - `disabled` - provide always `enabled` too (by `FormProperties` with `FormMixin` see [Item 405](#item-405-use-built-in-mixins-wherever-possible))
   - `selected` - also as prefix like `selectedRow` or `selectedRows`
 - prefer a domain specific name if that fits best! Often this is the case for the specific functionality a component offers for example `columns` or `header` of [DataTable](https://components.fritz2.dev/#DataTable)
 
@@ -754,7 +754,7 @@ pushButton {
 ```
 
 ## Item 412: Use existing Mixin for exposing native Event Context
-If a component acts more or less like a wrapper of a native HTML element, then it make sense not to reinvent the wheel, but to simply expose the native events. With resepct to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For this situation there is the built-in interface `EventProperties<T : Element>` with its corresponding mixin implementation `EventMixin<T : Element>`.
+If a component acts more or less like a wrapper of a native HTML element, then it make sense not to reinvent the wheel, but to simply expose the native events. With resepct to [Item 411](#item-411-always-expose-an-explicit-event-context) there should be a separate context for those events. For this situation there is the built-in interface `EventProperties<T : Element>` with its corresponding mixin implementation `EventMixin<T : Element>`.
 
 Usage:
 ```kotlin
@@ -773,7 +773,7 @@ myComponent {
 ```
 
 ## Item 413: Expose a custom Event Context for Domain specific Events
-If a component should offer its own, domain specific events, create a custom events context within the component's DSL. With respect to [Item XY](#Item XY: Always expose an explicit Event Context) there should be a separate context for those events. For thsi situation there exists a feasable pattern to create a custom `EventsContext` class that *absolutly must* implement the `EventContext<out T : Element>` interface. Just use the element rendered out by the component as unrestrictive `RenderContext` type in order to provide a mixin.
+If a component should offer its own, domain specific events, create a custom events context within the component's DSL. With respect to [Item 411](#item-411-always-expose-an-explicit-event-context) there should be a separate context for those events. For this situation there exists a feasable pattern to create a custom `EventsContext` class that *absolutly must* implement the `EventContext<out T : Element>` interface. Just use the element rendered out by the component as unrestrictive `RenderContext` type in order to provide a mixin.
 
 This example shows ther overall construct:
 ```kotlin
@@ -819,7 +819,7 @@ Of course both approaches can be combined!
 Do not expose an internal store, so a client is never forced nor tempted to rely upon such a construct!
 (TODO: Better rational needed!)
 
-Instead accept an external client side store and synchronize it with your internal state handling and / or expose a specific `events` context (see [Item XY](#Item XY: Always expose an explicit Event Context))
+Instead accept an external client side store and synchronize it with your internal state handling and / or expose a specific `events` context (see [Item 411](#item-411-always-expose-an-explicit-event-context))
 
 Bad:
 ```kotlin
@@ -875,7 +875,7 @@ open class TypeAheadComponent(/* ... */) : /* ... */ {
 }
 ```
 
-Be aware that this `element context` does **not substitute** the native `events` contexts from [Item XY](#Item XY: Use existing Mixin for exposing native Event Context)!
+Be aware that this `element context` does **not substitute** the native `events` contexts from [Item 412](#item-412-use-existing-mixin-for-exposing-native-event-context)!
 
 It is acceptable, that a client might override component's configuration by setting native attributes within the `element` context. This is a well known dilemma, but the feature defeats the danger in this case!
 
@@ -1018,7 +1018,7 @@ open class MyComponent : Component<Unit> {
         }
     )
 
-    // create some backup field - respect Item XY! (Do not expose public var)
+    // create some backup field - respect Item 402! (Avoid to expose public Vars)
     protected var subArea = SubArea()
 
     // provide fun with both parameters:
