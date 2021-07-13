@@ -1110,3 +1110,51 @@ open class MyComonent: Component<Unit> {
     }
 }
 ```
+
+## Item 502: Strive for consistent API within Components Styling Facilities
+Some aspects of components styling facilities are commonly needed throughout multiple different components. This is espcially true for most form controls. They support the reaction to validation results so the client can design some visual effect like coloring the border red in error case or alike. Also their sizes are categorized in `small`, `normal` and `large`. Both aspects are identically concerning the configuration API, which is provided by the two Mixins `InputFieldProperties` and `SeverityProperties` (see [Item 405](#item-405-use-built-in-mixins-wherever-possible)). Besides the uniform configuration API, also the internal API of the theme should be based upon some common contract, so it is easier for a client to customize the theme. 
+
+There is often a correlation between shared configuration properties and their theming facilities! Consider to apply the following pattern if such a situation appears.
+
+First encapsulate the common styling properties into one interface:
+```kotlin
+// within fritz2 put this into `/styling/theme/definitions.kt`
+interface SeverityStyles {
+    val info: Style<BasicParams>
+    val success: Style<BasicParams>
+    val warning: Style<BasicParams>
+    val error: Style<BasicParams>
+}
+```
+Then create a kind of mixable interface to group those properties and make all components main styling interfaces implement the former:
+```kotlin
+// within fritz2 put this into `/styling/theme/definitions.kt`
+// Suffix `Aware` fits good - consider to use it too!
+interface SeverityAware {
+    val severity: SeverityStyles
+}
+
+// make some components stylings inherit this:
+interface CheckboxStyles : SeverityAware {
+    // now `CheckboxStyles` offer `severity` property
+    val sizes: FormSizes
+    val input: Style<BasicParams>
+    val icon: Style<BasicParams>
+    val label: Style<BasicParams>
+    val default: Style<BasicParams>
+    val checked: Style<BasicParams>
+}
+```
+With this preparation in place the implementation of the components styling must implement the styling for those aspects too.
+
+If a component is similar enough this enables also implementation sharing. Consider this artificial example with some simplifications to reduce noise:
+```kotlin
+interface SizesStyles {
+    val small: Style<BasicParams>
+    val large: Style<BasicParams>
+}
+
+interface SizesAware {
+    val sizes: SizesStyles
+}
+```
