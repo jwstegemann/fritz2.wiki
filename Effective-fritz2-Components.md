@@ -59,8 +59,8 @@ package dev.fritz2.components
 - prefer to use sub-packages specific to a component's name:
     ```kotlin
     dev.fritz2.components/
-    ├─ someComponent.kt
-    ├─ someComponent/
+    ├─ myComponent.kt
+    ├─ myComponent/
        ├─ component.kt
        ├─ otherRelatedStuff.kt
 
@@ -74,13 +74,13 @@ package dev.fritz2.components
     ```kotlin
     package dev.fritz2.components
 
-    fun RenderContext.genericThing(
+    fun RenderContext.myComponent(
         styling: BasicParams.() -> Unit = {},
         // additional arguments are placed here, e.g. stores, lists of items, ...
         baseClass: StyleClass? = StyleClass.None,
         id: String? = null,
-        prefix: String = "genericThing",
-        build: GenericThingComponent.() -> Unit = {}
+        prefix: String = "myComponent",
+        build: MyComponent.() -> Unit = {}
     ) : Tag // specific type like `Div`, `P` or alike
     ```
 - it should be part of the main component's package `dev.fritz2.components`
@@ -90,20 +90,20 @@ package dev.fritz2.components
 - create a sub-package with the name of the factory function as package name:
     ```kotlin
     // file for corresponding component class
-    package dev.fritz2.components.genericThing
+    package dev.fritz2.components.myComponent
     //                            ^^^^^^^^^^^^
     //                            use name of the (main) factory function
 
-    open class GenericThingComponent() : ParentInterface {
+    open class MyComponent() : Component<T> {
     }
     ```
     Remember the factory function is:
     ```kotlin
     package dev.fritz2.components
-    fun RenderContext.genericThing(
+    fun RenderContext.myComponent(
     )
     ```
-- the name should follow this pattern: `FactoryFunctionComponent` so name of the factory function as PascalCase followed be Component suffix. Remember the `build` parameter of the factory function, which uses this as receiver!
+- the name should follow this pattern: `<Name>Component` so name of the factory function as PascalCase followed be Component suffix. Remember the `build` parameter of the factory function, which uses this as receiver!
 - respect the details in section [300: Component Classes](#300-component-classes)
 
 ## Item 104: Provide API documentation
