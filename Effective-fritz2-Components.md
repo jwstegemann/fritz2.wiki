@@ -60,7 +60,7 @@ package dev.fritz2.components
     ```kotlin
     dev.fritz2.components/
     ├─ someComponent.kt
-    ├─ someConponent/
+    ├─ someComponent/
        ├─ component.kt
        ├─ otherRelatedStuff.kt
 
