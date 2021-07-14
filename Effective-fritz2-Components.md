@@ -66,7 +66,7 @@ package dev.fritz2.components
 
     ```
 - put at least the component class into the specific sub-package!
-- try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package with offers a common base for `FormControl` and `FormGroup`
+- try to share component's code if reasonable by establishing a deeper package nesting: Have a look at the `form` package which offers a common base for `FormControl` and `FormGroup`
 
 ## Item 102: Create at least one Factory Function
 - The factory function for a component *must* be an extension function of `RenderContext` interface!
