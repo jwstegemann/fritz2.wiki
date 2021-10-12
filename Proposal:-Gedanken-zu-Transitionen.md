@@ -4,7 +4,7 @@ Es gibt zwei unterschiedliche Arten von Transitionen, die animiert werden sollen
 2. Transitionen, die durch hinzufügen und entfernen von CSS-Klassen entstehen.
 
 ## Transitionen bei Änderung des class-Attributes
-Für letztere bedarf es keiner weiteren Unterstützung im Core. Im fritz2-tailwind-Projekt sind Beispiel-Animationen so definiert, dass beispielsweise die Änderung der Sichtbarkeit beim Ausblenden wartet, bis die Animation abgelaufen ist. Den Effekt kann man in der Demo und Menus und Tooltips sehen. Dazu gibt es eine minimale Tailwind-Erweiterung. Ein issue bei Tailwind selbst ist angelegt, um diese überflüssig zu machen.
+Für letztere bedarf es keiner weiteren Unterstützung im Core. Im fritz2-tailwind-Projekt sind Beispiel-Animationen so definiert, dass beispielsweise die Änderung der Sichtbarkeit beim Ausblenden wartet, bis die Animation abgelaufen ist. Den Effekt kann man in der Demo und Menus und Tooltips sehen. Dazu gibt es eine minimale Tailwind-Erweiterung. Ein issue bei Tailwind selbst ist angelegt, um diese überflüssig zu machen. Das Feature wir in 3.0 (derzeit alpha) zur Verfügung stehen.
 
 ## Transitionen bei Änderungen am DOM-Baum
 
