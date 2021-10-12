@@ -8,7 +8,7 @@ Für letztere bedarf es keiner weiteren Unterstützung im Core. Im fritz2-tailwi
 
 ## Transitionen bei Änderungen am DOM-Baum
 
-Hier liegt die Herausforderung darin, beim Einfügen, vor allem aber vor(!) dem Entfernen von DOM-Elementen zu warten, bis eine evtl. definierte Transition/Animation abgelaufen ist. DOM-Listener und ähnliche Techniken nützen hier nichts, da sie erst nach eine Änderung informieren.
+Hier liegt die Herausforderung darin, beim Einfügen, vor allem aber vor(!) dem Entfernen von DOM-Elementen zu warten, bis eine evtl. definierte Transition/Animation abgelaufen ist. DOM-Listener und ähnliche Techniken nützen hier nichts, da sie erst nach einer Änderung informieren.
 
 Es gibt mehrere mögliche Ansätze:
 
@@ -36,19 +36,19 @@ Diese Variante ist in den transactions-branches von fritz2-core und fritz2-tailw
 
 > ### Vorteile
 > * Performance-Overhead "nur" durch verwalten der Queues
-> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einen Subtree
+> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einem Subtree
 
 > ### Nachteile
 > * relativ komplizierte Umsetzung, die durch den speziellen Kontext tief eingreift
 
 > ### Offene Fragen
 > * gibt es spezielle animierte Mountpoints und "normale" oder nehmen wir den overhead überall in Kauf? (Parametersteuerung nicht möglich)
-> * zum neuen Rendering-Konzept passt der Ansatz, das RenderContext nur ein Alias für Tag<*> ist nicht mehr gut (?)
+> * zum neuen Rendering-Konzept passt der Ansatz, dass RenderContext nur ein Alias für Tag<*> ist nicht mehr gut (?)
 
 
 ## 2. Data-Attributes und querySelector
 
-Tags (und dann auch Komponenten) bekommen die Möglichkeit, die Definition der Transition als data-attributes in den DOM-Baum zu hängen. Vor dem Ein- und Aushängen eines erstellen Subtrees wird per QuerySelector danach solchen Knoten gesucht, die Animationen ausgeführt und gewartet.
+Tags (und dann auch Komponenten) bekommen die Möglichkeit, die Definition der Transition als data-attributes in den DOM-Baum zu hängen. Vor dem Ein- und Aushängen eines erstellen Subtrees wird per QuerySelector nach solchen Knoten gesucht, die Animationen ausgeführt und gewartet.
 
 ```kotlin
 div {
@@ -70,7 +70,7 @@ wird zu
 
 > ### Vorteile
 > * ohne tiefe Eingriffe zu implementieren
-> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einen Subtree
+> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einem Subtree
 > * im DOM sichtbar (debugging, etc.)
 
 > ### Nachteile
