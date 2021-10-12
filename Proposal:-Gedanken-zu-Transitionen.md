@@ -1,5 +1,5 @@
 ## Annahmen:
-Es gibt zwei unterschiedliche Arten von Transitionen, animiert werden sollen:
+Es gibt zwei unterschiedliche Arten von Transitionen, die animiert werden sollen:
 1. Transitionen, wenn Elemente in den DOM ein- und wieder ausgehängt werden
 2. Transitionen, die durch hinzufügen und entfernen von CSS-Klassen entstehen.
 
