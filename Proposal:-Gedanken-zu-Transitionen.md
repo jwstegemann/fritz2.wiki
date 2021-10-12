@@ -30,4 +30,35 @@ div {
 }
 ```
 
+> ### Vorteile
+> * Performance-Overhead "nur" durch verwalten der Queues
+
+> ### Nachteile
+> * relativ komplizierte Umsetzung, die durch den speziellen Kontext tief eingreift
+
+> ### Offene Fragen
+> * gibt es spezielle animierte Mountpoints und "normale" oder nehmen wir den overhead überall in Kauf? (Parametersteuerung nicht möglich)
+> * zum neuen Rendering-Konzept passt der Ansatz, das RenderContext nur ein Alias für Tag<*> ist nicht mehr gut (?)
+
+
+2. Tags (und dann auch Komponenten) bekommen die Möglichkeit, die Definition der Transition als data-attributes in den DOM-Baum zu hängen. Vor dem Ein- und Aushängen eines erstellen Subtrees wird per QuerySelector danach solchen Knoten gesucht, die Animationen ausgeführt und gewartet.
+
+```kotlin
+div {
+  transition(definition)
+  +"test"
+}
+```
+
+wird zu
+
+```html
+<div data-transition-enter="transition ease-out duration-100" 
+     data-transition-enter-start="transform opacity-0 scale-95"
+     data-transition-enter-end="transform opacity-100 scale-100"
+     data-transition-leave="transition ease-in duration-75"
+     data-transition-leave-start="transform opacity-100 scale-100"
+     data-transition-leave=-end"transform opacity-0 scale-95">test</div>
+```
+
 
