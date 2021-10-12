@@ -30,6 +30,8 @@ div {
 }
 ```
 
+Diese Variante ist in den transactions-branches von fritz2-core und fritz2-tailwind mit einer kleinen Demo implementiert.
+
 > ### Vorteile
 > * Performance-Overhead "nur" durch verwalten der Queues
 > * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einen Subtree
@@ -73,4 +75,32 @@ wird zu
 > ### Offene Fragen
 > * gibt es spezielle animierte Mountpoints und "normale" oder nehmen wir den overhead überall in Kauf? (Parametersteuerung hier möglich)
 
+
+3. Transitionen sind nur direkt an Mountpoints erlaubt. Soll tiefer in einer Struktur animiert werden muss dort ein separater MountPoint aufgemacht werden
+
+```kotlin
+div {
+  myFlow.render(transition = definition) {
+     div { // dieses div wird animiert ein- und ausgeblendet
+       div {
+         myFlow.render(transition = otherDefinition) {
+           p { // dieses p hat seine eigene Animation
+             +"test
+           }
+         }
+     }
+  }
+}
+```
+
+> ### Vorteile
+> * ohne tiefe Eingriffe zu implementieren
+> * gut lesbare API
+> * quasi kein overhead
+> * anhand des Parameters weiß der MountPoint, ob er animieren muss oder nicht
+
+> ### Nachteile
+> * overhead durch zusätzliche MountPoints auf dem selben Flow bei Animationen tiefer in der Hierarchie
+
+> ### Offene Fragen
 
