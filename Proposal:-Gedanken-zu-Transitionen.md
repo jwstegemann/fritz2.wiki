@@ -12,7 +12,9 @@ Hier liegt die Herausforderung darin, beim Einfügen, vor allem aber vor(!) dem 
 
 Es gibt mehrere mögliche Ansätze:
 
-1. Mount-Points stellen einen speziellen TransactionRootContext zur Verfügung, auf dem die content-Lambdas ausgeführt werden. Dadurch wird eine Möglichkeit geboten (API noch zu klären), Transaktionen für bestimmte Elemente in eine Queue zu registrieren, während der Sub-Tree aufgebaut wird. Vor dem Ein- und Aushängen des Sub-Trees wird diese Queue abgearbeitet und auf das Ablauf gewartet.
+## 1. TransitionRootContext
+
+Mount-Points stellen einen speziellen TransactionRootContext zur Verfügung, auf dem die content-Lambdas ausgeführt werden. Dadurch wird eine Möglichkeit geboten (API noch zu klären), Transaktionen für bestimmte Elemente in eine Queue zu registrieren, während der Sub-Tree aufgebaut wird. Vor dem Ein- und Aushängen des Sub-Trees wird diese Queue abgearbeitet und auf das Ablauf gewartet.
 
 ```kotlin
 
@@ -44,7 +46,9 @@ Diese Variante ist in den transactions-branches von fritz2-core und fritz2-tailw
 > * zum neuen Rendering-Konzept passt der Ansatz, das RenderContext nur ein Alias für Tag<*> ist nicht mehr gut (?)
 
 
-2. Tags (und dann auch Komponenten) bekommen die Möglichkeit, die Definition der Transition als data-attributes in den DOM-Baum zu hängen. Vor dem Ein- und Aushängen eines erstellen Subtrees wird per QuerySelector danach solchen Knoten gesucht, die Animationen ausgeführt und gewartet.
+## 2. Data-Attributes und querySelector
+
+Tags (und dann auch Komponenten) bekommen die Möglichkeit, die Definition der Transition als data-attributes in den DOM-Baum zu hängen. Vor dem Ein- und Aushängen eines erstellen Subtrees wird per QuerySelector danach solchen Knoten gesucht, die Animationen ausgeführt und gewartet.
 
 ```kotlin
 div {
@@ -76,7 +80,9 @@ wird zu
 > * gibt es spezielle animierte Mountpoints und "normale" oder nehmen wir den overhead überall in Kauf? (Parametersteuerung hier möglich)
 
 
-3. Transitionen sind nur direkt an Mountpoints erlaubt. Soll tiefer in einer Struktur animiert werden muss dort ein separater MountPoint aufgemacht werden
+## 3. Transitionen direkt am Mountpoint
+
+Transitionen sind nur direkt an Mountpoints erlaubt. Soll tiefer in einer Struktur animiert werden muss dort ein separater MountPoint aufgemacht werden
 
 ```kotlin
 div {
