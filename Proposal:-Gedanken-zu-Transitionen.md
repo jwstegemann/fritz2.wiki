@@ -32,6 +32,7 @@ div {
 
 > ### Vorteile
 > * Performance-Overhead "nur" durch verwalten der Queues
+> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einen Subtree
 
 > ### Nachteile
 > * relativ komplizierte Umsetzung, die durch den speziellen Kontext tief eingreift
@@ -60,5 +61,16 @@ wird zu
      data-transition-leave-start="transform opacity-100 scale-100"
      data-transition-leave=-end"transform opacity-0 scale-95">test</div>
 ```
+
+> ### Vorteile
+> * ohne tiefe Eingriffe zu implementieren
+> * funktioniert auch bei unterschiedlichen Animationen an Elementen tiefer in einen Subtree
+> * im DOM sichtbar (debugging, etc.)
+
+> ### Nachteile
+> * "relativ" großer overhead durch querySelectorAll-Aufruf bei jedem Rendering
+
+> ### Offene Fragen
+> * gibt es spezielle animierte Mountpoints und "normale" oder nehmen wir den overhead überall in Kauf? (Parametersteuerung hier möglich)
 
 
