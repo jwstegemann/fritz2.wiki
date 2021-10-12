@@ -14,7 +14,7 @@ Es gibt mehrere mögliche Ansätze:
 
 ## 1. TransitionRootContext
 
-Mount-Points stellen einen speziellen TransactionRootContext zur Verfügung, auf dem die content-Lambdas ausgeführt werden. Dadurch wird eine Möglichkeit geboten (API noch zu klären), Transaktionen für bestimmte Elemente in eine Queue zu registrieren, während der Sub-Tree aufgebaut wird. Vor dem Ein- und Aushängen des Sub-Trees wird diese Queue abgearbeitet und auf das Ablauf gewartet.
+Mount-Points stellen einen speziellen TransactionRootContext zur Verfügung, auf dem die content-Lambdas ausgeführt werden. Dadurch wird eine Möglichkeit geboten, Transaktionen für bestimmte Elemente in einer Queue zu registrieren, während der Sub-Tree aufgebaut wird (API noch zu klären). Vor dem Ein- und Aushängen des Sub-Trees wird diese Queue abgearbeitet und auf das Ablaufen der Animationen gewartet.
 
 ```kotlin
 
