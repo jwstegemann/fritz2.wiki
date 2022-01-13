@@ -1,0 +1,293 @@
+## Breaking Changes
+
+### PR #544: Rework RenderContext
+- ``RenderContext`` now is an Interface offering all functions to render things (dynamic and static)
+- A ``Tag`` is an implementation of this interface (adding everything to handle a DOM-element)
+- ``TagContext`` has been removed
+- The nearest ``MountPoint`` now is available on scope when rendering (some convenience methods to access it). The former allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
+    ```kotlin
+    div {
+        afterMount(someOptionalPayload) { tag, payload ->
+            //do something here
+        }
+    
+        beforeUnmount(someOptionalPayload) { tag, payload ->
+            //do something here
+        }   
+    }
+    ```
+- ``render*``-methods now *by default* add a new ``Div``-Tag into the DOM, which acts as the mountpoint (see above). Those ``div``s get a marker attribute ``data-mount-point`` and the static default class ``mount-point`` which simply sets the ``display: contents`` rule in order to hide this element from the visual rendering:
+    ```html
+    <div class="mount-point" data-mount-point=""
+        <!-- your dynamic content -->
+    </div>
+    ```
+- the ``render*``-methods of ``RenderContext`` now offers a new parameter ``into``, which could be used to bypass the creation of a default parent ``Div``-tag as described just above. Whenever there is already exist some element, which could and should be used as mountpoint, then simply pass its ``Tag<HTMLElement>`` as ``into`` parameter. As rule of thumb: Just pass ``this``, as the call to ``render`` should almost always appear directly below the desired parent element:
+    ```kotlin
+    ul { // this == Tag<Ul>
+        items.data.render(into = this) {
+        //                ^^^^^^^^^^^
+        //                pass the parent tag to use it as mount-point
+            li { +it }
+        }
+    }
+    ```
+    This results in the following DOM:
+    ```
+    <ul data-mount-point=""> // no more CSS-class, as the tag *should* appear on screen in most cases
+        <li>...</li>
+        ...
+        <li>...</li>
+    </ul>
+    ```
+    But beware that the mount-point *controls* its siblings, so that all other static content will be removed entirely by every update of the flow! So never apply the ``into = this`` pattern if multiple different flows should be rendered below such a parent or a mixture of dynamic and static content.
+- instead of ``asText`` use ``renderText``. It will create a ``Span``-Tag as parent element and renders the text as text-node beneath
+- analogous to the ``render*``-methods of ``RenderContext`` the former also accept the ``into = this`` parameter idiom, which renders the text directly as text-node into the parent provided, so no ``<span>`` is created anymore.
+
+### PR #559: Apply KSP as substitute for KAPT for automatic lenses generation
+
+Lenses are still automatically created by the `@Lenses` annotation for *data class*es. So the creational aspect has not really changed, besides one has to declare a companion object (even though it might be left empty!) and the new processor now supports *generic* data classes as a new feature!
+
+But the API for accessing a lens has changed:
+- there is no more `L`-object holding all lenses for all domain types anymore
+- the lens is now created by a factory function instead by a property
+
+For accessing a lens, consider the following example:
+```kotlin
+// somewhere in commonMain
+@Lenses
+data class Language(
+    val name: String,
+    val supportsFP: Boolean
+) {
+    companion object // important to declare - KSP can't create this afterwards!
+}
+
+// accessing code - could also be in jsMain
+val language = storeOf(Language("Kotlin", true))
+// old: val name = kotlin.sub(L.Language.name)
+val name = language.sub(Language.name())
+```
+The lenses are created as extension functions of the companion object, so there is no more need for a dedicated object! We believe this is much more comfortable to work with, as the domain type is already present in places where one requires a lens and therefore an easy to grasp concept.
+
+(The `L`-object was not really complex too, but it appears to new users a little bit of "magical" and also the name was kinda artificial)
+
+To get the lens, just call a function named exactly like the corresponding property!
+
+This aspect also defines one restriction upon the design of a custom implemented companion object: You are not allowed to implement such a function yourself! The name is required by the processor and defiance will lead to an expressive compilation error.
+
+#### Migration  guide
+
+The migration can be done quite easily and reliable with simple regular expression based "search-and-replace":
+
+- remove all imports of the `L`-object:
+  - search: ``^import .*\.L$``
+  - replace: by nothing
+- change invocation of the lens:
+  - search: ``L\.([\w\.]+)`` (with activated case sensitivity!)
+  - replace: ``$1\(\)``
+
+There is one known error-prone trap: If you have some generic class inside your code, that consists or ends of a big "L", this will be mistakenly removed if used as receiver:
+```kotlin
+class Foo<L> {
+    fun L.doSomething() = ... // The regexp will mistakenly change this line too!
+}
+```
+
+It might be possible that there are more false positives. So watch out for compiler errors after applying those regexps.
+
+#### Further Cross-functional Constraints
+
+- fritz2 requires now Kotlin 1.6.10 in order to run
+- fritz2 now again supports all Java versions (up to 17 right now)
+
+For more information about the motivation to switch to KSP, have a look at the PR #559!
+
+### PR #543: Router is now a Store
+Internally a `Router` is now a `Store`. Therefore, you can now use everything what a `Store` offers and create your own `Handler`s at your specific `Router` instance (compared to `RootStore`):
+
+```kotlin
+object MyRouter : MapRouter(mapOf("page" to "overview")) {
+
+    val overview = handle {
+        it + ("page" to "overview")
+    }
+
+    val details = handle<String> { route, id ->
+        route + mapOf("page" to "details", "detailsId" to id)
+    }
+}
+
+
+// navigate to overview page
+clicks handledBy MyRouter.overview
+// navigate to details page with detailsId=12
+clicks.map { "12" } handledBy MyRouter.details
+```
+
+### PR #558: Add Middleware support to html API + pre-build stateless Authentication middleware
+
+In the fritz2 `http` API you can now add `Middleware`s which have the following definition:
+```kotlin
+interface Middleware {
+    suspend fun enrichRequest(request: Request): Request
+    suspend fun handleResponse(response: Response): Response
+}
+```
+You can add an `Middleware` to all your http calls by using the new `use(middleware: Middleware)` function.
+```kotlin
+val logging = object : Middleware {
+    override suspend fun enrichRequest(request: Request): Request {
+        console.log("doing request: $request")
+        return request
+    }
+
+    override suspend fun handleResponse(response: Response): Response {
+        console.log("getting response: $response")
+        return response
+    }
+}
+
+val myAPI = http("/myAPI").use(logging)
+...
+```
+
+You can add multiple `Middleware`s in one row by `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from left to right (mw1,mw2,mw3), the `handleResponse` functions back from right to left (mw3, mw2, mw1). You can stop the processing of a `Response` by `Middleware`s further down the chain by `return response.stopPropagation()`.
+
+Also we build a pre-implemented `Authentication` middleware to enrich all request with authentication information and handle bad authentication responses in general.
+```kotlin
+abstract class Authentication<P> : Middleware {
+
+    // list of status codes forcing authentication
+    open val statusCodesEnforcingAuthentication: List<Int> = listOf(401, 403)
+
+    // add your authentication information to all your request (e.g. append header value) 
+    abstract fun addAuthentication(request: Request, principal: P?): Request
+
+    // start your authentication process (e.g. open up a login modal)
+    abstract fun authenticate()
+
+    // manually start your authentication process before response with forcing status code returns
+    fun start()
+    
+    // complete the authentication process by setting a new principal
+    fun complete(principal: P)
+    
+    // clear current authentication information (principal)
+    fun clear()
+
+    val authenticated: Flow<Boolean>
+   
+    val principal: Flow<P?>
+}
+```
+
+### Smaller API breaking changes
+- PR #560: Removed deprecated uniqueId() function → use Id.next() instead
+
+## New Features
+
+### PR #556: Improve Key API and keys event handling
+This PR improves the whole key event handling API by the following aspects:
+* improved `Key`-class based upon a new concept of `Modifier`-interface, which enables constructing nice key shortcut combinations like "Strg + K" or "Shift + Alt + F" or alike.
+* add some convenience methods to improve the event handling for `KeyboardEvent`s: `keys()`
+* improved `Keys`-object with predefined common keys like `Tab`, `Enter` but also the modifier keys like `Alt`, `Shift`, `Meta` and `Control`
+* mark some special interest functions as _deprecated_ in favor of using the new `keys` functions, which does the heavy work without being too specialized.
+
+The new key API allows easily defining combinations of keys with modifier keys, constructing those from a `KeyboardEvent` and prevents meaningless combinations of "real" keys:
+
+```kotlin
+// constructing a key by hand
+Key("K") // will convert "K" automatically to lower case -> Key(name = "k", ctrl = false, alt = false, shift = false, meta = false)
+// same as
+Key("k")
+// set modifier states
+Key("K", ctrl = true) // Key(name = "k", ctrl = true, alt = false, shift = false, meta = false)
+
+// constructing a key from a KeyboardEvent
+div {
+    keydowns.map { Key(it) } handledBy { /* use Key-object for further processing */ }
+    //                 ^^
+    //                 use KeyboardEvent to construct a Key-object with all potentially modifier key states reflected!
+}
+
+// using predefined keys from Keys object
+Keys.Enter // "real" Key
+Keys.Alt // ModifierKey -> needs to be combined with a "real" key in order to use it for further processing
+// the same but more cumbersome and open to typos
+Key("Enter")
+// not the same (!)
+Key("Alt") // -> Key(name = "Alt", ..., alt = false)
+Keys.Alt // -> ModifierKey-object with alt = true property!
+
+// constructing a key with some modifier key
+Key("K") + Keys.Control
+// same result, but much more readable the other way round:
+Keys.Control + "K"
+
+// defining some common combination:
+val searchKey = Keys.Control + Keys.Shift + "F"
+//              ^^^^^^^^^^^^
+//              You can start with a modifier key!
+//              Appending a String to an ModifierKey will finally lead to a Key
+
+val tabbing = setOf(Keys.Tab, Keys.Shift + Keys.Tab)
+
+// API prevents accidently usage:
+// won't compile!
+Key("F") + Key("P") // cannot combine real keys!
+```
+
+As most of the time you will use keys within the handling of some `KeyboardEvent`, there are some new methods for leveraging some common work by the framework. Those `keys`-methods variants accept one, arbitrary, or a set of `Key`s which should be handled. All events from other keys will be ignored, so that one can prevent default behavior or stop bubbling explicitly only for the handled keys. The functions return a pair of a key and the corresponding event, so that calling `stopPropagation` or accessing other properties of the event is still possible for the client.
+
+Example usage:
+```kotlin
+// within some Tag<*or WithDomNode<*>
+
+// do something only for some key shortcut combination
+keydowns.keys(Keys.Strg + "K").map { } handledBy { /* popup some command entry component */ }
+
+// accessing the event after the filtering:
+keydowns.keys(Keys.ArrowUp, Keys.ArrowDown).mapNotNull { (key, e) ->
+    e.preventDefault() // page should not scroll up or down in this case!
+    when (key) {
+        Keys.ArrowDown -> // create / modify something to be handled
+        Keys.ArrowUp -> // create / modify something to be handled
+        else -> null
+    }
+} handledBy { /* ... */ }
+```
+
+### PR #545: Transitions (css-animations on DOM manipulation)
+This PR adds transition-support to fritz2.
+
+You now can define a css-transition by the css classes describing the transition itself as well as the start- and endpoint like
+
+```kotlin
+val fade = Transition(
+    enter = "transition-all duration-1000", 
+    enterStart = "opacity-0",
+    enterEnd = "opacity-100",
+    leave = "transition-all ease-out duration-1000",
+    leaveStart = "opacity-100",
+    leaveEnd = "opacity-0"
+)
+```
+
+and apply it to a tag:
+
+```kotlin {
+        div(id = "myDiv") {
+            inlineStyle("margin-top: 10px; width: 200px; height: 200px; background-color: red;").   
+            transition(fade)
+        }
+```
+
+**Recommendation:** Do not apply transitions to tags that are also styled dynamically (`Flow` based)! This might lead to race conditions and therefore unwanted visual effects.
+
+## Improvements
+- PR #564: Provide annex context for creating elements as direct sibling of a tag
+
+## Fixed Bugs
+- PR #557: Removed touchends-event scrolling from appFrame component
+- PR #546: Use a SharedFlow for Web Component attribute changes (Many thanks to @tradeJmark for his great work!)
