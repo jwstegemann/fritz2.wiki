@@ -177,6 +177,17 @@ val tabbing = setOf(Keys.Tab, Keys.Shift + Keys.Tab)
 
 // API prevents accidently usage: WON'T COMPILE!
 Shortcut("F") + Shortcut("P") // cannot combine real shortcuts!
+
+// Shortcut is a data class → equality is total:
+Keys.Control + Keys.Shift + "K" == Shortcut("K", shift = true, ctrl= true, alt = false, meta = false)
+// But
+Keys.Control + Keys.Shift + "K" == Shortcut("K", shift = false, ctrl= true, alt = false, meta = false)
+//             ^^^^^^^^^^                        ^^^^^^^^^^^^^
+//                 +-----------------------------------+
+
+// case sensitive too:
+shortcutOf("k") != shortcutOf("K")
+// → has further impatcs, see next section!
 ```
 
 Be aware of the fact, that the `key`-property is taken from the event as it is. This is important for all *upper case* keys: The browser will always send an event with `shift`-property set to `true`! So in order to match it, you must construct the matching shortcut with `Shift`-Modifier:
