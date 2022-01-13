@@ -70,9 +70,36 @@ To get the lens, just call a function named exactly like the corresponding prope
 
 This aspect also defines one restriction upon the design of a custom implemented companion object: You are not allowed to implement such a function yourself! The name is required by the processor and defiance will lead to an expressive compilation error.
 
-#### Migration  guide
+#### Migration guide
 
-The migration can be done quite easily and reliable with simple regular expression based "search-and-replace":
+##### Tweak buildfile
+
+The following changes must be applied to the `build.gradle.kts`
+```kotlin
+plugins {
+    // Kotlin 1.6.x version!
+    kotlin("multiplatform") version "1.6.10"
+    // Add KSP support
+    id("com.google.devtools.ksp") version "1.6.10-1.0.2"
+    // Remove fritz2-plugin!
+}
+
+// somewhere down add further settings for KSP support:
+dependencies {
+    add("kspMetadata", "dev.fritz2:lenses-annotation-processor:$fritz2Version")
+}
+kotlin.sourceSets.commonMain { kotlin.srcDir("build/generated/ksp/commonMain/kotlin") }
+tasks.withType<org.jetbrains.kotlin.gradle.dsl.KotlinCompile<*>>().all {
+    if (name != "kspKotlinMetadata") dependsOn("kspKotlinMetadata")
+}
+// needed to work on Apple Silicon. Should be fixed by 1.6.20 (https://youtrack.jetbrains.com/issue/KT-49109#focus=Comments-27-5259190.0-0)
+rootProject.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin> {
+    rootProject.the<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension>().nodeVersion = "16.0.0"
+}
+```
+
+##### Code Migration
+Migrating the code can be done quite easily and reliable with simple regular expression based "search-and-replace":
 
 - remove all imports of the `L`-object:
   - search: ``^import .*\.L$``
