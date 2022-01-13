@@ -135,64 +135,84 @@ This PR improves the handling of shortcuts when dealing with `KeyboardEvent`s:
 The new shortcut API allows easily defining combinations of shortcuts with modifier shortcuts, constructing those from a `KeyboardEvent` and prevents meaningless combinations of different shortcuts:
 
 ```kotlin
-// constructing a key by hand
-Key("K") // will convert "K" automatically to lower case -> Key(name = "k", ctrl = false, alt = false, shift = false, meta = false)
-// same as
-Key("k")
-// set modifier states
-Key("K", ctrl = true) // Key(name = "k", ctrl = true, alt = false, shift = false, meta = false)
+// constructing a shortcut by hand
+Shortcut("K") 
+// -> Shortcut(key = "K", ctrl = false, alt = false, shift = false, meta = false)
 
-// constructing a key from a KeyboardEvent
+// or use factory function:
+shortcutOf("K")
+
+// set modifier states, need to use constructor:
+Shortcut("K", ctrl = true) // Shortcut(key= "K", ctrl = true, alt = false, shift = false, meta = false)
+
+// constructing a shortcut from a KeyboardEvent
 div {
-    keydowns.map { Key(it) } handledBy { /* use Key-object for further processing */ }
-    //                 ^^
-    //                 use KeyboardEvent to construct a Key-object with all potentially modifier key states reflected!
+    keydowns.map { shortcutOf(it) } handledBy { /* use shortcut-object for further processing */ }
+    //                        ^^
+    //                        use KeyboardEvent to construct a Shortycut-object with all potentially 
+    //                        modifier key states reflected!
 }
 
-// using predefined keys from Keys object
-Keys.Enter // "real" Key
-Keys.Alt // ModifierKey -> needs to be combined with a "real" key in order to use it for further processing
+// using predefined shortcuts from Keys object
+Keys.Enter // named-key for the enter key stroke, is a `Shortcut`
+Keys.Alt // `ModifierShortcut` -> needs to be combined with a "real" shortcut in order to use it for further processing
 // the same but more cumbersome and open to typos
-Key("Enter")
+Shortcut("Enter")
 // not the same (!)
-Key("Alt") // -> Key(name = "Alt", ..., alt = false)
+Shortcut("Alt") // -> Shortcut(key= "Alt", ..., alt = false)
 Keys.Alt // -> ModifierKey-object with alt = true property!
 
-// constructing a key with some modifier key
-Key("K") + Keys.Control
+// constructing a shortcut with some modifier shortcuts
+Shortcut("K") + Keys.Control
 // same result, but much more readable the other way round:
 Keys.Control + "K"
 
 // defining some common combination:
 val searchKey = Keys.Control + Keys.Shift + "F"
 //              ^^^^^^^^^^^^
-//              You can start with a modifier key!
-//              Appending a String to an ModifierKey will finally lead to a Key
+//              You can start with a modifier shortcut!
+//              Appending a String to an ModifierKey will finally lead to a `Shortcut`
 
 val tabbing = setOf(Keys.Tab, Keys.Shift + Keys.Tab)
 
-// API prevents accidently usage:
-// won't compile!
-Key("F") + Key("P") // cannot combine real keys!
+// API prevents accidently usage: WON'T COMPILE!
+Shortcut("F") + Shortcut("P") // cannot combine real shortcuts!
 ```
 
-As most of the time you will use keys within the handling of some `KeyboardEvent`, there are some new methods for leveraging some common work by the framework. Those `keys`-methods variants accept one, arbitrary, or a set of `Key`s which should be handled. All events from other keys will be ignored, so that one can prevent default behavior or stop bubbling explicitly only for the handled keys. The functions return a pair of a key and the corresponding event, so that calling `stopPropagation` or accessing other properties of the event is still possible for the client.
-
-Example usage:
+Be aware of the fact, that the `key`-property is taken from the event as it is. This is important for all *upper case* keys: The browser will always send an event with `shift`-property set to `true`! So in order to match it, you must construct the matching shortcut with `Shift`-Modifier:
 ```kotlin
-// within some Tag<*or WithDomNode<*>
+// Goal: Match upper case "K" (or to be more precise: "Shift + K")
+keydowns.events.filter { shortcutOf(it) == shortcutOf("K") } handledBy { /* ... */ }
+//                       ^^^^^^^^^^^^^^    ^^^^^^^^^^^^^^^
+//                       |                 Shortcut(key = "K", ctrl = true, shift = false, ...)
+//                       |                                                  ^^^^^^^^^^^^^
+//                       |                                           +----> will never match the event based shortcut!
+//                       |                                           |      the modifier for shift needs to be added!
+//                       Shortcut("K", shift = true, ...) -----------+
+//                       upper case "K" is (almost) always send with enabled shift modifier!
 
-// do something only for some key shortcut combination
-keydowns.keys(Keys.Strg + "K").map { } handledBy { /* popup some command entry component */ }
+// working example
+keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K" } handledBy { /* ... */ }
+```
 
-// accessing the event after the filtering:
-keydowns.keys(Keys.ArrowUp, Keys.ArrowDown).mapNotNull { (key, e) ->
-    e.preventDefault() // page should not scroll up or down in this case!
-    when (key) {
+As most of the time you will use keys within the handling of some `KeyboardEvent`, there are some common pattern relying on the standard `Flow` functions like `filter`, `map` or `mapNotNull` to apply:
+```kotlin
+// all examples are located within some Tag<*> or WithDomNode<*>
+
+// Pattern #1: Only execute something for some specific shortcut:
+keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K"}.map { /* further processing if needed */ } handledBy { /* ... */ }
+
+// Pattern #2: Handle a group of shortcuts with similar tasks (navigation for example)
+keydowns.events.filter { event -> // better name "it" in order to reuse it
+    when (shortcutOf(event)) {
         Keys.ArrowDown -> // create / modify something to be handled
-        Keys.ArrowUp -> // create / modify something to be handled
-        else -> null
-    }
+        Keys.ArrowUp -> // 
+        Keys.Home -> // 
+        Keys.End -> // 
+        else -> null // all other key presses should be ignored!
+    }.also { if(it != null) event.preventDefault() // page itself should not scroll up or down! }
+    //          ^^^^^^^^^^^
+    //          only if some shortcut was matched!
 } handledBy { /* ... */ }
 ```
 
