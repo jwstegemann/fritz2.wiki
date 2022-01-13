@@ -4,19 +4,13 @@
 - ``RenderContext`` now is an Interface offering all functions to render things (dynamic and static)
 - A ``Tag`` is an implementation of this interface (adding everything to handle a DOM-element)
 - ``TagContext`` has been removed
-- The nearest ``MountPoint`` now is available on scope when rendering (some convenience methods to access it). The former allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
+- ``render*``-methods now *by default* add a new ``Div``-Tag into the DOM, which acts as the mountpoint. Those ``div``s get a marker attribute ``data-mount-point`` and the static default class ``mount-point`` which simply sets the ``display: contents`` rule in order to hide this element from the visual rendering:
     ```kotlin
-    div {
-        afterMount(someOptionalPayload) { tag, payload ->
-            //do something here
-        }
-    
-        beforeUnmount(someOptionalPayload) { tag, payload ->
-            //do something here
-        }   
+    data.render {
+        // render something
     }
     ```
-- ``render*``-methods now *by default* add a new ``Div``-Tag into the DOM, which acts as the mountpoint (see above). Those ``div``s get a marker attribute ``data-mount-point`` and the static default class ``mount-point`` which simply sets the ``display: contents`` rule in order to hide this element from the visual rendering:
+    will result in the following HTML structure:
     ```html
     <div class="mount-point" data-mount-point=""
         <!-- your dynamic content -->
@@ -125,62 +119,6 @@ clicks handledBy MyRouter.overview
 clicks.map { "12" } handledBy MyRouter.details
 ```
 
-### PR #558: Add Middleware support to html API + pre-build stateless Authentication middleware
-
-In the fritz2 `http` API you can now add `Middleware`s which have the following definition:
-```kotlin
-interface Middleware {
-    suspend fun enrichRequest(request: Request): Request
-    suspend fun handleResponse(response: Response): Response
-}
-```
-You can add an `Middleware` to all your http calls by using the new `use(middleware: Middleware)` function.
-```kotlin
-val logging = object : Middleware {
-    override suspend fun enrichRequest(request: Request): Request {
-        console.log("doing request: $request")
-        return request
-    }
-
-    override suspend fun handleResponse(response: Response): Response {
-        console.log("getting response: $response")
-        return response
-    }
-}
-
-val myAPI = http("/myAPI").use(logging)
-...
-```
-
-You can add multiple `Middleware`s in one row by `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from left to right (mw1,mw2,mw3), the `handleResponse` functions back from right to left (mw3, mw2, mw1). You can stop the processing of a `Response` by `Middleware`s further down the chain by `return response.stopPropagation()`.
-
-Also we build a pre-implemented `Authentication` middleware to enrich all request with authentication information and handle bad authentication responses in general.
-```kotlin
-abstract class Authentication<P> : Middleware {
-
-    // list of status codes forcing authentication
-    open val statusCodesEnforcingAuthentication: List<Int> = listOf(401, 403)
-
-    // add your authentication information to all your request (e.g. append header value) 
-    abstract fun addAuthentication(request: Request, principal: P?): Request
-
-    // start your authentication process (e.g. open up a login modal)
-    abstract fun authenticate()
-
-    // manually start your authentication process before response with forcing status code returns
-    fun start()
-    
-    // complete the authentication process by setting a new principal
-    fun complete(principal: P)
-    
-    // clear current authentication information (principal)
-    fun clear()
-
-    val authenticated: Flow<Boolean>
-   
-    val principal: Flow<P?>
-}
-```
 
 ### Smaller API breaking changes
 - PR #560: Removed deprecated uniqueId() function → use Id.next() instead
@@ -258,6 +196,79 @@ keydowns.keys(Keys.ArrowUp, Keys.ArrowDown).mapNotNull { (key, e) ->
 } handledBy { /* ... */ }
 ```
 
+### PR #558: Add Middleware support to html API + pre-build stateless Authentication middleware
+
+In the fritz2 `http` API you can now add `Middleware`s which have the following definition:
+```kotlin
+interface Middleware {
+    suspend fun enrichRequest(request: Request): Request
+    suspend fun handleResponse(response: Response): Response
+}
+```
+You can add an `Middleware` to all your http calls by using the new `use(middleware: Middleware)` function.
+```kotlin
+val logging = object : Middleware {
+    override suspend fun enrichRequest(request: Request): Request {
+        console.log("doing request: $request")
+        return request
+    }
+
+    override suspend fun handleResponse(response: Response): Response {
+        console.log("getting response: $response")
+        return response
+    }
+}
+
+val myAPI = http("/myAPI").use(logging)
+...
+```
+
+You can add multiple `Middleware`s in one row by `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from left to right (mw1,mw2,mw3), the `handleResponse` functions back from right to left (mw3, mw2, mw1). You can stop the processing of a `Response` by `Middleware`s further down the chain by `return response.stopPropagation()`.
+
+Also we build a pre-implemented `Authentication` middleware to enrich all request with authentication information and handle bad authentication responses in general.
+```kotlin
+abstract class Authentication<P> : Middleware {
+
+    // list of status codes forcing authentication
+    open val statusCodesEnforcingAuthentication: List<Int> = listOf(401, 403)
+
+    // add your authentication information to all your request (e.g. append header value) 
+    abstract fun addAuthentication(request: Request, principal: P?): Request
+
+    // start your authentication process (e.g. open up a login modal)
+    abstract fun authenticate()
+
+    // manually start your authentication process before response with forcing status code returns
+    fun start()
+    
+    // complete the authentication process by setting a new principal
+    fun complete(principal: P)
+    
+    // clear current authentication information (principal)
+    fun clear()
+
+    val authenticated: Flow<Boolean>
+   
+    val principal: Flow<P?>
+}
+```
+
+### PR #544: Rework RenderContext
+The nearest ``MountPoint`` now is available on scope when rendering (some convenience methods to access it). The former allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
+```kotlin
+div {
+    afterMount(someOptionalPayload) { tag, payload ->
+        //do something here
+    }
+
+    beforeUnmount(someOptionalPayload) { tag, payload ->
+        //do something here
+    }   
+}
+```
+
+This new feature is used for the transition support (see next item).
+
 ### PR #545: Transitions (css-animations on DOM manipulation)
 This PR adds transition-support to fritz2.
 
@@ -277,10 +288,10 @@ val fade = Transition(
 and apply it to a tag:
 
 ```kotlin {
-        div(id = "myDiv") {
-            inlineStyle("margin-top: 10px; width: 200px; height: 200px; background-color: red;").   
-            transition(fade)
-        }
+div {
+    inlineStyle("margin-top: 10px; width: 200px; height: 200px; background-color: red;").   
+    transition(fade)
+}
 ```
 
 **Recommendation:** Do not apply transitions to tags that are also styled dynamically (`Flow` based)! This might lead to race conditions and therefore unwanted visual effects.
