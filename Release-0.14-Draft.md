@@ -184,11 +184,11 @@ Be aware of the fact, that the `key`-property is taken from the event as it is. 
 // Goal: Match upper case "K" (or to be more precise: "Shift + K")
 keydowns.events.filter { shortcutOf(it) == shortcutOf("K") } handledBy { /* ... */ }
 //                       ^^^^^^^^^^^^^^    ^^^^^^^^^^^^^^^
-//                       |                 Shortcut(key = "K", ctrl = true, shift = false, ...)
-//                       |                                                  ^^^^^^^^^^^^^
-//                       |                                           +----> will never match the event based shortcut!
-//                       |                                           |      the modifier for shift needs to be added!
-//                       Shortcut("K", shift = true, ...) -----------+
+//                       |                 Shortcut(key = "K", shift = false, ...)
+//                       |                                     ^^^^^^^^^^^^
+//                       |                                 +-> will never match the event based shortcut!
+//                       |                                 |   the modifier for shift needs to be added!
+//                       Shortcut("K", shift = true, ...)--+
 //                       upper case "K" is (almost) always send with enabled shift modifier!
 
 // working example
