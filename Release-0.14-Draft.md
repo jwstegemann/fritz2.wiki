@@ -125,14 +125,14 @@ clicks.map { "12" } handledBy MyRouter.details
 
 ## New Features
 
-### PR #556: Improve Key API and keys event handling
-This PR improves the whole key event handling API by the following aspects:
-* improved `Key`-class based upon a new concept of `Modifier`-interface, which enables constructing nice key shortcut combinations like "Strg + K" or "Shift + Alt + F" or alike.
-* add some convenience methods to improve the event handling for `KeyboardEvent`s: `keys()`
-* improved `Keys`-object with predefined common keys like `Tab`, `Enter` but also the modifier keys like `Alt`, `Shift`, `Meta` and `Control`
-* mark some special interest functions as _deprecated_ in favor of using the new `keys` functions, which does the heavy work without being too specialized.
+### PR #556: Improve Shortcut Handling of KeyboardEvents
+This PR improves the handling of shortcuts when dealing with `KeyboardEvent`s:
+* remove `Key`-class
+* add improved `Key`-class named `Shortcut` based upon a new concept of `Modifier`-interface, which enables constructing nice shortcuts like "Strg + K" or "Shift + Alt + F" or alike.
+* add improved `Keys`-object with predefined common keys like `Tab`, `Enter` but also the modifier keys like `Alt`, `Shift`, `Meta` and `Control`
+* mark the special interest functions `key()` as _deprecated_ in favor of relying on standard flow functions like `filter` or `map`.
 
-The new key API allows easily defining combinations of keys with modifier keys, constructing those from a `KeyboardEvent` and prevents meaningless combinations of "real" keys:
+The new shortcut API allows easily defining combinations of shortcuts with modifier shortcuts, constructing those from a `KeyboardEvent` and prevents meaningless combinations of different shortcuts:
 
 ```kotlin
 // constructing a key by hand
@@ -195,6 +195,8 @@ keydowns.keys(Keys.ArrowUp, Keys.ArrowDown).mapNotNull { (key, e) ->
     }
 } handledBy { /* ... */ }
 ```
+
+(The final result is based upon the PR #565 too)
 
 ### PR #558: Add Middleware support to html API + pre-build stateless Authentication middleware
 
