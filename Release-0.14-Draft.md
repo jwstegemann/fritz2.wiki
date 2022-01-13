@@ -214,15 +214,15 @@ As most of the time you will use keys within the handling of some `KeyboardEvent
 keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K"}.map { /* further processing if needed */ } handledBy { /* ... */ }
 
 // Pattern #2: Handle a group of shortcuts with similar tasks (navigation for example)
-keydowns.events.filter { event -> // better name "it" in order to reuse it
+keydowns.events.mapNotNull{ event -> // better name "it" in order to reuse it
     when (shortcutOf(event)) {
         Keys.ArrowDown -> // create / modify something to be handled
         Keys.ArrowUp -> // 
         Keys.Home -> // 
         Keys.End -> // 
-        else -> null // all other key presses should be ignored!
+        else -> null // all other key presses should be ignored, so return null to stop flow processing!
     }.also { if(it != null) event.preventDefault() // page itself should not scroll up or down! }
-    //          ^^^^^^^^^^^
+    //          ^^^^^^^^^^
     //          only if some shortcut was matched!
 } handledBy { /* ... */ }
 ```
