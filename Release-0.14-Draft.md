@@ -105,7 +105,7 @@ Migrating the code can be done quite easily and reliably with simple regular exp
   - search: ``L\.([\w\.]+)`` (with activated case sensitivity!)
   - replace: ``$1\(\)``
 
-There is one trap you don't want to step in when replacing via regexp: If you have a receiver that ends with a big "L", this will be mistakenly removed:
+There is one trap you don't want to step in when replacing via regexp: If you have a receiver that is or ends with a big "L", this will be mistakenly removed:
 ```kotlin
 class Foo<L> {
     fun L.doSomething() = ... // The regexp will change this line as well
