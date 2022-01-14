@@ -122,7 +122,7 @@ There could be more false positives we have not encountered yet, so watch out fo
 For more information about our motivation for switching to KSP, have a look at PR #559.
 
 ### PR #543: Router is now a Store
-Internally, a `Router` is now a `Store`. You can now use everything a `Store` offers and create your own `Handler`s for your `Router` instance (compared to `RootStore`):
+Internally, a `Router` is now a `Store`, so you can use everything a `Store` offers and create your own `Handler`s for your `Router` instance (compared to `RootStore`):
 
 ```kotlin
 object MyRouter : MapRouter(mapOf("page" to "overview")) {
@@ -137,9 +137,9 @@ object MyRouter : MapRouter(mapOf("page" to "overview")) {
 }
 
 
-// navigate to overview page
+// Navigate to overview page
 clicks handledBy MyRouter.overview
-// navigate to details page with detailsId=12
+// Navigate to details page with detailsId=12
 clicks.map { "12" } handledBy MyRouter.details
 ```
 
@@ -152,24 +152,24 @@ clicks.map { "12" } handledBy MyRouter.details
 ### PR #556: Improve Shortcut Handling of KeyboardEvents
 This PR improves the handling of shortcuts when dealing with `KeyboardEvent`s:
 * remove `Key`-class
-* add improved `Key`-class named `Shortcut` based upon a new concept of `Modifier`-interface, which enables constructing nice shortcuts like "Strg + K" or "Shift + Alt + F" or alike.
-* add improved `Keys`-object with predefined common keys like `Tab`, `Enter` but also the modifier keys like `Alt`, `Shift`, `Meta` and `Control`
+* add improved `Key`-class named `Shortcut` based upon a new concept of `Modifier`-interface which enables constructing shortcuts, e.g. "Strg + K" or "Shift + Alt + F".
+* add improved `Keys`-object with predefined common keys like `Tab`, `Enter`, also add the modifier keys like `Alt`, `Shift`, `Meta` and `Control`
 * mark the special interest functions `key()` as _deprecated_ in favor of relying on standard flow functions like `filter` or `map`.
 
-The new shortcut API allows easily defining combinations of shortcuts with modifier shortcuts, constructing those from a `KeyboardEvent` and prevents meaningless combinations of different shortcuts:
+The new shortcut API allows easy combination of shortcuts with modifier shortcuts, constructing those from a `KeyboardEvent`, and also prevents meaningless combinations of different shortcuts:
 
 ```kotlin
-// constructing a shortcut by hand
+// Constructing a shortcut by hand
 Shortcut("K") 
 // -> Shortcut(key = "K", ctrl = false, alt = false, shift = false, meta = false)
 
-// or use factory function:
+// Or use factory function:
 shortcutOf("K")
 
-// set modifier states, need to use constructor:
+// Set modifier states, need to use constructor:
 Shortcut("K", ctrl = true) // Shortcut(key= "K", ctrl = true, alt = false, shift = false, meta = false)
 
-// constructing a shortcut from a KeyboardEvent
+// Constructing a shortcut from a KeyboardEvent
 div {
     keydowns.map { shortcutOf(it) } handledBy { /* use shortcut-object for further processing */ }
     //                        ^^
@@ -177,30 +177,30 @@ div {
     //                        modifier key states reflected!
 }
 
-// using predefined shortcuts from Keys object
+// Using predefined shortcuts from Keys object
 Keys.Enter // named-key for the enter key stroke, is a `Shortcut`
 Keys.Alt // `ModifierShortcut` -> needs to be combined with a "real" shortcut in order to use it for further processing
-// the same but more cumbersome and open to typos
+// The same but more cumbersome and prone to typos
 Shortcut("Enter")
-// not the same (!)
+// Not the same (!)
 Shortcut("Alt") // -> Shortcut(key= "Alt", ..., alt = false)
 Keys.Alt // -> ModifierKey-object with alt = true property!
 
-// constructing a shortcut with some modifier shortcuts
+// Constructing a shortcut with some modifier shortcuts
 Shortcut("K") + Keys.Control
-// same result, but much more readable the other way round:
+// Same result, but much more readable the other way round:
 Keys.Control + "K"
 
-// defining some common combination:
+// Defining some common combination:
 val searchKey = Keys.Control + Keys.Shift + "F"
 //              ^^^^^^^^^^^^
-//              You can start with a modifier shortcut!
-//              Appending a String to an ModifierKey will finally lead to a `Shortcut`
+//              You can start with a modifier shortcut.
+//              Appending a String to a ModifierKey will finally lead to a `Shortcut`.
 
 val tabbing = setOf(Keys.Tab, Keys.Shift + Keys.Tab)
 
-// API prevents accidently usage: WON'T COMPILE!
-Shortcut("F") + Shortcut("P") // cannot combine real shortcuts!
+// API prevents accidently usage: WON'T COMPILE because real shortcuts can't be combined
+Shortcut("F") + Shortcut("P") 
 
 // Shortcut is a data class → equality is total:
 Keys.Control + Keys.Shift + "K" == Shortcut("K", shift = true, ctrl= true, alt = false, meta = false)
@@ -209,12 +209,11 @@ Keys.Control + Keys.Shift + "K" != Shortcut("K", shift = false, ctrl= true, alt 
 //             ^^^^^^^^^^                        ^^^^^^^^^^^^^
 //                 +-----------------------------------+
 
-// case sensitive too:
+// Case sensitive, too. Further impact is explained in next section.
 shortcutOf("k") != shortcutOf("K")
-// → has further impatcs, see next section!
 ```
 
-Be aware of the fact, that the `key`-property is taken from the event as it is. This is important for all *upper case* keys: The browser will always send an event with `shift`-property set to `true`! So in order to match it, you must construct the matching shortcut with `Shift`-Modifier:
+Be aware of the fact that the `key`-property is taken from the event as it is. This is important for all *upper case* keys: The browser will always send an event with `shift`-property set to `true`, so in order to match it, you must construct the matching shortcut with the `Shift`-Modifier:
 ```kotlin
 // Goal: Match upper case "K" (or to be more precise: "Shift + K")
 keydowns.events.filter { shortcutOf(it) == shortcutOf("K") } handledBy { /* ... */ }
@@ -226,15 +225,15 @@ keydowns.events.filter { shortcutOf(it) == shortcutOf("K") } handledBy { /* ... 
 //                       Shortcut("K", shift = true, ...)--+
 //                       upper case "K" is (almost) always send with enabled shift modifier!
 
-// working example
+// Working example
 keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K" } handledBy { /* ... */ }
 ```
 
-As most of the time you will use keys within the handling of some `KeyboardEvent`, there are some common pattern relying on the standard `Flow` functions like `filter`, `map` or `mapNotNull` to apply:
+Since most of the time you will be using the keys within the handling of some `KeyboardEvent`, there are some common patterns relying on the standard `Flow` functions like `filter`, `map` or `mapNotNull` to apply:
 ```kotlin
-// all examples are located within some Tag<*> or WithDomNode<*>
+// All examples are located within some Tag<*> or WithDomNode<*>
 
-// Pattern #1: Only execute something for some specific shortcut:
+// Pattern #1: Only execute on specific shortcut:
 keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K"}.map { /* further processing if needed */ } handledBy { /* ... */ }
 
 // Pattern #2: Handle a group of shortcuts with similar tasks (navigation for example)
@@ -247,7 +246,7 @@ keydowns.events.mapNotNull{ event -> // better name "it" in order to reuse it
         else -> null // all other key presses should be ignored, so return null to stop flow processing!
     }.also { if(it != null) event.preventDefault() // page itself should not scroll up or down! }
     //          ^^^^^^^^^^
-    //          only if some shortcut was matched!
+    //          Only if a shortcut was matched
 } handledBy { /* ... */ }
 ```
 
@@ -262,16 +261,16 @@ interface Middleware {
     suspend fun handleResponse(response: Response): Response
 }
 ```
-You can add an `Middleware` to all your http calls by using the new `use(middleware: Middleware)` function.
+You can add a `Middleware` to all your http calls by using the new `use(middleware: Middleware)` function.
 ```kotlin
 val logging = object : Middleware {
     override suspend fun enrichRequest(request: Request): Request {
-        console.log("doing request: $request")
+        console.log("Doing request: $request")
         return request
     }
 
     override suspend fun handleResponse(response: Response): Response {
-        console.log("getting response: $response")
+        console.log("Getting response: $response")
         return response
     }
 }
@@ -280,28 +279,28 @@ val myAPI = http("/myAPI").use(logging)
 ...
 ```
 
-You can add multiple `Middleware`s in one row by `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from left to right (mw1,mw2,mw3), the `handleResponse` functions back from right to left (mw3, mw2, mw1). You can stop the processing of a `Response` by `Middleware`s further down the chain by `return response.stopPropagation()`.
+You can add multiple `Middleware`s in one row with `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from left to right (mw1, mw2, mw3), the `handleResponse` functions from right to left (mw3, mw2, mw1). You can stop the processing of a `Middleware`'s `Response` further down the chain with `return response.stopPropagation()`.
 
-Also we build a pre-implemented `Authentication` middleware to enrich all request with authentication information and handle bad authentication responses in general.
+Also, we built a pre-implemented `Authentication` middleware to enrich all request with authentication information and handle bad authentication responses in general:
 ```kotlin
 abstract class Authentication<P> : Middleware {
 
-    // list of status codes forcing authentication
+    // List of status codes forcing authentication
     open val statusCodesEnforcingAuthentication: List<Int> = listOf(401, 403)
 
-    // add your authentication information to all your request (e.g. append header value) 
+    // Add your authentication information to all your request (e.g. append header value) 
     abstract fun addAuthentication(request: Request, principal: P?): Request
 
-    // start your authentication process (e.g. open up a login modal)
+    // Start your authentication process (e.g. open up a login modal)
     abstract fun authenticate()
 
-    // manually start your authentication process before response with forcing status code returns
+    // Manually start your authentication process before response with forcing status code returns
     fun start()
     
-    // complete the authentication process by setting a new principal
+    // Complete the authentication process by setting a new principal
     fun complete(principal: P)
     
-    // clear current authentication information (principal)
+    // Clear current authentication information (principal)
     fun clear()
 
     val authenticated: Flow<Boolean>
@@ -311,15 +310,15 @@ abstract class Authentication<P> : Middleware {
 ```
 
 ### PR #544: Rework RenderContext
-The nearest ``MountPoint`` now is available on scope when rendering (some convenience methods to access it). The former allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
+The nearest ``MountPoint`` is now available on scope when rendering (some convenience methods to access it). It allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
 ```kotlin
 div {
     afterMount(someOptionalPayload) { tag, payload ->
-        //do something here
+        // Do something here
     }
 
     beforeUnmount(someOptionalPayload) { tag, payload ->
-        //do something here
+        // Do something here
     }   
 }
 ```
@@ -327,9 +326,7 @@ div {
 This new feature is used for the transition support (see next item).
 
 ### PR #545: Transitions (css-animations on DOM manipulation)
-This PR adds transition-support to fritz2.
-
-You now can define a css-transition by the css classes describing the transition itself as well as the start- and endpoint like
+This PR adds transition-support to fritz2. You now can define a css-transition by the css classes describing the transition itself as well as the start- and endpoint like..
 
 ```kotlin
 val fade = Transition(
@@ -342,7 +339,7 @@ val fade = Transition(
 )
 ```
 
-and apply it to a tag:
+..and apply it to a tag:
 
 ```kotlin {
 div {
@@ -351,11 +348,11 @@ div {
 }
 ```
 
-**Recommendation:** Do not apply transitions to tags that are also styled dynamically (`Flow` based)! This might lead to race conditions and therefore unwanted visual effects.
+*Recommendation:* Do not apply transitions to tags that are also styled dynamically (`Flow` based). This might introduce race conditions and therefore unwanted visual effects.
 
 ## Improvements
 - PR #564: Provide annex context for creating elements as direct sibling of a tag
 
 ## Fixed Bugs
-- PR #557: Removed touchends-event scrolling from appFrame component
+- PR #557: Removed touchends-event scrolling from appFrame component (fixed jumping screen problem)
 - PR #546: Use a SharedFlow for Web Component attribute changes (Many thanks to @tradeJmark for his great work!)
