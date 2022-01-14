@@ -1,10 +1,10 @@
 ## Breaking Changes
 
 ### PR #544: Rework RenderContext
-- ``RenderContext`` now is an Interface offering all functions to render things (dynamic and static)
-- A ``Tag`` is an implementation of this interface (adding everything to handle a DOM-element)
+- ``RenderContext`` is now an Interface offering all functions to render both dynamic and static content
+- A ``Tag`` is an implementation of this interface which adds everything needed to handle a DOM-element
 - ``TagContext`` has been removed
-- ``render*``-methods now *by default* add a new ``Div``-Tag into the DOM, which acts as the mountpoint. Those ``div``s get a marker attribute ``data-mount-point`` and the static default class ``mount-point`` which simply sets the ``display: contents`` rule in order to hide this element from the visual rendering:
+- ``render*``-methods now *by default* add a new ``Div``-Tag into the DOM which acts as the mountpoint. Those ``div``s are marked with the attribute ``data-mount-point`` and the static default class ``mount-point``. The latter simply sets the ``display: contents`` rule in order to hide this element from the visual rendering:
     ```kotlin
     data.render {
         // render something
@@ -16,7 +16,7 @@
         <!-- your dynamic content -->
     </div>
     ```
-- the ``render*``-methods of ``RenderContext`` now offers a new parameter ``into``, which could be used to bypass the creation of a default parent ``Div``-tag as described just above. Whenever there is already exist some element, which could and should be used as mountpoint, then simply pass its ``Tag<HTMLElement>`` as ``into`` parameter. As rule of thumb: Just pass ``this``, as the call to ``render`` should almost always appear directly below the desired parent element:
+- ``render*``-methods in ``RenderContext`` now offer a new parameter ``into`` which can be used to bypass the creation of a default parent ``Div``-tag as described above. If there is already an element which could serve as mountpoint, simply pass its ``Tag<HTMLElement>`` as the ``into`` parameter. Rule of thumb: Just pass ``this``, since the call to ``render`` should appear directly below the desired parent element in most cases:
     ```kotlin
     ul { // this == Tag<Ul>
         items.data.render(into = this) {
