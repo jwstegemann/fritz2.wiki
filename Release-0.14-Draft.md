@@ -61,7 +61,7 @@ val language = storeOf(Language("Kotlin", true))
 // old: val name = kotlin.sub(L.Language.name)
 val name = language.sub(Language.name())
 ```
-The lenses are created as extension functions of the companion object, so no dedicated object is needed. We believe this to be more comfortable to work with: when using a lens, the domain type is already present, so this should be intuitive. The `L`-object wasn't too complex either, but it seemed bit "magical" to new users, and a bit artificially named.
+The lenses are created as extension functions of the companion object, so no dedicated object is needed. We believe this to be more comfortable to work with: When using a lens, the domain type is already present, so this should be intuitive. The `L`-object wasn't too complex either, but it seemed a bit "magical" to new users, and a bit artificially named.
 
 To get the lens, just call the function named exactly like the corresponding property.
 
@@ -117,7 +117,7 @@ There could be more false positives we have not encountered yet, so watch out fo
 #### Further Cross-functional Constraints
 
 - fritz2 now requires Kotlin 1.6.10 in order to run
-- fritz2 now again supports all Java versions (up to 17 right now)
+- fritz2 now supports all Java versions again (up to 17 right now)
 
 For more information about our motivation for switching to KSP, have a look at PR #559.
 
