@@ -34,9 +34,8 @@
         <li>...</li>
     </ul>
     ```
-    But beware that the mount-point *controls* its siblings, so that all other static content will be removed entirely by every update of the flow! So never apply the ``into = this`` pattern if multiple different flows should be rendered below such a parent or a mixture of dynamic and static content.
-- instead of ``asText`` use ``renderText``. It will create a ``Span``-Tag as parent element and renders the text as text-node beneath
-- analogous to the ``render*``-methods of ``RenderContext`` the former also accept the ``into = this`` parameter idiom, which renders the text directly as text-node into the parent provided, so no ``<span>`` is created anymore.
+    But beware: the mount-point controls its siblings, meaning that all other content will be removed by every update of the flow. So never apply the ``into = this`` pattern if you want to render multiple different flows into a parent, or a mixture of dynamic and static content.
+- instead of ``asText`` use ``renderText``. It will create a ``Span``-Tag as parent element and a child text-node for the text. Analogous to the ``render*``-methods of ``RenderContext``, it also accept the ``into = this`` parameter, which directly renders the text-node into the parent provided without creating the extra ``<span>``.
 
 ### PR #559: Apply KSP as substitute for KAPT for automatic lenses generation
 
