@@ -234,6 +234,9 @@ Since most of the time you will be using the keys within the handling of some `K
 // Pattern #1: Only execute on specific shortcut:
 keydowns.events.filter { shortcutOf(it) == Keys.Shift + "K"}.map { /* further processing if needed */ } handledBy { /* ... */ }
 
+// Variant of #1: Only execute the same for a set of shortcuts:
+keydowns.events.filter { setOf(Keys.Enter, Keys.Space).contains(shortcutOf(it)) }.map { /* further processing if needed */ } handledBy { /* ... */ }
+
 // Pattern #2: Handle a group of shortcuts with similar tasks (navigation for example)
 keydowns.events.mapNotNull{ event -> // better name "it" in order to reuse it
     when (shortcutOf(event)) {
