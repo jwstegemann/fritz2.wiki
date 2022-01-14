@@ -105,7 +105,7 @@ Migrating the code can be done quite easily and reliably with simple regular exp
   - search: ``L\.([\w\.]+)`` (with activated case sensitivity!)
   - replace: ``$1\(\)``
 
-There is one trap you don't want to step in when replacing via regexp: If you have a generic class inside your code which consists of or ends in a big "L", this will be mistakenly removed if used as receiver:
+There is one trap you don't want to step in when replacing via regexp: If you have a receiver that ends with a big "L", this will be mistakenly removed:
 ```kotlin
 class Foo<L> {
     fun L.doSomething() = ... // The regexp will change this line as well
@@ -118,8 +118,6 @@ There could be more false positives we have not encountered yet, so watch out fo
 
 - fritz2 now requires Kotlin 1.6.10 in order to run
 - fritz2 now supports all Java versions again (up to 17 right now)
-
-For more information about our motivation for switching to KSP, have a look at PR #559.
 
 ### PR #543: Router is now a Store
 Internally, a `Router` is now a `Store`, so you can use everything a `Store` offers and create your own `Handler`s for your `Router` instance (compared to `RootStore`):
