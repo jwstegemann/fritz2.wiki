@@ -330,6 +330,7 @@ This new feature is used for the transition support (see next item).
 This PR adds transition-support to fritz2. You now can define a css-transition by the css classes describing the transition itself as well as the start- and endpoint like..
 
 ```kotlin
+// CSS is tailwindcss (https://tailwindcss.com)
 val fade = Transition(
     enter = "transition-all duration-1000", 
     enterStart = "opacity-0",
