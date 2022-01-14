@@ -208,7 +208,7 @@ Shortcut("F") + Shortcut("P") // cannot combine real shortcuts!
 // Shortcut is a data class → equality is total:
 Keys.Control + Keys.Shift + "K" == Shortcut("K", shift = true, ctrl= true, alt = false, meta = false)
 // But
-Keys.Control + Keys.Shift + "K" == Shortcut("K", shift = false, ctrl= true, alt = false, meta = false)
+Keys.Control + Keys.Shift + "K" != Shortcut("K", shift = false, ctrl= true, alt = false, meta = false)
 //             ^^^^^^^^^^                        ^^^^^^^^^^^^^
 //                 +-----------------------------------+
 
