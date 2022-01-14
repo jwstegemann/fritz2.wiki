@@ -39,10 +39,10 @@
 
 ### PR #559: Apply KSP as substitute for KAPT for automatic lenses generation
 
-Lenses are still automatically created by the `@Lenses` annotation for *data class*es, but a companion object must be declared even though it might be left empty. The new processor now supports generic data classes as a new feature!
+Lenses are still automatically created by the `@Lenses` annotation for *data class*es, but a companion object must be declared even though it might be left empty. The new processor now supports *generic* data classes as a new feature.
 
-But the API for accessing a lens has changed:
-- there is no more `L`-object holding all lenses for all domain types anymore
+The API for accessing a lens has changed:
+- there is no `L`-object holding all lenses for all domain types anymore
 - the lens is now created by a factory function instead by a property
 
 For accessing a lens, consider the following example:
@@ -53,7 +53,7 @@ data class Language(
     val name: String,
     val supportsFP: Boolean
 ) {
-    companion object // important to declare - KSP can't create this afterwards!
+    companion object // important to declare - KSP can't create this
 }
 
 // accessing code - could also be in jsMain
@@ -61,13 +61,11 @@ val language = storeOf(Language("Kotlin", true))
 // old: val name = kotlin.sub(L.Language.name)
 val name = language.sub(Language.name())
 ```
-The lenses are created as extension functions of the companion object, so there is no more need for a dedicated object! We believe this is much more comfortable to work with, as the domain type is already present in places where one requires a lens and therefore an easy to grasp concept.
+The lenses are created as extension functions of the companion object, so no dedicated object is needed. We believe this to be more comfortable to work with: when using a lens, the domain type is already present, so this should be intuitive. The `L`-object wasn't too complex either, but it seemed bit "magical" to new users, and a bit artificially named.
 
-(The `L`-object was not really complex too, but it appears to new users a little bit of "magical" and also the name was kinda artificial)
+To get the lens, just call the function named exactly like the corresponding property.
 
-To get the lens, just call a function named exactly like the corresponding property!
-
-This aspect also defines one restriction upon the design of a custom implemented companion object: You are not allowed to implement such a function yourself! The name is required by the processor and defiance will lead to an expressive compilation error.
+This introduces one restriction to the design of a custom implemented companion object: You are not allowed to implement such a function yourself. The name is required by the processor and defiance will lead to an expressive compilation error.
 
 #### Migration guide
 
@@ -76,14 +74,14 @@ This aspect also defines one restriction upon the design of a custom implemented
 The following changes must be applied to the `build.gradle.kts`
 ```kotlin
 plugins {
-    // Kotlin 1.6.x version!
+    // Kotlin 1.6.x version
     kotlin("multiplatform") version "1.6.10"
     // Add KSP support
     id("com.google.devtools.ksp") version "1.6.10-1.0.2"
-    // Remove fritz2-plugin!
+    // Remove fritz2-plugin
 }
 
-// somewhere down add further settings for KSP support:
+// Add further settings for KSP support:
 dependencies {
     add("kspMetadata", "dev.fritz2:lenses-annotation-processor:$fritz2Version")
 }
@@ -91,14 +89,14 @@ kotlin.sourceSets.commonMain { kotlin.srcDir("build/generated/ksp/commonMain/kot
 tasks.withType<org.jetbrains.kotlin.gradle.dsl.KotlinCompile<*>>().all {
     if (name != "kspKotlinMetadata") dependsOn("kspKotlinMetadata")
 }
-// needed to work on Apple Silicon. Should be fixed by 1.6.20 (https://youtrack.jetbrains.com/issue/KT-49109#focus=Comments-27-5259190.0-0)
+// Needed to work on Apple Silicon. Should be fixed by 1.6.20 (https://youtrack.jetbrains.com/issue/KT-49109#focus=Comments-27-5259190.0-0)
 rootProject.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin> {
     rootProject.the<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension>().nodeVersion = "16.0.0"
 }
 ```
 
 ##### Code Migration
-Migrating the code can be done quite easily and reliable with simple regular expression based "search-and-replace":
+Migrating the code can be done quite easily and reliably with simple regular expressions via search and replace:
 
 - remove all imports of the `L`-object:
   - search: ``^import .*\.L$``
@@ -107,24 +105,24 @@ Migrating the code can be done quite easily and reliable with simple regular exp
   - search: ``L\.([\w\.]+)`` (with activated case sensitivity!)
   - replace: ``$1\(\)``
 
-There is one known error-prone trap: If you have some generic class inside your code, that consists or ends of a big "L", this will be mistakenly removed if used as receiver:
+There is one trap you don't want to step in when replacing via regexp: If you have a generic class inside your code which consists of or ends in a big "L", this will be mistakenly removed if used as receiver:
 ```kotlin
 class Foo<L> {
-    fun L.doSomething() = ... // The regexp will mistakenly change this line too!
+    fun L.doSomething() = ... // The regexp will change this line as well
 }
 ```
 
-It might be possible that there are more false positives. So watch out for compiler errors after applying those regexps.
+There could be more false positives we have not encountered yet, so watch out for compiler errors after applying those regexps.
 
 #### Further Cross-functional Constraints
 
-- fritz2 requires now Kotlin 1.6.10 in order to run
+- fritz2 now requires Kotlin 1.6.10 in order to run
 - fritz2 now again supports all Java versions (up to 17 right now)
 
-For more information about the motivation to switch to KSP, have a look at the PR #559!
+For more information about our motivation for switching to KSP, have a look at PR #559.
 
 ### PR #543: Router is now a Store
-Internally a `Router` is now a `Store`. Therefore, you can now use everything what a `Store` offers and create your own `Handler`s at your specific `Router` instance (compared to `RootStore`):
+Internally, a `Router` is now a `Store`. You can now use everything a `Store` offers and create your own `Handler`s for your `Router` instance (compared to `RootStore`):
 
 ```kotlin
 object MyRouter : MapRouter(mapOf("page" to "overview")) {
