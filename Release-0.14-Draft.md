@@ -39,7 +39,7 @@
 
 ### PR #559: Apply KSP as substitute for KAPT for automatic lenses generation
 
-Lenses are still automatically created by the `@Lenses` annotation for *data class*es. So the creational aspect has not really changed, besides one has to declare a companion object (even though it might be left empty!) and the new processor now supports *generic* data classes as a new feature!
+Lenses are still automatically created by the `@Lenses` annotation for *data class*es, but a companion object must be declared even though it might be left empty. The new processor now supports generic data classes as a new feature!
 
 But the API for accessing a lens has changed:
 - there is no more `L`-object holding all lenses for all domain types anymore
