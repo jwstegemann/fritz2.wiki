@@ -295,20 +295,14 @@ abstract class Authentication<P> : Middleware {
     // Start your authentication process (e.g. open up a login modal)
     abstract fun authenticate()
 
-    // Manually start your authentication process before response with forcing status code returns
-    fun start()
-    
-    // Complete the authentication process by setting a new principal
-    fun complete(principal: P)
-    
-    // Clear current authentication information (principal)
-    fun clear()
-
     val authenticated: Flow<Boolean>
    
     val principal: Flow<P?>
 }
 ```
+
+For more information have a look at the [docs](https://docs.fritz2.dev/Authentication.html).
+
 
 ### PR #544: Rework RenderContext
 The nearest ``MountPoint`` is now available on scope when rendering (some convenience methods to access it). It allows the registration of lifecycle-handlers after mounting and before unmounting a Tag from the DOM:
