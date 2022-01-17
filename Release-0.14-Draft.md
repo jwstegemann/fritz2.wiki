@@ -1,3 +1,14 @@
+## Important Notes for Apple Users
+- If you use an Apple computer with [Apple silicon](https://en.wikipedia.org/wiki/Apple_silicon) architecture please make sure to use a JDK targeted to this architecture. It is officially named `aarch64` (see [JEP 391](https://openjdk.java.net/jeps/391)). Starting with Java 17 all major distributors of JDKs should support this.
+- You will need the following piece of code in your `build.gradle.kts`:
+    ```kotlin
+    rootProject.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin> {
+        rootProject.the<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension>().nodeVersion = "16.0.0"
+    }
+    ```
+    This is already included in the current version of our [fritz2-template](https://github.com/jwstegemann/fritz2-template) project.
+    This workaround should be needed only until Kotlin version [1.6.20](https://youtrack.jetbrains.com/issue/KT-49109#focus=Comments-27-5259190.0-0)
+
 ## Breaking Changes
 
 ### PR #544: Rework RenderContext
